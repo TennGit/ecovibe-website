@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoVibe — AI Automation for Dutch SMEs</title>
-    <meta name="description" content="AI automation and custom digital solutions for Dutch SMEs. Automate admin, customer enquiries, reporting and internal workflows — without replacing your existing systems.">
+    <title>EcoVibe — Websites, Custom Software & AI Automation</title>
+    <meta name="description" content="Websites, blogs and portfolios, custom software and AI automation for freelancers, creatives and small businesses in the Netherlands. Free intro call, fixed quote up front.">
     <link rel="canonical" href="https://www.ecovibe.space/">
     <meta name="robots" content="index, follow">
     <meta name="author" content="EcoVibe">
@@ -18,8 +18,8 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="EcoVibe">
-    <meta property="og:title" content="EcoVibe — AI Automation for Dutch SMEs">
-    <meta property="og:description" content="AI automation and custom digital solutions for Dutch SMEs. Automate admin, customer enquiries, reporting and internal workflows — without replacing your existing systems.">
+    <meta property="og:title" content="EcoVibe — Websites, Custom Software & AI Automation">
+    <meta property="og:description" content="Websites, blogs and portfolios, custom software and AI automation for freelancers, creatives and small businesses in the Netherlands. Free intro call, fixed quote up front.">
     <meta property="og:url" content="https://www.ecovibe.space/">
     <meta property="og:image" content="https://www.ecovibe.space/og-image.png">
     <meta property="og:locale" content="en_US">
@@ -28,8 +28,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="EcoVibe — AI Automation for Dutch SMEs">
-    <meta name="twitter:description" content="AI automation and custom digital solutions for Dutch SMEs. Automate admin, customer enquiries, reporting and internal workflows — without replacing your existing systems.">
+    <meta name="twitter:title" content="EcoVibe — Websites, Custom Software & AI Automation">
+    <meta name="twitter:description" content="Websites, blogs and portfolios, custom software and AI automation for freelancers, creatives and small businesses in the Netherlands. Free intro call, fixed quote up front.">
     <meta name="twitter:image" content="https://www.ecovibe.space/og-image.png">
 
     <!-- JSON-LD Structured Data: WebSite -->
@@ -61,7 +61,7 @@
             "height": 512
         },
         "image": "https://www.ecovibe.space/og-image.png",
-        "description": "AI automation, workflow automation and fractional tech leadership for Dutch SMEs.",
+        "description": "Websites, blogs and portfolio sites, custom software, AI and workflow automation, and fractional tech leadership for freelancers and small businesses in the Netherlands.",
         "email": "info@ecovibe.space",
         "contactPoint": {
             "@type": "ContactPoint",
@@ -78,7 +78,7 @@
             "propertyID": "KVK",
             "value": "95066675"
         },
-        "priceRange": "€395 – €2,500+",
+        "priceRange": "€350 – €2,500+",
         "knowsLanguage": ["en", "nl", "zh"],
         "areaServed": {
             "@type": "Country",
@@ -86,8 +86,78 @@
         },
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "Automation Packages",
+            "name": "Services and starting prices",
             "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "price": "350",
+                        "priceCurrency": "EUR",
+                        "valueAddedTaxIncluded": false
+                    },
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "One-page website",
+                        "description": "Personal page, CV site or landing page with a contact form. Starting price."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "price": "650",
+                        "priceCurrency": "EUR",
+                        "valueAddedTaxIncluded": false
+                    },
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Portfolio or blog website",
+                        "description": "Portfolio site with project pages, or a blog you can update yourself. Starting price."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "price": "1200",
+                        "priceCurrency": "EUR",
+                        "valueAddedTaxIncluded": false
+                    },
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Business website",
+                        "description": "Multi-page website for a small business, optionally multilingual. Starting price."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "price": "995",
+                        "priceCurrency": "EUR",
+                        "valueAddedTaxIncluded": false
+                    },
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "System integration",
+                        "description": "Connect a webshop, accounting software, CRM or spreadsheets. Starting price."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "price": "1500",
+                        "priceCurrency": "EUR",
+                        "valueAddedTaxIncluded": false
+                    },
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Custom business tool",
+                        "description": "Booking, order, quote or calculator tool built for your workflow. Starting price."
+                    }
+                },
                 {
                     "@type": "Offer",
                     "priceSpecification": {
@@ -853,139 +923,150 @@
         }
 
         /* ═══════════════════════════════════════════════════
-           PRICING
+           PRICING — a tabbed price list; each visitor sees their own prices
            ═══════════════════════════════════════════════════ */
         .pricing {
             padding: var(--section-padding) 0;
         }
 
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 16px;
-            align-items: stretch;
-        }
-
-        .pricing-card {
-            position: relative;
+        .price-tabs {
             display: flex;
-            flex-direction: column;
-            padding: 32px 26px 26px;
-            background: var(--card);
-            border: 1px solid var(--rule);
-            border-radius: var(--radius-card);
-        }
-
-        .pricing-card.featured {
-            background: var(--ink);
-            border-color: var(--ink);
-            color: var(--paper);
-            box-shadow: 0 24px 48px -24px rgba(18, 49, 43, 0.55);
-        }
-
-        .pricing-tag {
-            position: absolute;
-            top: -13px;
-            left: 26px;
-            padding: 4px 12px;
-            border-radius: var(--radius-control);
-            background: var(--amber);
-            color: var(--ink);
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        .pricing-card h3 {
-            font-size: 1.05rem;
-            font-weight: 600;
-            line-height: 1.35;
-            min-height: 2.7em;
-            margin-bottom: 18px;
-        }
-
-        .pricing-price {
-            display: flex;
-            align-items: baseline;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-
-        .pricing-from,
-        .pricing-unit {
-            font-size: 0.88rem;
-            color: var(--ink-faint);
-        }
-
-        .pricing-from:empty,
-        .pricing-unit:empty {
-            display: none;
-        }
-
-        .pricing-amount {
-            font-family: var(--font-display);
-            font-size: 3rem;
-            line-height: 1;
-            letter-spacing: -0.01em;
-        }
-
-        .pricing-desc {
-            font-size: 0.95rem;
-            color: var(--ink-soft);
+            gap: 10px;
             margin-bottom: 20px;
         }
 
-        .pricing-features {
-            list-style: none;
+        .price-tab {
+            appearance: none;
+            font: inherit;
+            cursor: pointer;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            flex-grow: 1;
-            margin-bottom: 26px;
-            padding-top: 18px;
-            border-top: 1px solid var(--rule);
+            align-items: flex-start;
+            gap: 2px;
+            padding: 12px 22px 13px;
+            border-radius: var(--radius-card);
+            border: 1px solid var(--rule);
+            background: var(--card);
+            color: var(--ink);
+            text-align: left;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
         }
 
-        .pricing-features li {
-            display: flex;
-            gap: 10px;
-            font-size: 0.93rem;
-            line-height: 1.45;
+        .price-tab span {
+            font-weight: 600;
+            line-height: 1.3;
         }
 
-        .pricing-features .check {
-            margin-top: 3px;
+        .price-tab small {
+            font-size: 0.85rem;
+            color: var(--ink-faint);
         }
 
-        .pricing-cta {
-            width: 100%;
-            padding-left: 16px;
-            padding-right: 16px;
+        .price-tab:hover {
+            border-color: var(--ink);
         }
 
-        .pricing-card.featured .pricing-from,
-        .pricing-card.featured .pricing-unit,
-        .pricing-card.featured .pricing-desc {
-            color: rgba(246, 243, 236, 0.72);
+        .price-tab[aria-selected="true"] {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--paper);
         }
 
-        .pricing-card.featured .pricing-features {
-            border-top-color: rgba(246, 243, 236, 0.16);
-        }
-
-        .pricing-card.featured .check {
+        .price-tab[aria-selected="true"] small {
             color: var(--amber);
         }
 
-        .pricing-card.featured .btn-primary {
-            background: var(--amber);
-            border-color: var(--amber);
-            color: var(--ink);
+        .price-panel {
+            background: var(--card);
+            border: 1px solid var(--rule);
+            border-radius: var(--radius-card);
+            padding: 8px clamp(20px, 3vw, 40px) clamp(24px, 3vw, 32px);
         }
 
-        .pricing-card.featured .btn-primary:hover {
-            background: #EDB65A;
-            border-color: #EDB65A;
+        .price-panel + .price-panel {
+            margin-top: 16px;
+        }
+
+        .price-panel.is-entering {
+            animation: panel-in 0.35s var(--ease-out);
+        }
+
+        @keyframes panel-in {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .price-rows {
+            list-style: none;
+        }
+
+        .price-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            column-gap: 40px;
+            align-items: baseline;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .price-row h3 {
+            font-size: 1.08rem;
+            font-weight: 600;
+            line-height: 1.35;
+            margin-bottom: 4px;
+        }
+
+        .price-row p {
+            color: var(--ink-soft);
+            font-size: 0.97rem;
+            max-width: 38rem;
+        }
+
+        .price-row .price-amount {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            line-height: 1;
+            color: var(--ink);
+            white-space: nowrap;
+            text-align: right;
+            max-width: none;
+        }
+
+        .price-amount small,
+        .door-price small {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--ink-faint);
+        }
+
+        .price-row.is-free .price-amount {
+            color: var(--leaf);
+        }
+
+        .price-row.is-quote .price-amount {
+            font-family: var(--font-body);
+            font-size: 0.97rem;
+            font-weight: 600;
+            color: var(--leaf-deep);
+        }
+
+        .price-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding-top: 24px;
+        }
+
+        .price-foot p {
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+            max-width: 36rem;
+        }
+
+        .price-foot .btn-primary {
+            flex-shrink: 0;
         }
 
         .pricing-custom {
@@ -1023,46 +1104,131 @@
         }
 
         /* ═══════════════════════════════════════════════════
-           SERVICES
+           SERVICES — "What do you need?" One door per kind of client
            ═══════════════════════════════════════════════════ */
         .services {
             padding: var(--section-padding) 0;
             border-top: 1px solid var(--rule);
         }
 
-        .services-grid {
+        .doors {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(24px, 4vw, 56px);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: clamp(32px, 6vw, 96px);
+            row-gap: clamp(48px, 6vw, 72px);
         }
 
-        .service-card {
-            padding-top: 28px;
+        .door {
+            display: flex;
+            flex-direction: column;
+            padding-top: 24px;
             border-top: 2px solid var(--ink);
         }
 
-        .service-icon {
-            width: 56px;
-            height: 56px;
-            margin-bottom: 20px;
+        .door-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
         }
 
-        .service-icon svg {
-            width: 100%;
-            height: 100%;
-            display: block;
+        .door-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
         }
 
-        .service-card h3 {
+        .door-for {
+            font-size: 0.93rem;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--leaf);
+        }
+
+        .door h3 {
             font-family: var(--font-display);
             font-weight: 400;
-            font-size: 1.85rem;
-            line-height: 1.08;
-            margin-bottom: 10px;
+            font-size: clamp(2rem, 3.2vw, 2.5rem);
+            line-height: 1.05;
+            margin-bottom: 18px;
         }
 
-        .service-card p {
+        .door-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 24px;
+            margin-bottom: 24px;
             color: var(--ink-soft);
+            font-size: 0.97rem;
+            line-height: 1.45;
+        }
+
+        .door-list li {
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .door-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: 1.5px solid var(--leaf);
+        }
+
+        .door-foot {
+            margin-top: auto;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--rule);
+        }
+
+        .door-price {
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            line-height: 1;
+        }
+
+        .door-link {
+            font-weight: 600;
+            font-size: 0.97rem;
+            color: var(--leaf-deep);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+        }
+
+        .door-link:hover {
+            color: var(--ink);
+        }
+
+        .services-unsure {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-top: clamp(56px, 7vw, 80px);
+            padding-top: 28px;
+            border-top: 1px solid var(--rule);
+        }
+
+        .services-unsure p {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+            line-height: 1.2;
+            max-width: 34rem;
+        }
+
+        .services-unsure .btn-primary {
+            flex-shrink: 0;
         }
 
         .capabilities {
@@ -1436,11 +1602,6 @@
            RESPONSIVE
            ═══════════════════════════════════════════════════ */
         @media (max-width: 1100px) {
-            .pricing-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                row-gap: 28px;
-            }
-
             .capabilities-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -1537,7 +1698,7 @@
                 max-width: 220px;
             }
 
-            .services-grid {
+            .doors {
                 grid-template-columns: minmax(0, 1fr);
             }
 
@@ -1569,13 +1730,27 @@
         }
 
         @media (max-width: 600px) {
-            .pricing-grid,
-            .capabilities-grid {
+            .capabilities-grid,
+            .door-list {
                 grid-template-columns: minmax(0, 1fr);
             }
 
-            .pricing-card h3 {
-                min-height: 0;
+            .price-tabs {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .price-tab {
+                padding: 10px 14px 11px;
+            }
+
+            .price-row {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 10px;
+            }
+
+            .price-row .price-amount {
+                text-align: left;
             }
 
             .hero-cta .btn-primary,
@@ -1585,12 +1760,16 @@
 
             .roi-result,
             .pricing-custom,
+            .price-foot,
+            .services-unsure,
             .automate-footer {
                 flex-direction: column;
                 align-items: flex-start;
             }
 
             .roi-result .btn-primary,
+            .price-foot .btn-primary,
+            .services-unsure .btn-primary,
             .pricing-custom .btn-secondary {
                 width: 100%;
             }
@@ -1645,11 +1824,12 @@
                 <span data-i18n="logo">EcoVibe</span>
             </a>
             <ul class="nav-links">
-                <li><a href="#automate" data-i18n="nav.services">What We Automate</a></li>
+                <li><a href="#services" data-i18n="nav.services">Services</a></li>
+                <li><a href="#automate" data-i18n="nav.automate">AI examples</a></li>
                 <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
                 <li><a href="#process" data-i18n="nav.process">How It Works</a></li>
                 <li><a href="#about" data-i18n="nav.about">About</a></li>
-                <li><a href="#contact" data-i18n="nav.contact">Book a Scan</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Free intro call</a></li>
             </ul>
             <div class="language-switcher">
                 <button class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label="Language">
@@ -1678,16 +1858,16 @@
         <div class="container">
             <div class="hero-container">
                 <div class="hero-left">
-                    <span class="hero-badge" data-i18n="hero.badge">AI Automation for Dutch SMEs</span>
-                    <h1 data-i18n="hero.title">Automate Repetitive Work.<br>Save Time. <span class="gradient-text">Grow Smarter.</span></h1>
-                    <p class="hero-lead" data-i18n="hero.lead">AI automation and custom digital solutions for Dutch SMEs.</p>
-                    <p class="hero-desc" data-i18n="hero.desc">We help small and medium-sized businesses automate admin, customer enquiries, reporting and internal workflows — without replacing the systems you already use.</p>
+                    <span class="hero-badge" data-i18n="hero.badge">Websites, software & AI automation in the Netherlands</span>
+                    <h1 data-i18n="hero.title">From your first website<br>to <span class="gradient-text">smarter work.</span></h1>
+                    <p class="hero-lead" data-i18n="hero.lead">Websites, blogs, portfolios, custom software and AI automation — for freelancers, creatives and small businesses.</p>
+                    <p class="hero-desc" data-i18n="hero.desc">Tell us what you need and we'll build it with you, at a price agreed before we start. Not sure what's possible? That's what the free intro call is for.</p>
                     <div class="hero-cta">
-                        <a href="#contact" class="btn-primary" data-package="scan">
-                            <span data-i18n="hero.cta">Book an Automation Scan</span>
+                        <a href="#contact" class="btn-primary" data-package="call">
+                            <span data-i18n="hero.cta">Book a free intro call</span>
                         </a>
-                        <a href="#pricing" class="btn-secondary">
-                            <span data-i18n="hero.learn">View Packages</span>
+                        <a href="#services" class="btn-secondary">
+                            <span data-i18n="hero.learn">See services & prices</span>
                         </a>
                     </div>
                 </div>
@@ -1802,13 +1982,123 @@
         </div>
     </section>
 
+    <!-- Services Section: "What do you need?" — one door per kind of client -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="services-header">
+                <span class="section-label" data-i18n="services.label">Services</span>
+                <h2 class="section-title" data-i18n="services.title">What do you <span class="gradient-text">need?</span></h2>
+                <p class="section-desc" data-i18n="services.desc">Pick what fits you. Each service has its own prices, so you only see what's relevant to you.</p>
+            </div>
+
+            <div class="doors">
+                <article class="door reveal">
+                    <div class="door-head">
+                        <svg class="door-icon" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#E3EEE6"/><g fill="none" stroke="#12312B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="13.5" y="16.5" width="29" height="23" rx="3"/><path d="M13.5 22.5h29"/><circle cx="17.5" cy="19.5" r=".6" fill="#12312B"/><circle cx="20.5" cy="19.5" r=".6" fill="#12312B"/><rect x="18" y="27" width="9" height="8" rx="1.2" fill="#E0A23B" stroke="none"/><path d="M31 28h7M31 32h5"/></g></svg>
+                        <p class="door-for" data-i18n="door.web.for">For freelancers, creatives, clubs and small businesses</p>
+                    </div>
+                    <h3 data-i18n="door.web.title">I need a website</h3>
+                    <ul class="door-list">
+                        <li data-i18n="door.web.1">A personal or CV site</li>
+                        <li data-i18n="door.web.2">A portfolio to show your work</li>
+                        <li data-i18n="door.web.3">A blog you can update yourself</li>
+                        <li data-i18n="door.web.4">A website for your business</li>
+                    </ul>
+                    <div class="door-foot">
+                        <p class="door-price" data-i18n="door.web.price"><small>from</small> €350</p>
+                        <a class="door-link" href="#pricing" data-tab="web"><span data-i18n="door.web.link">See website prices</span></a>
+                    </div>
+                </article>
+                <article class="door reveal">
+                    <div class="door-head">
+                        <svg class="door-icon" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#E3EEE6"/><g fill="none" stroke="#12312B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="14.5" y="16.5" width="27" height="23" rx="3"/><path d="M14.5 22.5h27"/><rect x="19" y="29" width="4" height="6" rx="1" fill="#E0A23B" stroke="none"/><path d="M27 35v-8M33 35v-4"/></g></svg>
+                        <p class="door-for" data-i18n="door.soft.for">For when ready-made apps don't quite fit</p>
+                    </div>
+                    <h3 data-i18n="door.soft.title">I need software that fits</h3>
+                    <ul class="door-list">
+                        <li data-i18n="door.soft.1">Booking, order or quote tools</li>
+                        <li data-i18n="door.soft.2">Customer portals and member areas</li>
+                        <li data-i18n="door.soft.3">Dashboards and internal systems</li>
+                        <li data-i18n="door.soft.4">Connecting the apps you already use</li>
+                    </ul>
+                    <div class="door-foot">
+                        <p class="door-price" data-i18n="door.soft.price"><small>from</small> €995</p>
+                        <a class="door-link" href="#pricing" data-tab="soft"><span data-i18n="door.soft.link">See software prices</span></a>
+                    </div>
+                </article>
+                <article class="door reveal">
+                    <div class="door-head">
+                        <svg class="door-icon" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#E3EEE6"/><g fill="none" stroke="#12312B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 25.5a11 11 0 0 1 19.3-6.3"/><path d="M37.5 14v5.5H32"/><path d="M38.5 30.5a11 11 0 0 1-19.3 6.3"/><path d="M18.5 42v-5.5H24"/><circle cx="28" cy="28" r="3.6" fill="#E0A23B" stroke="none"/></g></svg>
+                        <p class="door-for" data-i18n="door.ai.for">For teams losing hours to email, PDFs and spreadsheets</p>
+                    </div>
+                    <h3 data-i18n="door.ai.title">I want less repetitive work</h3>
+                    <ul class="door-list">
+                        <li data-i18n="door.ai.1">Sort and answer customer emails</li>
+                        <li data-i18n="door.ai.2">Read invoices and forms for you</li>
+                        <li data-i18n="door.ai.3">Reports that build themselves</li>
+                        <li data-i18n="door.ai.4">An assistant that knows your documents</li>
+                    </ul>
+                    <div class="door-foot">
+                        <p class="door-price" data-i18n="door.ai.price">Free first call</p>
+                        <a class="door-link" href="#automate"><span data-i18n="door.ai.link">See what AI can do</span></a>
+                    </div>
+                </article>
+                <article class="door reveal">
+                    <div class="door-head">
+                        <svg class="door-icon" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#E3EEE6"/><g fill="none" stroke="#12312B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="12.5"/><path d="M28 19l3.6 9h-7.2z" fill="#E0A23B" stroke="none"/><path d="M24.4 28h7.2L28 37z" fill="#12312B" stroke="none"/></g></svg>
+                        <p class="door-for" data-i18n="door.cto.for">For businesses without their own IT person</p>
+                    </div>
+                    <h3 data-i18n="door.cto.title">I want a tech partner</h3>
+                    <ul class="door-list">
+                        <li data-i18n="door.cto.1">Choosing the right tools</li>
+                        <li data-i18n="door.cto.2">Cloud and architecture advice</li>
+                        <li data-i18n="door.cto.3">Security and GDPR checks</li>
+                        <li data-i18n="door.cto.4">A roadmap for AI in your business</li>
+                    </ul>
+                    <div class="door-foot">
+                        <p class="door-price" data-i18n="door.cto.price"><small>from</small> €750<small>/month</small></p>
+                        <a class="door-link" href="#pricing" data-tab="cto"><span data-i18n="door.cto.link">See advice prices</span></a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="services-unsure reveal">
+                <p data-i18n="services.unsure">Not sure which fits? Book a free 20-minute call and we'll work it out together.</p>
+                <a href="#contact" class="btn-primary" data-package="call"><span data-i18n="services.unsure.cta">Book a free call</span></a>
+            </div>
+
+            <!-- Technical capabilities: proof of expertise, not products -->
+            <div class="capabilities reveal">
+                <span class="capabilities-label" data-i18n="cap.label">Technical capabilities</span>
+                <div class="capabilities-grid">
+                    <div class="capability">
+                        <h4 data-i18n="cap.1.title">Cloud & Infrastructure</h4>
+                        <p data-i18n="cap.1.desc">AWS, Azure and GCP — migration, hosting and cost optimisation.</p>
+                    </div>
+                    <div class="capability">
+                        <h4 data-i18n="cap.2.title">Software Architecture</h4>
+                        <p data-i18n="cap.2.desc">Scalable system design, APIs and integrations between your tools.</p>
+                    </div>
+                    <div class="capability">
+                        <h4 data-i18n="cap.3.title">Security & Compliance</h4>
+                        <p data-i18n="cap.3.desc">Secure-by-default setups, access control and GDPR-aware data handling.</p>
+                    </div>
+                    <div class="capability">
+                        <h4 data-i18n="cap.4.title">Web & App Development</h4>
+                        <p data-i18n="cap.4.desc">Fast, accessible websites and web apps, built to be found on Google.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- What Can We Automate Section -->
     <section class="automate" id="automate">
         <div class="container">
             <div class="automate-header">
-                <span class="section-label" data-i18n="automate.label">Examples</span>
-                <h2 class="section-title" data-i18n="automate.title">What Can We <span class="gradient-text">Automate?</span></h2>
-                <p class="section-desc" data-i18n="automate.desc">Typical tasks that quietly cost small teams hours every week.</p>
+                <span class="section-label" data-i18n="automate.label">AI examples</span>
+                <h2 class="section-title" data-i18n="automate.title">Not sure what <span class="gradient-text">AI can do?</span></h2>
+                <p class="section-desc" data-i18n="automate.desc">Everyday tasks it can take off your plate. You don't need any technical knowledge.</p>
             </div>
             <div class="automate-grid">
                 <div class="automate-card reveal reveal-delay-1">
@@ -1855,8 +2145,8 @@
                 </div>
             </div>
             <div class="automate-footer reveal">
-                <p data-i18n="automate.from">Projects from €995</p>
-                <a href="#pricing" class="btn-secondary"><span data-i18n="automate.cta">See Pricing</span></a>
+                <p data-i18n="automate.from">Start with a free call or an Automation Scan (€395)</p>
+                <a href="#pricing" class="btn-secondary" data-tab="ai"><span data-i18n="automate.cta">See automation prices</span></a>
             </div>
         </div>
     </section>
@@ -1906,165 +2196,171 @@
                     <p class="roi-saving" data-i18n="roi.saving">Potential saving: <span class="gradient-text">20+ hours/month</span></p>
                     <p class="roi-price" data-i18n="roi.price">Automation projects from €995.</p>
                 </div>
-                <a href="#pricing" class="btn-primary"><span data-i18n="roi.cta">See Packages</span></a>
+                <a href="#pricing" class="btn-primary" data-tab="ai"><span data-i18n="roi.cta">See Packages</span></a>
             </div>
         </div>
     </section>
 
-    <!-- Pricing Section -->
+    <!-- Pricing Section: tabbed so each visitor only sees prices for their kind of project -->
     <section class="pricing" id="pricing">
         <div class="container">
             <div class="pricing-header">
-                <span class="section-label" data-i18n="pricing.label">Packages & Pricing</span>
-                <h2 class="section-title" data-i18n="pricing.title">Clear Packages.<br><span class="gradient-text">No Surprises.</span></h2>
-                <p class="section-desc" data-i18n="pricing.desc">Start small with a scan, then automate step by step. Fixed scope, fixed price — agreed before we start.</p>
+                <span class="section-label" data-i18n="pricing.label">Pricing</span>
+                <h2 class="section-title" id="pricing-title" data-i18n="pricing.title">Pay for what you need.<br><span class="gradient-text">Nothing more.</span></h2>
+                <p class="section-desc" data-i18n="pricing.desc">Every project starts with a free 20-minute call. You get a fixed quote before any work starts.</p>
             </div>
 
-            <div class="pricing-grid">
-                <div class="pricing-card featured reveal reveal-delay-1">
-                    <span class="pricing-tag" data-i18n="pricing.best">Best way to start</span>
-                    <h3 data-i18n="pricing.scan.title">Automation Scan</h3>
-                    <div class="pricing-price">
-                        <span class="pricing-from" data-i18n="pricing.scan.from"></span>
-                        <span class="pricing-amount" data-i18n="pricing.scan.price">€395</span>
-                        <span class="pricing-unit" data-i18n="pricing.scan.unit">fixed price</span>
-                    </div>
-                    <p class="pricing-desc" data-i18n="pricing.scan.desc">Find out where automation saves you the most time and money.</p>
-                    <ul class="pricing-features">
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.scan.f1">60–90 min workflow review</span></li>
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.scan.f2">3–5 concrete automation opportunities</span></li>
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.scan.f3">ROI estimate & action plan</span></li>
-                    </ul>
-                    <a href="#contact" class="btn-primary pricing-cta" data-package="scan"><span data-i18n="pricing.scan.cta">Book an Automation Scan</span></a>
+            <div class="price-tabs" role="tablist" aria-labelledby="pricing-title">
+                <button class="price-tab" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="true">
+                    <span data-i18n="tab.web">Websites</span>
+                    <small data-i18n="tab.web.from">from €350</small>
+                </button>
+                <button class="price-tab" role="tab" id="tab-soft" aria-controls="panel-soft" aria-selected="false" tabindex="-1">
+                    <span data-i18n="tab.soft">Custom software</span>
+                    <small data-i18n="tab.soft.from">from €995</small>
+                </button>
+                <button class="price-tab" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1">
+                    <span data-i18n="tab.ai">AI automation</span>
+                    <small data-i18n="tab.ai.from">free first call</small>
+                </button>
+                <button class="price-tab" role="tab" id="tab-cto" aria-controls="panel-cto" aria-selected="false" tabindex="-1">
+                    <span data-i18n="tab.cto">Tech advice</span>
+                    <small data-i18n="tab.cto.from">from €750/month</small>
+                </button>
+            </div>
+
+            <div class="price-panel" role="tabpanel" id="panel-web" aria-labelledby="tab-web">
+                <ul class="price-rows">
+                    <li class="price-row">
+                        <div>
+                            <h3 data-i18n="price.web.1.title">One-page site</h3>
+                            <p data-i18n="price.web.1.desc">A personal page, CV or landing page, with a contact form.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.web.1.price"><small>from</small> €350</p>
+                    </li>
+                    <li class="price-row">
+                        <div>
+                            <h3 data-i18n="price.web.2.title">Portfolio site</h3>
+                            <p data-i18n="price.web.2.desc">Show your work with galleries and a page for each project.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.web.2.price"><small>from</small> €650</p>
+                    </li>
+                    <li class="price-row">
+                        <div>
+                            <h3 data-i18n="price.web.3.title">Blog</h3>
+                            <p data-i18n="price.web.3.desc">Write and publish yourself, set up to be found on Google.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.web.3.price"><small>from</small> €650</p>
+                    </li>
+                    <li class="price-row">
+                        <div>
+                            <h3 data-i18n="price.web.4.title">Business website</h3>
+                            <p data-i18n="price.web.4.desc">Several pages for your services, team and contact details, in more than one language if you need it.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.web.4.price"><small>from</small> €1,200</p>
+                    </li>
+                </ul>
+                <div class="price-foot">
+                    <p data-i18n="price.web.note">Every site works on phone, tablet and desktop. Domain and hosting costs are discussed up front.</p>
+                    <a href="#contact" class="btn-primary" data-package="website"><span data-i18n="price.web.cta">Ask about a website</span></a>
                 </div>
-                <div class="pricing-card reveal reveal-delay-2">
-                    <h3 data-i18n="pricing.workflow.title">Workflow Automation</h3>
-                    <div class="pricing-price">
-                        <span class="pricing-from" data-i18n="pricing.workflow.from">From</span>
-                        <span class="pricing-amount" data-i18n="pricing.workflow.price">€995</span>
-                        <span class="pricing-unit" data-i18n="pricing.workflow.unit"></span>
-                    </div>
-                    <p class="pricing-desc" data-i18n="pricing.workflow.desc">Automate one specific process end to end.</p>
-                    <ul class="pricing-features">
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.workflow.f1">Email, PDF or Excel processing</span></li>
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.workflow.f2">CRM updates & automated reporting</span></li>
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.workflow.f3">Works with your existing tools</span></li>
-                    </ul>
-                    <a href="#contact" class="btn-secondary pricing-cta" data-package="workflow"><span data-i18n="pricing.workflow.cta">Automate a Workflow</span></a>
+            </div>
+            <div class="price-panel" role="tabpanel" id="panel-soft" aria-labelledby="tab-soft">
+                <ul class="price-rows">
+                    <li class="price-row">
+                        <div>
+                            <h3 data-i18n="price.soft.1.title">Connect your apps</h3>
+                            <p data-i18n="price.soft.1.desc">Link your webshop, accounting, CRM or spreadsheets so data moves by itself.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.soft.1.price"><small>from</small> €995</p>
+                    </li>
+                    <li class="price-row">
+                        <div>
+                            <h3 data-i18n="price.soft.2.title">Small business tool</h3>
+                            <p data-i18n="price.soft.2.desc">A booking, order, quote or calculator tool that does one job well.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.soft.2.price"><small>from</small> €1,500</p>
+                    </li>
+                    <li class="price-row is-quote">
+                        <div>
+                            <h3 data-i18n="price.soft.3.title">Web app or portal</h3>
+                            <p data-i18n="price.soft.3.desc">Logins, customer areas, dashboards and data, built around how you work.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.soft.3.price">Fixed quote</p>
+                    </li>
+                    <li class="price-row is-quote">
+                        <div>
+                            <h3 data-i18n="price.soft.4.title">Your existing software</h3>
+                            <p data-i18n="price.soft.4.desc">Fixes and new features for a system you already have.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.soft.4.price">Fixed quote</p>
+                    </li>
+                </ul>
+                <div class="price-foot">
+                    <p data-i18n="price.soft.note">Bigger projects are built in small steps, so you see working results early.</p>
+                    <a href="#contact" class="btn-primary" data-package="software"><span data-i18n="price.soft.cta">Discuss your idea</span></a>
                 </div>
-                <div class="pricing-card reveal reveal-delay-3">
-                    <h3 data-i18n="pricing.business.title">Business Automation Package</h3>
-                    <div class="pricing-price">
-                        <span class="pricing-from" data-i18n="pricing.business.from">From</span>
-                        <span class="pricing-amount" data-i18n="pricing.business.price">€2,500</span>
-                        <span class="pricing-unit" data-i18n="pricing.business.unit"></span>
-                    </div>
-                    <p class="pricing-desc" data-i18n="pricing.business.desc">Connect multiple workflows into one smarter operation.</p>
-                    <ul class="pricing-features">
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.business.f1">Multiple automated workflows</span></li>
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.business.f2">AI assistants & system integrations</span></li>
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.business.f3">Management dashboard</span></li>
-                    </ul>
-                    <a href="#contact" class="btn-secondary pricing-cta" data-package="business"><span data-i18n="pricing.business.cta">Discuss Your Package</span></a>
+            </div>
+            <div class="price-panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai">
+                <ul class="price-rows">
+                    <li class="price-row is-free">
+                        <div>
+                            <h3 data-i18n="price.ai.1.title">Intro call</h3>
+                            <p data-i18n="price.ai.1.desc">20 minutes to see what could be automated. No obligation.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.ai.1.price">Free</p>
+                    </li>
+                    <li class="price-row">
+                        <div>
+                            <h3 data-i18n="price.ai.2.title">Automation Scan</h3>
+                            <p data-i18n="price.ai.2.desc">A 60–90 minute review of your workflows, with 3–5 concrete opportunities and an ROI estimate.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.ai.2.price">€395 <small>fixed</small></p>
+                    </li>
+                    <li class="price-row">
+                        <div>
+                            <h3 data-i18n="price.ai.3.title">Workflow Automation</h3>
+                            <p data-i18n="price.ai.3.desc">One process automated end to end: email, PDF, Excel, CRM or reporting.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.ai.3.price"><small>from</small> €995</p>
+                    </li>
+                    <li class="price-row">
+                        <div>
+                            <h3 data-i18n="price.ai.4.title">Business Automation Package</h3>
+                            <p data-i18n="price.ai.4.desc">Several workflows connected, with AI assistants and a management dashboard.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.ai.4.price"><small>from</small> €2,500</p>
+                    </li>
+                </ul>
+                <div class="price-foot">
+                    <p data-i18n="price.ai.note">Start with the free call or the scan, then automate one workflow at a time.</p>
+                    <a href="#contact" class="btn-primary" data-package="scan"><span data-i18n="price.ai.cta">Book an Automation Scan</span></a>
                 </div>
-                <div class="pricing-card reveal reveal-delay-4">
-                    <h3 data-i18n="pricing.cto.title">Fractional Tech Lead / CTO</h3>
-                    <div class="pricing-price">
-                        <span class="pricing-from" data-i18n="pricing.cto.from">From</span>
-                        <span class="pricing-amount" data-i18n="pricing.cto.price">€750</span>
-                        <span class="pricing-unit" data-i18n="pricing.cto.unit">/month</span>
-                    </div>
-                    <p class="pricing-desc" data-i18n="pricing.cto.desc">Senior tech leadership without a full-time hire.</p>
-                    <ul class="pricing-features">
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.cto.f1">Technology strategy</span></li>
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.cto.f2">Architecture guidance</span></li>
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.cto.f3">Vendor & tool review</span></li>
-                        <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="pricing.cto.f4">AI roadmap</span></li>
-                    </ul>
-                    <a href="#contact" class="btn-secondary pricing-cta" data-package="cto"><span data-i18n="pricing.cto.cta">Talk to a Tech Lead</span></a>
+            </div>
+            <div class="price-panel" role="tabpanel" id="panel-cto" aria-labelledby="tab-cto">
+                <ul class="price-rows">
+                    <li class="price-row">
+                        <div>
+                            <h3 data-i18n="price.cto.1.title">Fractional Tech Lead / CTO</h3>
+                            <p data-i18n="price.cto.1.desc">Senior tech leadership without a full-time hire: strategy, architecture, vendor reviews and an AI roadmap.</p>
+                        </div>
+                        <p class="price-amount" data-i18n="price.cto.1.price"><small>from</small> €750<small>/month</small></p>
+                    </li>
+                </ul>
+                <div class="price-foot">
+                    <p data-i18n="price.cto.note">Scope and hours are agreed with you before we start.</p>
+                    <a href="#contact" class="btn-primary" data-package="cto"><span data-i18n="price.cto.cta">Talk to a Tech Lead</span></a>
                 </div>
             </div>
 
             <div class="pricing-custom reveal">
                 <div>
-                    <h3 data-i18n="pricing.custom.title">Need something custom?</h3>
-                    <p data-i18n="pricing.custom.desc">Larger integrations, custom software or ongoing support — we'll scope it together and send a fixed quote.</p>
+                    <h3 data-i18n="pricing.custom.title">Need something else?</h3>
+                    <p data-i18n="pricing.custom.desc">A mobile app, a larger integration or ongoing support — we'll scope it together and send a fixed quote.</p>
                 </div>
                 <a href="#contact" class="btn-secondary" data-package="custom"><span data-i18n="pricing.custom.cta">Request a Quote</span></a>
             </div>
             <p class="pricing-note" data-i18n="pricing.note">All prices excl. 21% VAT.</p>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <div class="container">
-            <div class="services-header">
-                <span class="section-label" data-i18n="services.label">What We Do</span>
-                <h2 class="section-title" data-i18n="services.title">Three Ways We <span class="gradient-text">Help</span></h2>
-                <p class="section-desc" data-i18n="services.desc">Focused on the work that costs SMEs the most time — not everything under the sun.</p>
-            </div>
-
-            <div class="services-grid">
-                <!-- Service 1: AI & Workflow Automation -->
-                <div class="service-card reveal reveal-delay-1">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <circle cx="28" cy="28" r="28" fill="#E3EEE6"/>
-                            <g fill="none" stroke="#12312B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 25.5a11 11 0 0 1 19.3-6.3"/><path d="M37.5 14v5.5H32"/><path d="M38.5 30.5a11 11 0 0 1-19.3 6.3"/><path d="M18.5 42v-5.5H24"/><circle cx="28" cy="28" r="3.6" fill="#E0A23B" stroke="none"/></g>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="service.1.title">AI & Workflow Automation</h3>
-                    <p data-i18n="service.1.desc">Automate repetitive emails, documents, CRM updates, reporting and administrative work.</p>
-                </div>
-
-                <!-- Service 2: Custom Business Tools -->
-                <div class="service-card reveal reveal-delay-2">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <circle cx="28" cy="28" r="28" fill="#E3EEE6"/>
-                            <g fill="none" stroke="#12312B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="14.5" y="16.5" width="27" height="23" rx="3"/><path d="M14.5 22.5h27"/><rect x="19" y="29" width="4" height="6" rx="1" fill="#E0A23B" stroke="none"/><path d="M27 35v-8M33 35v-4"/></g>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="service.2.title">Custom Business Tools</h3>
-                    <p data-i18n="service.2.desc">Small internal systems, dashboards and portals built around your actual workflow.</p>
-                </div>
-
-                <!-- Service 3: Technology Advisory -->
-                <div class="service-card reveal reveal-delay-3">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <circle cx="28" cy="28" r="28" fill="#E3EEE6"/>
-                            <g fill="none" stroke="#12312B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="12.5"/><path d="M28 19l3.6 9h-7.2z" fill="#E0A23B" stroke="none"/><path d="M24.4 28h7.2L28 37z" fill="#12312B" stroke="none"/></g>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="service.3.title">Technology Advisory</h3>
-                    <p data-i18n="service.3.desc">Fractional CTO / Tech Lead support for SMEs that need senior technical expertise without hiring full-time.</p>
-                </div>
-            </div>
-
-            <!-- Technical capabilities: proof of expertise, not products -->
-            <div class="capabilities reveal">
-                <span class="capabilities-label" data-i18n="cap.label">Technical capabilities</span>
-                <div class="capabilities-grid">
-                    <div class="capability">
-                        <h4 data-i18n="cap.1.title">Cloud & Infrastructure</h4>
-                        <p data-i18n="cap.1.desc">AWS, Azure and GCP — migration, hosting and cost optimisation.</p>
-                    </div>
-                    <div class="capability">
-                        <h4 data-i18n="cap.2.title">Software Architecture</h4>
-                        <p data-i18n="cap.2.desc">Scalable system design, APIs and integrations between your tools.</p>
-                    </div>
-                    <div class="capability">
-                        <h4 data-i18n="cap.3.title">Security & Compliance</h4>
-                        <p data-i18n="cap.3.desc">Secure-by-default setups, access control and GDPR-aware data handling.</p>
-                    </div>
-                    <div class="capability">
-                        <h4 data-i18n="cap.4.title">IT Strategy</h4>
-                        <p data-i18n="cap.4.desc">Technology roadmaps and system audits aligned with business goals.</p>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -2073,27 +2369,27 @@
         <div class="container">
             <div class="process-header">
                 <span class="section-label" data-i18n="process.label">How It Works</span>
-                <h2 class="section-title" data-i18n="process.title">From First Call to <span class="gradient-text">Working Automation</span></h2>
+                <h2 class="section-title" data-i18n="process.title">From First Call to <span class="gradient-text">Launch</span></h2>
                 <p class="section-desc" data-i18n="process.desc">A simple, low-risk path. You always know the scope and price before any work starts.</p>
             </div>
 
             <div class="process-grid">
                 <div class="process-step reveal reveal-delay-1">
                     <div class="step-number">01</div>
-                    <h3 data-i18n="step.1.title">20-min call</h3>
-                    <p data-i18n="step.1.desc">Tell us which tasks take up your team's time. No obligation.</p>
+                    <h3 data-i18n="step.1.title">Free 20-min call</h3>
+                    <p data-i18n="step.1.desc">Tell us what you need — a website, a tool or less admin. No obligation.</p>
                 </div>
 
                 <div class="process-step reveal reveal-delay-2">
                     <div class="step-number">02</div>
-                    <h3 data-i18n="step.2.title">Automation Scan</h3>
-                    <p data-i18n="step.2.desc">We map your workflows and deliver 3–5 concrete opportunities with an ROI estimate.</p>
+                    <h3 data-i18n="step.2.title">Plan & fixed quote</h3>
+                    <p data-i18n="step.2.desc">We propose a plan with a fixed price. For automation, this can start with a scan.</p>
                 </div>
 
                 <div class="process-step reveal reveal-delay-3">
                     <div class="step-number">03</div>
                     <h3 data-i18n="step.3.title">Build</h3>
-                    <p data-i18n="step.3.desc">Fixed scope, fixed price. We build the automation and connect it to your existing tools.</p>
+                    <p data-i18n="step.3.desc">We build it step by step and connect it to the tools you already use.</p>
                 </div>
 
                 <div class="process-step reveal reveal-delay-4">
@@ -2218,8 +2514,8 @@
         <div class="container">
             <div class="contact-header">
                 <span class="section-label" data-i18n="contact.label">Get in Touch</span>
-                <h2 class="section-title" data-i18n="contact.title">Book Your<br><span class="gradient-text">Automation Scan</span></h2>
-                <p class="section-desc" data-i18n="contact.desc">Tell us which tasks eat up your team's time. We'll reply within 24 hours to schedule your scan.</p>
+                <h2 class="section-title" data-i18n="contact.title">Tell Us What<br><span class="gradient-text">You Need</span></h2>
+                <p class="section-desc" data-i18n="contact.desc">A website, a tool or less admin — describe it in your own words. We reply within 24 hours.</p>
             </div>
 
             <form class="contact-form" id="contactForm">
@@ -2236,22 +2532,24 @@
                 <div class="form-group">
                     <label for="package" data-i18n="form.package.label">I'm interested in</label>
                     <select id="package" name="package">
+                        <option value="call" data-i18n="form.package.call">Free 20-min intro call</option>
+                        <option value="website" data-i18n="form.package.website">Website, blog or portfolio (from €350)</option>
+                        <option value="software" data-i18n="form.package.software">Custom software (from €995)</option>
                         <option value="scan" data-i18n="form.package.scan">Automation Scan (€395)</option>
-                        <option value="call" data-i18n="form.package.call">20-min intro call</option>
                         <option value="workflow" data-i18n="form.package.workflow">Workflow Automation (from €995)</option>
                         <option value="business" data-i18n="form.package.business">Business Automation Package (from €2,500)</option>
                         <option value="cto" data-i18n="form.package.cto">Fractional Tech Lead / CTO (from €750/month)</option>
-                        <option value="custom" data-i18n="form.package.custom">Custom project</option>
+                        <option value="custom" data-i18n="form.package.custom">Something else</option>
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label for="message" data-i18n="form.message.label">Your Message</label>
-                    <textarea id="message" name="message" required data-i18n-placeholder="form.message.placeholder" placeholder="Which tasks take up the most time? E.g. invoices, quotes, customer emails..."></textarea>
+                    <textarea id="message" name="message" required data-i18n-placeholder="form.message.placeholder" placeholder="What do you need? E.g. a portfolio site, a booking tool, or help with invoices..."></textarea>
                 </div>
 
                 <button type="submit" class="btn-primary">
-                    <span data-i18n="form.submit">Book an Automation Scan</span>
+                    <span data-i18n="form.submit">Send message</span>
                 </button>
             </form>
         </div>
@@ -2277,12 +2575,12 @@
                         </div>
                         <span>EcoVibe</span>
                     </a>
-                    <p data-i18n="hero.lead">AI automation and custom digital solutions for Dutch SMEs.</p>
+                    <p data-i18n="hero.lead">Websites, blogs, portfolios, custom software and AI automation — for freelancers, creatives and small businesses.</p>
                 </div>
                 <div class="footer-col">
                     <p class="footer-col-title" data-i18n="footer.product">Product</p>
                     <ul>
-                        <li><a href="#automate" data-i18n="footer.product.services">Services</a></li>
+                        <li><a href="#services" data-i18n="footer.product.services">Services</a></li>
                         <li><a href="#process" data-i18n="footer.product.process">Process</a></li>
                         <li><a href="#pricing" data-i18n="footer.product.pricing">Pricing</a></li>
                     </ul>
@@ -2316,65 +2614,145 @@
         // ═══════════════════════════════════════════════════
         const translations = {
             en: {
-                'meta.title': 'EcoVibe — AI Automation for Dutch SMEs',
-                'meta.description': 'AI automation and custom digital solutions for Dutch SMEs. Automate admin, customer enquiries, reporting and internal workflows — without replacing your existing systems.',
-                logo: 'EcoVibe',
-                'nav.about': 'About',
-                'nav.services': 'What We Automate',
-                'nav.pricing': 'Pricing',
-                'nav.process': 'How It Works',
-                'nav.contact': 'Book a Scan',
-                'hero.badge': 'AI Automation for Dutch SMEs',
-                'hero.title': 'Automate Repetitive Work.<br>Save Time. <span class="gradient-text">Grow Smarter.</span>',
-                'hero.lead': 'AI automation and custom digital solutions for Dutch SMEs.',
-                'hero.desc': 'We help small and medium-sized businesses automate admin, customer enquiries, reporting and internal workflows — without replacing the systems you already use.',
-                'hero.cta': 'Book an Automation Scan',
-                'hero.learn': 'View Packages',
-                'pricing.label': 'Packages & Pricing',
-                'pricing.title': 'Clear Packages.<br><span class="gradient-text">No Surprises.</span>',
-                'pricing.desc': 'Start small with a scan, then automate step by step. Fixed scope, fixed price — agreed before we start.',
-                'pricing.best': 'Best way to start',
-                'pricing.scan.title': 'Automation Scan',
-                'pricing.scan.from': '',
-                'pricing.scan.price': '€395',
-                'pricing.scan.unit': 'fixed price',
-                'pricing.scan.desc': 'Find out where automation saves you the most time and money.',
-                'pricing.scan.f1': '60–90 min workflow review',
-                'pricing.scan.f2': '3–5 concrete automation opportunities',
-                'pricing.scan.f3': 'ROI estimate & action plan',
-                'pricing.scan.cta': 'Book an Automation Scan',
-                'pricing.workflow.title': 'Workflow Automation',
-                'pricing.workflow.from': 'From',
-                'pricing.workflow.price': '€995',
-                'pricing.workflow.unit': '',
-                'pricing.workflow.desc': 'Automate one specific process end to end.',
-                'pricing.workflow.f1': 'Email, PDF or Excel processing',
-                'pricing.workflow.f2': 'CRM updates & automated reporting',
-                'pricing.workflow.f3': 'Works with your existing tools',
-                'pricing.workflow.cta': 'Automate a Workflow',
-                'pricing.business.title': 'Business Automation Package',
-                'pricing.business.from': 'From',
-                'pricing.business.price': '€2,500',
-                'pricing.business.unit': '',
-                'pricing.business.desc': 'Connect multiple workflows into one smarter operation.',
-                'pricing.business.f1': 'Multiple automated workflows',
-                'pricing.business.f2': 'AI assistants & system integrations',
-                'pricing.business.f3': 'Management dashboard',
-                'pricing.business.cta': 'Discuss Your Package',
-                'pricing.cto.title': 'Fractional Tech Lead / CTO',
-                'pricing.cto.from': 'From',
-                'pricing.cto.price': '€750',
-                'pricing.cto.unit': '/month',
-                'pricing.cto.desc': 'Senior tech leadership without a full-time hire.',
-                'pricing.cto.f1': 'Technology strategy',
-                'pricing.cto.f2': 'Architecture guidance',
-                'pricing.cto.f3': 'Vendor & tool review',
-                'pricing.cto.f4': 'AI roadmap',
-                'pricing.cto.cta': 'Talk to a Tech Lead',
-                'pricing.custom.title': 'Need something custom?',
-                'pricing.custom.desc': 'Larger integrations, custom software or ongoing support — we\'ll scope it together and send a fixed quote.',
+                'meta.title': 'EcoVibe — Websites, Custom Software & AI Automation',
+                'meta.description': 'Websites, blogs and portfolios, custom software and AI automation for freelancers, creatives and small businesses in the Netherlands. Free intro call, fixed quote up front.',
+                'nav.services': 'Services',
+                'nav.automate': 'AI examples',
+                'nav.contact': 'Free intro call',
+                'hero.badge': 'Websites, software & AI automation in the Netherlands',
+                'hero.title': 'From your first website<br>to <span class="gradient-text">smarter work.</span>',
+                'hero.lead': 'Websites, blogs, portfolios, custom software and AI automation — for freelancers, creatives and small businesses.',
+                'hero.desc': 'Tell us what you need and we\'ll build it with you, at a price agreed before we start. Not sure what\'s possible? That\'s what the free intro call is for.',
+                'hero.cta': 'Book a free intro call',
+                'hero.learn': 'See services & prices',
+                'services.label': 'Services',
+                'services.title': 'What do you <span class="gradient-text">need?</span>',
+                'services.desc': 'Pick what fits you. Each service has its own prices, so you only see what\'s relevant to you.',
+                'door.web.for': 'For freelancers, creatives, clubs and small businesses',
+                'door.web.title': 'I need a website',
+                'door.web.1': 'A personal or CV site',
+                'door.web.2': 'A portfolio to show your work',
+                'door.web.3': 'A blog you can update yourself',
+                'door.web.4': 'A website for your business',
+                'door.web.price': '<small>from</small> €350',
+                'door.web.link': 'See website prices',
+                'door.soft.for': 'For when ready-made apps don\'t quite fit',
+                'door.soft.title': 'I need software that fits',
+                'door.soft.1': 'Booking, order or quote tools',
+                'door.soft.2': 'Customer portals and member areas',
+                'door.soft.3': 'Dashboards and internal systems',
+                'door.soft.4': 'Connecting the apps you already use',
+                'door.soft.price': '<small>from</small> €995',
+                'door.soft.link': 'See software prices',
+                'door.ai.for': 'For teams losing hours to email, PDFs and spreadsheets',
+                'door.ai.title': 'I want less repetitive work',
+                'door.ai.1': 'Sort and answer customer emails',
+                'door.ai.2': 'Read invoices and forms for you',
+                'door.ai.3': 'Reports that build themselves',
+                'door.ai.4': 'An assistant that knows your documents',
+                'door.ai.price': 'Free first call',
+                'door.ai.link': 'See what AI can do',
+                'door.cto.for': 'For businesses without their own IT person',
+                'door.cto.title': 'I want a tech partner',
+                'door.cto.1': 'Choosing the right tools',
+                'door.cto.2': 'Cloud and architecture advice',
+                'door.cto.3': 'Security and GDPR checks',
+                'door.cto.4': 'A roadmap for AI in your business',
+                'door.cto.price': '<small>from</small> €750<small>/month</small>',
+                'door.cto.link': 'See advice prices',
+                'services.unsure': 'Not sure which fits? Book a free 20-minute call and we\'ll work it out together.',
+                'services.unsure.cta': 'Book a free call',
+                'cap.4.title': 'Web & App Development',
+                'cap.4.desc': 'Fast, accessible websites and web apps, built to be found on Google.',
+                'automate.label': 'AI examples',
+                'automate.title': 'Not sure what <span class="gradient-text">AI can do?</span>',
+                'automate.desc': 'Everyday tasks it can take off your plate. You don\'t need any technical knowledge.',
+                'automate.from': 'Start with a free call or an Automation Scan (€395)',
+                'automate.cta': 'See automation prices',
+                'pricing.label': 'Pricing',
+                'pricing.title': 'Pay for what you need.<br><span class="gradient-text">Nothing more.</span>',
+                'pricing.desc': 'Every project starts with a free 20-minute call. You get a fixed quote before any work starts.',
+                'tab.web': 'Websites',
+                'tab.web.from': 'from €350',
+                'tab.soft': 'Custom software',
+                'tab.soft.from': 'from €995',
+                'tab.ai': 'AI automation',
+                'tab.ai.from': 'free first call',
+                'tab.cto': 'Tech advice',
+                'tab.cto.from': 'from €750/month',
+                'price.web.1.title': 'One-page site',
+                'price.web.1.desc': 'A personal page, CV or landing page, with a contact form.',
+                'price.web.1.price': '<small>from</small> €350',
+                'price.web.2.title': 'Portfolio site',
+                'price.web.2.desc': 'Show your work with galleries and a page for each project.',
+                'price.web.2.price': '<small>from</small> €650',
+                'price.web.3.title': 'Blog',
+                'price.web.3.desc': 'Write and publish yourself, set up to be found on Google.',
+                'price.web.3.price': '<small>from</small> €650',
+                'price.web.4.title': 'Business website',
+                'price.web.4.desc': 'Several pages for your services, team and contact details, in more than one language if you need it.',
+                'price.web.4.price': '<small>from</small> €1,200',
+                'price.web.note': 'Every site works on phone, tablet and desktop. Domain and hosting costs are discussed up front.',
+                'price.web.cta': 'Ask about a website',
+                'price.soft.1.title': 'Connect your apps',
+                'price.soft.1.desc': 'Link your webshop, accounting, CRM or spreadsheets so data moves by itself.',
+                'price.soft.1.price': '<small>from</small> €995',
+                'price.soft.2.title': 'Small business tool',
+                'price.soft.2.desc': 'A booking, order, quote or calculator tool that does one job well.',
+                'price.soft.2.price': '<small>from</small> €1,500',
+                'price.soft.3.title': 'Web app or portal',
+                'price.soft.3.desc': 'Logins, customer areas, dashboards and data, built around how you work.',
+                'price.soft.3.price': 'Fixed quote',
+                'price.soft.4.title': 'Your existing software',
+                'price.soft.4.desc': 'Fixes and new features for a system you already have.',
+                'price.soft.4.price': 'Fixed quote',
+                'price.soft.note': 'Bigger projects are built in small steps, so you see working results early.',
+                'price.soft.cta': 'Discuss your idea',
+                'price.ai.1.title': 'Intro call',
+                'price.ai.1.desc': '20 minutes to see what could be automated. No obligation.',
+                'price.ai.1.price': 'Free',
+                'price.ai.2.title': 'Automation Scan',
+                'price.ai.2.desc': 'A 60–90 minute review of your workflows, with 3–5 concrete opportunities and an ROI estimate.',
+                'price.ai.2.price': '€395 <small>fixed</small>',
+                'price.ai.3.title': 'Workflow Automation',
+                'price.ai.3.desc': 'One process automated end to end: email, PDF, Excel, CRM or reporting.',
+                'price.ai.3.price': '<small>from</small> €995',
+                'price.ai.4.title': 'Business Automation Package',
+                'price.ai.4.desc': 'Several workflows connected, with AI assistants and a management dashboard.',
+                'price.ai.4.price': '<small>from</small> €2,500',
+                'price.ai.note': 'Start with the free call or the scan, then automate one workflow at a time.',
+                'price.ai.cta': 'Book an Automation Scan',
+                'price.cto.1.title': 'Fractional Tech Lead / CTO',
+                'price.cto.1.desc': 'Senior tech leadership without a full-time hire: strategy, architecture, vendor reviews and an AI roadmap.',
+                'price.cto.1.price': '<small>from</small> €750<small>/month</small>',
+                'price.cto.note': 'Scope and hours are agreed with you before we start.',
+                'price.cto.cta': 'Talk to a Tech Lead',
+                'pricing.custom.title': 'Need something else?',
+                'pricing.custom.desc': 'A mobile app, a larger integration or ongoing support — we\'ll scope it together and send a fixed quote.',
                 'pricing.custom.cta': 'Request a Quote',
                 'pricing.note': 'All prices excl. 21% VAT.',
+                'process.title': 'From First Call to <span class="gradient-text">Launch</span>',
+                'step.1.title': 'Free 20-min call',
+                'step.1.desc': 'Tell us what you need — a website, a tool or less admin. No obligation.',
+                'step.2.title': 'Plan & fixed quote',
+                'step.2.desc': 'We propose a plan with a fixed price. For automation, this can start with a scan.',
+                'step.3.desc': 'We build it step by step and connect it to the tools you already use.',
+                'contact.title': 'Tell Us What<br><span class="gradient-text">You Need</span>',
+                'contact.desc': 'A website, a tool or less admin — describe it in your own words. We reply within 24 hours.',
+                'form.package.call': 'Free 20-min intro call',
+                'form.package.website': 'Website, blog or portfolio (from €350)',
+                'form.package.software': 'Custom software (from €995)',
+                'form.package.scan': 'Automation Scan (€395)',
+                'form.package.workflow': 'Workflow Automation (from €995)',
+                'form.package.business': 'Business Automation Package (from €2,500)',
+                'form.package.cto': 'Fractional Tech Lead / CTO (from €750/month)',
+                'form.package.custom': 'Something else',
+                'form.message.placeholder': 'What do you need? E.g. a portfolio site, a booking tool, or help with invoices...',
+                'form.submit': 'Send message',
+                logo: 'EcoVibe',
+                'nav.about': 'About',
+                'nav.pricing': 'Pricing',
+                'nav.process': 'How It Works',
                 'about.label': 'Why EcoVibe',
                 'about.title': 'Senior Expertise.<br><span class="gradient-text">No Agency Overhead.</span>',
                 'about.desc': 'You work directly with an experienced Tech Lead — from discovery to implementation. No account managers, no hand-offs to juniors, no big-agency overhead.',
@@ -2385,32 +2763,17 @@
                 'feature.security.title': 'Fixed price, agreed upfront',
                 'feature.security.desc': 'Clear scope and price before work starts. No hourly surprises.',
                 'process.label': 'How It Works',
-                'process.title': 'From First Call to <span class="gradient-text">Working Automation</span>',
                 'process.desc': 'A simple, low-risk path. You always know the scope and price before any work starts.',
-                'step.1.title': '20-min call',
-                'step.1.desc': 'Tell us which tasks take up your team\'s time. No obligation.',
-                'step.2.title': 'Automation Scan',
-                'step.2.desc': 'We map your workflows and deliver 3–5 concrete opportunities with an ROI estimate.',
                 'step.3.title': 'Build',
-                'step.3.desc': 'Fixed scope, fixed price. We build the automation and connect it to your existing tools.',
                 'step.4.title': 'Hand-over & support',
                 'step.4.desc': 'Documentation, a short training and support whenever you need it.',
                 'contact.label': 'Get in Touch',
-                'contact.title': 'Book Your<br><span class="gradient-text">Automation Scan</span>',
-                'contact.desc': 'Tell us which tasks eat up your team\'s time. We\'ll reply within 24 hours to schedule your scan.',
                 'form.name.label': 'Your Name',
                 'form.name.placeholder': 'John Doe',
                 'form.email.label': 'Email',
                 'form.email.placeholder': 'john@example.com',
                 'form.message.label': 'Your Message',
                 'form.package.label': 'I\'m interested in',
-                'form.package.scan': 'Automation Scan (€395)',
-                'form.package.workflow': 'Workflow Automation (from €995)',
-                'form.package.business': 'Business Automation Package (from €2,500)',
-                'form.package.cto': 'Fractional Tech Lead / CTO (from €750/month)',
-                'form.package.custom': 'Custom project',
-                'form.message.placeholder': 'Which tasks take up the most time? E.g. invoices, quotes, customer emails...',
-                'form.submit': 'Book an Automation Scan',
                 'footer.product.services': 'Services',
                 'footer.product.process': 'Process',
                 'footer.product': 'Product',
@@ -2422,15 +2785,6 @@
                 'footer.copyright': '© 2026 EcoVibe. All rights reserved.',
                 'footer.email': 'Email: <a href="mailto:info@ecovibe.space">info@ecovibe.space</a>',
                 'footer.kvk': 'EcoVibe · KVK 95066675 · Netherlands',
-                'services.label': 'What We Do',
-                'services.title': 'Three Ways We <span class="gradient-text">Help</span>',
-                'services.desc': 'Focused on the work that costs SMEs the most time — not everything under the sun.',
-                'service.1.title': 'AI & Workflow Automation',
-                'service.1.desc': 'Automate repetitive emails, documents, CRM updates, reporting and administrative work.',
-                'service.2.title': 'Custom Business Tools',
-                'service.2.desc': 'Small internal systems, dashboards and portals built around your actual workflow.',
-                'service.3.title': 'Technology Advisory',
-                'service.3.desc': 'Fractional CTO / Tech Lead support for SMEs that need senior technical expertise without hiring full-time.',
                 'cap.label': 'Technical capabilities',
                 'cap.1.title': 'Cloud & Infrastructure',
                 'cap.1.desc': 'AWS, Azure and GCP — migration, hosting and cost optimisation.',
@@ -2438,8 +2792,6 @@
                 'cap.2.desc': 'Scalable system design, APIs and integrations between your tools.',
                 'cap.3.title': 'Security & Compliance',
                 'cap.3.desc': 'Secure-by-default setups, access control and GDPR-aware data handling.',
-                'cap.4.title': 'IT Strategy',
-                'cap.4.desc': 'Technology roadmaps and system audits aligned with business goals.',
                 'roi.label': 'Example',
                 'roi.title': 'What Automation Means<br>in <span class="gradient-text">Hours Saved</span>',
                 'roi.desc': 'An illustrative example for a small office team. Your scan shows the real numbers for your business.',
@@ -2462,9 +2814,6 @@
                 'cred.2': 'AI & workflow automation',
                 'cred.3': 'Cloud architecture',
                 'cred.4': 'Custom software development',
-                'automate.label': 'Examples',
-                'automate.title': 'What Can We <span class="gradient-text">Automate?</span>',
-                'automate.desc': 'Typical tasks that quietly cost small teams hours every week.',
                 'automate.1.title': 'Email & customer enquiries',
                 'automate.1.desc': 'Sort, label and answer incoming enquiries automatically, and route the rest to the right person.',
                 'automate.2.title': 'PDF & document processing',
@@ -2477,71 +2826,148 @@
                 'automate.5.desc': 'An AI assistant that answers staff questions from your own documents and procedures.',
                 'automate.6.title': 'Quotes & onboarding',
                 'automate.6.desc': 'Generate quotes and run new-customer onboarding steps from a single trigger.',
-                'automate.from': 'Projects from €995',
-                'automate.cta': 'See Pricing',
-                'form.package.call': '20-min intro call',
                 'footer.product.pricing': 'Pricing',
             },
             zh: {
-                'meta.title': 'EcoVibe — 荷兰中小企业AI自动化',
-                'meta.description': '为荷兰中小企业提供AI自动化与定制数字化解决方案。自动化行政、客户咨询、报表和内部流程——无需替换现有系统。',
+                'meta.title': 'EcoVibe — 网站建设、定制软件与 AI 自动化',
+                'meta.description': '为荷兰的自由职业者、创作者和中小企业提供网站、博客与作品集、定制软件和 AI 自动化服务。免费初次沟通，开工前确定固定报价。',
+                'nav.services': '服务',
+                'nav.automate': 'AI 能做什么',
+                'nav.contact': '免费咨询',
+                'hero.badge': '立足荷兰的网站、软件与 AI 自动化服务',
+                'hero.title': '从你的第一个网站，<br>到<span class="gradient-text">更聪明地工作。</span>',
+                'hero.lead': '网站、博客、作品集、定制软件和 AI 自动化——服务自由职业者、创作者和中小企业。',
+                'hero.desc': '告诉我们你需要什么，我们和你一起把它做出来，价格在开工前就谈好。不确定能做什么？免费初次沟通就是为此准备的。',
+                'hero.cta': '预约免费咨询',
+                'hero.learn': '查看服务与价格',
+                'services.label': '服务',
+                'services.title': '你需要<span class="gradient-text">什么？</span>',
+                'services.desc': '选择适合你的方向。每项服务单独定价，你只需关注与你相关的部分。',
+                'door.web.for': '适合自由职业者、创作者、社团和小型企业',
+                'door.web.title': '我需要一个网站',
+                'door.web.1': '个人主页或简历网站',
+                'door.web.2': '展示作品的作品集网站',
+                'door.web.3': '可以自己更新的博客',
+                'door.web.4': '企业官网',
+                'door.web.price': '€350 <small>起</small>',
+                'door.web.link': '查看网站价格',
+                'door.soft.for': '当现成软件不太合用时',
+                'door.soft.title': '我需要量身定制的软件',
+                'door.soft.1': '预约、下单或报价工具',
+                'door.soft.2': '客户门户和会员系统',
+                'door.soft.3': '数据看板和内部管理系统',
+                'door.soft.4': '打通你正在使用的各种软件',
+                'door.soft.price': '€995 <small>起</small>',
+                'door.soft.link': '查看软件价格',
+                'door.ai.for': '适合在邮件、PDF 和表格上耗费大量时间的团队',
+                'door.ai.title': '我想减少重复性工作',
+                'door.ai.1': '自动分类和回复客户邮件',
+                'door.ai.2': '自动读取发票和表单',
+                'door.ai.3': '自动生成报表',
+                'door.ai.4': '熟悉你公司文档的 AI 助手',
+                'door.ai.price': '首次沟通免费',
+                'door.ai.link': '看看 AI 能做什么',
+                'door.cto.for': '适合没有专职 IT 人员的企业',
+                'door.cto.title': '我需要一位技术伙伴',
+                'door.cto.1': '选择合适的工具',
+                'door.cto.2': '云服务与系统架构建议',
+                'door.cto.3': '安全与 GDPR 合规检查',
+                'door.cto.4': '为你的业务制定 AI 路线图',
+                'door.cto.price': '€750<small>/月起</small>',
+                'door.cto.link': '查看顾问价格',
+                'services.unsure': '不确定选哪个？预约 20 分钟免费通话，我们一起理清楚。',
+                'services.unsure.cta': '预约免费通话',
+                'cap.4.title': '网站与应用开发',
+                'cap.4.desc': '快速、易用的网站和 Web 应用，便于被 Google 搜索到。',
+                'automate.label': 'AI 示例',
+                'automate.title': '不清楚 <span class="gradient-text">AI 能做什么？</span>',
+                'automate.desc': '这些日常工作都可以交给它。你不需要懂任何技术。',
+                'automate.from': '从免费通话或自动化诊断（€395）开始',
+                'automate.cta': '查看自动化价格',
+                'pricing.label': '价格',
+                'pricing.title': '按需付费，<br><span class="gradient-text">绝不多收。</span>',
+                'pricing.desc': '每个项目都从 20 分钟免费通话开始。开工前你会收到固定报价。',
+                'tab.web': '网站',
+                'tab.web.from': '€350 起',
+                'tab.soft': '定制软件',
+                'tab.soft.from': '€995 起',
+                'tab.ai': 'AI 自动化',
+                'tab.ai.from': '首次沟通免费',
+                'tab.cto': '技术顾问',
+                'tab.cto.from': '€750/月起',
+                'price.web.1.title': '单页网站',
+                'price.web.1.desc': '个人主页、在线简历或落地页，带联系表单。',
+                'price.web.1.price': '€350 <small>起</small>',
+                'price.web.2.title': '作品集网站',
+                'price.web.2.desc': '用图库和项目页面展示你的作品。',
+                'price.web.2.price': '€650 <small>起</small>',
+                'price.web.3.title': '博客',
+                'price.web.3.desc': '自己撰写和发布，并做好 Google 搜索优化。',
+                'price.web.3.price': '€650 <small>起</small>',
+                'price.web.4.title': '企业官网',
+                'price.web.4.desc': '包含服务、团队和联系方式等多个页面，可按需支持多语言。',
+                'price.web.4.price': '€1,200 <small>起</small>',
+                'price.web.note': '所有网站都适配手机、平板和电脑。域名和托管费用会提前说明。',
+                'price.web.cta': '咨询网站建设',
+                'price.soft.1.title': '软件对接',
+                'price.soft.1.desc': '打通网店、财务软件、CRM 或表格，让数据自动流转。',
+                'price.soft.1.price': '€995 <small>起</small>',
+                'price.soft.2.title': '业务小工具',
+                'price.soft.2.desc': '专注做好一件事的预约、下单、报价或计算工具。',
+                'price.soft.2.price': '€1,500 <small>起</small>',
+                'price.soft.3.title': 'Web 应用或门户',
+                'price.soft.3.desc': '登录、客户专区、数据看板等，围绕你的工作方式打造。',
+                'price.soft.3.price': '固定报价',
+                'price.soft.4.title': '现有软件',
+                'price.soft.4.desc': '为你现有的系统修复问题、增加功能。',
+                'price.soft.4.price': '固定报价',
+                'price.soft.note': '较大的项目会拆分成小步骤推进，让你尽早看到可用的成果。',
+                'price.soft.cta': '聊聊你的想法',
+                'price.ai.1.title': '初次沟通',
+                'price.ai.1.desc': '20 分钟，看看有哪些工作可以自动化。无任何义务。',
+                'price.ai.1.price': '免费',
+                'price.ai.2.title': '自动化诊断',
+                'price.ai.2.desc': '60–90 分钟梳理你的工作流程，给出 3–5 个具体的自动化机会和投资回报估算。',
+                'price.ai.2.price': '€395 <small>固定价</small>',
+                'price.ai.3.title': '单流程自动化',
+                'price.ai.3.desc': '将一个流程端到端自动化：邮件、PDF、Excel、CRM 或报表。',
+                'price.ai.3.price': '€995 <small>起</small>',
+                'price.ai.4.title': '企业自动化套餐',
+                'price.ai.4.desc': '多个流程互联，配备 AI 助手和管理看板。',
+                'price.ai.4.price': '€2,500 <small>起</small>',
+                'price.ai.note': '可以先从免费通话或诊断开始，再逐个流程推进自动化。',
+                'price.ai.cta': '预约自动化诊断',
+                'price.cto.1.title': '兼职技术负责人 / CTO',
+                'price.cto.1.desc': '无需全职招聘的资深技术领导：技术战略、架构、供应商评估和 AI 路线图。',
+                'price.cto.1.price': '€750<small>/月起</small>',
+                'price.cto.note': '工作范围和时长会在开始前与你商定。',
+                'price.cto.cta': '与技术负责人聊聊',
+                'pricing.custom.title': '需要其他服务？',
+                'pricing.custom.desc': '移动应用、更大规模的系统集成或长期支持——我们一起梳理需求，并给出固定报价。',
+                'pricing.custom.cta': '获取报价',
+                'pricing.note': '所有价格均不含 21% 增值税。',
+                'process.title': '从第一次通话到<span class="gradient-text">正式上线</span>',
+                'step.1.title': '20 分钟免费通话',
+                'step.1.desc': '告诉我们你的需求——网站、工具或减少行政工作。无任何义务。',
+                'step.2.title': '方案与固定报价',
+                'step.2.desc': '我们给出方案和固定价格。自动化项目可以先从诊断开始。',
+                'step.3.desc': '我们分步构建，并与你现有的工具对接。',
+                'contact.title': '告诉我们<br><span class="gradient-text">你的需求</span>',
+                'contact.desc': '网站、工具或减少行政工作——用你自己的话描述即可。我们会在 24 小时内回复。',
+                'form.package.call': '免费 20 分钟初次沟通',
+                'form.package.website': '网站、博客或作品集（€350 起）',
+                'form.package.software': '定制软件（€995 起）',
+                'form.package.scan': '自动化诊断（€395）',
+                'form.package.workflow': '单流程自动化（€995起）',
+                'form.package.business': '企业自动化套餐（€2,500起）',
+                'form.package.cto': '兼职技术负责人 / CTO（€750/月起）',
+                'form.package.custom': '其他需求',
+                'form.message.placeholder': '你需要什么？例如作品集网站、预约工具，或处理发票……',
+                'form.submit': '发送消息',
                 logo: 'EcoVibe',
                 'nav.about': '关于我们',
-                'nav.services': '自动化场景',
                 'nav.pricing': '价格',
                 'nav.process': '合作流程',
-                'nav.contact': '预约诊断',
-                'hero.badge': '面向荷兰中小企业的AI自动化',
-                'hero.title': '自动化重复工作。<br>节省时间，<span class="gradient-text">更聪明地增长。</span>',
-                'hero.lead': '为荷兰中小企业提供AI自动化与定制数字化解决方案。',
-                'hero.desc': '我们帮助中小企业自动化行政事务、客户咨询、报表和内部流程——无需替换您现有的系统。',
-                'hero.cta': '预约自动化诊断',
-                'hero.learn': '查看套餐',
-                'pricing.label': '套餐与价格',
-                'pricing.title': '套餐清晰，<br><span class="gradient-text">价格透明。</span>',
-                'pricing.desc': '从一次诊断开始，再逐步实现自动化。范围固定、价格固定——开工前即确认。',
-                'pricing.best': '最佳起点',
-                'pricing.scan.title': '自动化诊断',
-                'pricing.scan.from': '',
-                'pricing.scan.price': '€395',
-                'pricing.scan.unit': '固定价格',
-                'pricing.scan.desc': '找出自动化能为您节省最多时间和成本的环节。',
-                'pricing.scan.f1': '60–90分钟流程梳理',
-                'pricing.scan.f2': '3–5个具体自动化机会',
-                'pricing.scan.f3': '投资回报评估与行动计划',
-                'pricing.scan.cta': '预约自动化诊断',
-                'pricing.workflow.title': '单流程自动化',
-                'pricing.workflow.from': '起价',
-                'pricing.workflow.price': '€995',
-                'pricing.workflow.unit': '',
-                'pricing.workflow.desc': '端到端自动化一个具体业务流程。',
-                'pricing.workflow.f1': '邮件、PDF或Excel处理',
-                'pricing.workflow.f2': 'CRM更新与自动报表',
-                'pricing.workflow.f3': '兼容您现有的工具',
-                'pricing.workflow.cta': '自动化一个流程',
-                'pricing.business.title': '企业自动化套餐',
-                'pricing.business.from': '起价',
-                'pricing.business.price': '€2,500',
-                'pricing.business.unit': '',
-                'pricing.business.desc': '将多个流程打通，形成更智能的运营体系。',
-                'pricing.business.f1': '多个自动化流程',
-                'pricing.business.f2': 'AI助手与系统集成',
-                'pricing.business.f3': '管理数据看板',
-                'pricing.business.cta': '沟通您的方案',
-                'pricing.cto.title': '兼职技术负责人 / CTO',
-                'pricing.cto.from': '起价',
-                'pricing.cto.price': '€750',
-                'pricing.cto.unit': '/月',
-                'pricing.cto.desc': '无需全职招聘，即可获得资深技术领导力。',
-                'pricing.cto.f1': '技术战略',
-                'pricing.cto.f2': '架构指导',
-                'pricing.cto.f3': '供应商与工具评估',
-                'pricing.cto.f4': 'AI路线图',
-                'pricing.cto.cta': '联系技术负责人',
-                'pricing.custom.title': '需要定制方案？',
-                'pricing.custom.desc': '大型集成、定制软件或长期支持——我们一起梳理范围，并提供固定报价。',
-                'pricing.custom.cta': '获取报价',
-                'pricing.note': '以上价格均不含21%增值税。',
                 'about.label': '为什么选择 EcoVibe',
                 'about.title': '资深专业能力，<br><span class="gradient-text">没有代理公司的额外成本</span>',
                 'about.desc': '从需求梳理到落地实施，您全程直接与一位经验丰富的技术负责人合作。没有客户经理，没有转手给初级人员，也没有大型代理公司的额外开销。',
@@ -2552,32 +2978,17 @@
                 'feature.security.title': '固定价格，事先约定',
                 'feature.security.desc': '开工前明确范围和价格，不会有按小时计费的意外。',
                 'process.label': '合作流程',
-                'process.title': '从第一次通话到<span class="gradient-text">自动化上线</span>',
                 'process.desc': '简单、低风险。开工前您始终清楚范围和价格。',
-                'step.1.title': '20分钟通话',
-                'step.1.desc': '告诉我们哪些任务最耗费团队时间，无任何义务。',
-                'step.2.title': '自动化诊断',
-                'step.2.desc': '梳理您的工作流程，给出3–5个具体的自动化机会及ROI估算。',
                 'step.3.title': '开发实施',
-                'step.3.desc': '固定范围、固定价格。我们构建自动化并连接到您现有的工具。',
                 'step.4.title': '交付与支持',
                 'step.4.desc': '提供文档、简短培训，并在您需要时提供支持。',
                 'contact.label': '联系我们',
-                'contact.title': '预约您的<br><span class="gradient-text">自动化诊断</span>',
-                'contact.desc': '告诉我们哪些工作最耗费团队时间，我们将在24小时内回复并安排诊断。',
                 'form.name.label': '您的姓名',
                 'form.name.placeholder': '张三',
                 'form.email.label': '电子邮箱',
                 'form.email.placeholder': 'john@example.com',
                 'form.message.label': '您的留言',
                 'form.package.label': '我感兴趣的是',
-                'form.package.scan': '自动化诊断（€395）',
-                'form.package.workflow': '单流程自动化（€995起）',
-                'form.package.business': '企业自动化套餐（€2,500起）',
-                'form.package.cto': '兼职技术负责人 / CTO（€750/月起）',
-                'form.package.custom': '定制项目',
-                'form.message.placeholder': '哪些工作最耗时？例如：发票、报价、客户邮件……',
-                'form.submit': '预约自动化诊断',
                 'footer.product.services': '服务',
                 'footer.product.process': '流程',
                 'footer.product': '服务',
@@ -2589,15 +3000,6 @@
                 'footer.copyright': '© 2026 EcoVibe. 保留所有权利。',
                 'footer.email': '电子邮箱：<a href="mailto:info@ecovibe.space">info@ecovibe.space</a>',
                 'footer.kvk': 'EcoVibe · KVK 95066675 · 荷兰',
-                'services.label': '我们做什么',
-                'services.title': '我们提供的<span class="gradient-text">三项服务</span>',
-                'services.desc': '专注于最耗费中小企业时间的工作，而不是包揽一切。',
-                'service.1.title': 'AI与流程自动化',
-                'service.1.desc': '自动处理重复性的邮件、文档、CRM更新、报表和行政事务。',
-                'service.2.title': '定制业务工具',
-                'service.2.desc': '围绕您真实工作流程打造的小型内部系统、数据看板和门户。',
-                'service.3.title': '技术顾问',
-                'service.3.desc': '为需要资深技术能力、但无需全职招聘的中小企业提供兼职CTO / 技术负责人支持。',
                 'cap.label': '技术能力',
                 'cap.1.title': '云与基础设施',
                 'cap.1.desc': 'AWS、Azure与GCP——迁移、托管与成本优化。',
@@ -2605,8 +3007,6 @@
                 'cap.2.desc': '可扩展的系统设计、API以及各工具之间的集成。',
                 'cap.3.title': '安全与合规',
                 'cap.3.desc': '默认安全的配置、权限控制以及符合GDPR的数据处理。',
-                'cap.4.title': 'IT战略',
-                'cap.4.desc': '与业务目标一致的技术路线图和系统审计。',
                 'roi.label': '示例',
                 'roi.title': '自动化能为您<br><span class="gradient-text">节省多少时间</span>',
                 'roi.desc': '以下为小型办公团队的示例。自动化诊断会给出您企业的真实数据。',
@@ -2629,9 +3029,6 @@
                 'cred.2': 'AI与流程自动化',
                 'cred.3': '云架构',
                 'cred.4': '定制软件开发',
-                'automate.label': '应用示例',
-                'automate.title': '我们能<span class="gradient-text">自动化什么？</span>',
-                'automate.desc': '这些日常任务每周都在悄悄消耗小团队的大量时间。',
                 'automate.1.title': '邮件与客户咨询',
                 'automate.1.desc': '自动分类、标记并回复客户咨询，其余的转给对应负责人。',
                 'automate.2.title': 'PDF与文档处理',
@@ -2644,71 +3041,148 @@
                 'automate.5.desc': '基于您自己的文档和流程，回答员工问题的AI助手。',
                 'automate.6.title': '报价与客户入驻',
                 'automate.6.desc': '一键触发，自动生成报价并完成新客户入驻步骤。',
-                'automate.from': '项目 €995 起',
-                'automate.cta': '查看价格',
-                'form.package.call': '20分钟初步通话',
                 'footer.product.pricing': '价格',
             },
             nl: {
-                'meta.title': 'EcoVibe — AI-automatisering voor het mkb',
-                'meta.description': 'AI-automatisering en digitale maatwerkoplossingen voor het Nederlandse mkb. Automatiseer administratie, klantvragen, rapportages en interne workflows — zonder uw bestaande systemen te vervangen.',
+                'meta.title': 'EcoVibe — Websites, maatwerksoftware & AI-automatisering',
+                'meta.description': 'Websites, blogs en portfolio\'s, maatwerksoftware en AI-automatisering voor zzp\'ers, creatieven en mkb in Nederland. Gratis kennismaking, vaste prijs vooraf.',
+                'nav.services': 'Diensten',
+                'nav.automate': 'AI-voorbeelden',
+                'nav.contact': 'Gratis kennismaking',
+                'hero.badge': 'Websites, software & AI-automatisering in Nederland',
+                'hero.title': 'Van je eerste website<br>tot <span class="gradient-text">slimmer werken.</span>',
+                'hero.lead': 'Websites, blogs, portfolio\'s, maatwerksoftware en AI-automatisering — voor zzp\'ers, creatieven en het mkb.',
+                'hero.desc': 'Vertel wat je nodig hebt en we bouwen het samen, voor een prijs die vooraf vaststaat. Weet je nog niet wat er kan? Daar is het gratis kennismakingsgesprek voor.',
+                'hero.cta': 'Plan een gratis kennismaking',
+                'hero.learn': 'Bekijk diensten & prijzen',
+                'services.label': 'Diensten',
+                'services.title': 'Waar ben je naar <span class="gradient-text">op zoek?</span>',
+                'services.desc': 'Kies wat bij je past. Elke dienst heeft eigen prijzen, dus je ziet alleen wat voor jou relevant is.',
+                'door.web.for': 'Voor zzp\'ers, creatieven, verenigingen en kleine bedrijven',
+                'door.web.title': 'Ik wil een website',
+                'door.web.1': 'Een persoonlijke of cv-website',
+                'door.web.2': 'Een portfolio om je werk te laten zien',
+                'door.web.3': 'Een blog die je zelf bijhoudt',
+                'door.web.4': 'Een website voor je bedrijf',
+                'door.web.price': '<small>vanaf</small> €350',
+                'door.web.link': 'Bekijk websiteprijzen',
+                'door.soft.for': 'Voor als standaardsoftware net niet past',
+                'door.soft.title': 'Ik wil software op maat',
+                'door.soft.1': 'Boekings-, bestel- of offertetools',
+                'door.soft.2': 'Klantportalen en ledenomgevingen',
+                'door.soft.3': 'Dashboards en interne systemen',
+                'door.soft.4': 'Je bestaande apps aan elkaar koppelen',
+                'door.soft.price': '<small>vanaf</small> €995',
+                'door.soft.link': 'Bekijk softwareprijzen',
+                'door.ai.for': 'Voor teams die uren kwijt zijn aan e-mail, pdf\'s en Excel',
+                'door.ai.title': 'Ik wil minder handwerk',
+                'door.ai.1': 'Klantmails sorteren en beantwoorden',
+                'door.ai.2': 'Facturen en formulieren automatisch uitlezen',
+                'door.ai.3': 'Rapportages die zichzelf maken',
+                'door.ai.4': 'Een assistent die je documenten kent',
+                'door.ai.price': 'Gratis eerste gesprek',
+                'door.ai.link': 'Bekijk wat AI kan',
+                'door.cto.for': 'Voor bedrijven zonder eigen IT\'er',
+                'door.cto.title': 'Ik zoek een technische partner',
+                'door.cto.1': 'De juiste tools kiezen',
+                'door.cto.2': 'Advies over cloud en architectuur',
+                'door.cto.3': 'Beveiliging en AVG-checks',
+                'door.cto.4': 'Een AI-roadmap voor je bedrijf',
+                'door.cto.price': '<small>vanaf</small> €750<small>/maand</small>',
+                'door.cto.link': 'Bekijk adviesprijzen',
+                'services.unsure': 'Twijfel je? Plan een gratis gesprek van 20 minuten en we zoeken het samen uit.',
+                'services.unsure.cta': 'Plan een gratis gesprek',
+                'cap.4.title': 'Web- & appontwikkeling',
+                'cap.4.desc': 'Snelle, toegankelijke websites en webapps, gebouwd om gevonden te worden in Google.',
+                'automate.label': 'AI-voorbeelden',
+                'automate.title': 'Wat kan <span class="gradient-text">AI voor je doen?</span>',
+                'automate.desc': 'Alledaagse taken die het je uit handen kan nemen. Je hoeft zelf niets technisch te weten.',
+                'automate.from': 'Begin met een gratis gesprek of een Automatiseringsscan (€395)',
+                'automate.cta': 'Bekijk automatiseringsprijzen',
+                'pricing.label': 'Prijzen',
+                'pricing.title': 'Betaal voor wat je nodig hebt.<br><span class="gradient-text">Niets meer.</span>',
+                'pricing.desc': 'Elk project begint met een gratis gesprek van 20 minuten. Je krijgt een vaste prijs voordat we beginnen.',
+                'tab.web': 'Websites',
+                'tab.web.from': 'vanaf €350',
+                'tab.soft': 'Maatwerksoftware',
+                'tab.soft.from': 'vanaf €995',
+                'tab.ai': 'AI-automatisering',
+                'tab.ai.from': 'gratis eerste gesprek',
+                'tab.cto': 'Technisch advies',
+                'tab.cto.from': 'vanaf €750/maand',
+                'price.web.1.title': 'One-page website',
+                'price.web.1.desc': 'Een persoonlijke pagina, cv of landingspagina, met contactformulier.',
+                'price.web.1.price': '<small>vanaf</small> €350',
+                'price.web.2.title': 'Portfoliowebsite',
+                'price.web.2.desc': 'Laat je werk zien met galerijen en een pagina per project.',
+                'price.web.2.price': '<small>vanaf</small> €650',
+                'price.web.3.title': 'Blog',
+                'price.web.3.desc': 'Zelf schrijven en publiceren, ingericht om gevonden te worden in Google.',
+                'price.web.3.price': '<small>vanaf</small> €650',
+                'price.web.4.title': 'Bedrijfswebsite',
+                'price.web.4.desc': 'Meerdere pagina\'s voor je diensten, team en contactgegevens, desgewenst in meerdere talen.',
+                'price.web.4.price': '<small>vanaf</small> €1.200',
+                'price.web.note': 'Elke site werkt op telefoon, tablet en desktop. Kosten voor domein en hosting bespreken we vooraf.',
+                'price.web.cta': 'Vraag naar een website',
+                'price.soft.1.title': 'Apps koppelen',
+                'price.soft.1.desc': 'Koppel je webshop, boekhouding, CRM of spreadsheets zodat gegevens vanzelf doorstromen.',
+                'price.soft.1.price': '<small>vanaf</small> €995',
+                'price.soft.2.title': 'Kleine bedrijfstool',
+                'price.soft.2.desc': 'Een boekings-, bestel-, offerte- of rekentool die één ding goed doet.',
+                'price.soft.2.price': '<small>vanaf</small> €1.500',
+                'price.soft.3.title': 'Webapp of portaal',
+                'price.soft.3.desc': 'Inloggen, klantomgevingen, dashboards en data, gebouwd rond jouw manier van werken.',
+                'price.soft.3.price': 'Vaste offerte',
+                'price.soft.4.title': 'Je bestaande software',
+                'price.soft.4.desc': 'Verbeteringen en nieuwe functies voor een systeem dat je al hebt.',
+                'price.soft.4.price': 'Vaste offerte',
+                'price.soft.note': 'Grotere projecten bouwen we in kleine stappen, zodat je snel werkende resultaten ziet.',
+                'price.soft.cta': 'Bespreek je idee',
+                'price.ai.1.title': 'Kennismakingsgesprek',
+                'price.ai.1.desc': '20 minuten om te kijken wat er te automatiseren valt. Vrijblijvend.',
+                'price.ai.1.price': 'Gratis',
+                'price.ai.2.title': 'Automatiseringsscan',
+                'price.ai.2.desc': 'Een review van 60–90 minuten van je werkprocessen, met 3–5 concrete kansen en een ROI-inschatting.',
+                'price.ai.2.price': '€395 <small>vast</small>',
+                'price.ai.3.title': 'Workflow-automatisering',
+                'price.ai.3.desc': 'Eén proces van begin tot eind geautomatiseerd: e-mail, pdf, Excel, CRM of rapportage.',
+                'price.ai.3.price': '<small>vanaf</small> €995',
+                'price.ai.4.title': 'Bedrijfsautomatisering Pakket',
+                'price.ai.4.desc': 'Meerdere workflows gekoppeld, met AI-assistenten en een managementdashboard.',
+                'price.ai.4.price': '<small>vanaf</small> €2.500',
+                'price.ai.note': 'Begin met het gratis gesprek of de scan en automatiseer daarna één workflow tegelijk.',
+                'price.ai.cta': 'Boek een Automatiseringsscan',
+                'price.cto.1.title': 'Fractional Tech Lead / CTO',
+                'price.cto.1.desc': 'Senior technisch leiderschap zonder vaste aanstelling: strategie, architectuur, leveranciersreviews en een AI-roadmap.',
+                'price.cto.1.price': '<small>vanaf</small> €750<small>/maand</small>',
+                'price.cto.note': 'Omvang en uren spreken we vooraf met je af.',
+                'price.cto.cta': 'Spreek een Tech Lead',
+                'pricing.custom.title': 'Iets anders nodig?',
+                'pricing.custom.desc': 'Een mobiele app, een grotere koppeling of doorlopende ondersteuning — we bepalen samen de omvang en sturen een vaste offerte.',
+                'pricing.custom.cta': 'Vraag een offerte aan',
+                'pricing.note': 'Alle prijzen excl. 21% btw.',
+                'process.title': 'Van eerste gesprek tot <span class="gradient-text">livegang</span>',
+                'step.1.title': 'Gratis gesprek van 20 min',
+                'step.1.desc': 'Vertel wat je nodig hebt — een website, een tool of minder administratie. Vrijblijvend.',
+                'step.2.title': 'Plan & vaste prijs',
+                'step.2.desc': 'We stellen een plan op met een vaste prijs. Bij automatisering kan dit beginnen met een scan.',
+                'step.3.desc': 'We bouwen het stap voor stap en koppelen het aan de tools die je al gebruikt.',
+                'contact.title': 'Vertel ons wat<br><span class="gradient-text">je nodig hebt</span>',
+                'contact.desc': 'Een website, een tool of minder administratie — beschrijf het in je eigen woorden. We reageren binnen 24 uur.',
+                'form.package.call': 'Gratis kennismaking (20 min)',
+                'form.package.website': 'Website, blog of portfolio (vanaf €350)',
+                'form.package.software': 'Maatwerksoftware (vanaf €995)',
+                'form.package.scan': 'Automatiseringsscan (€395)',
+                'form.package.workflow': 'Workflow-automatisering (vanaf €995)',
+                'form.package.business': 'Bedrijfsautomatisering Pakket (vanaf €2.500)',
+                'form.package.cto': 'Fractional Tech Lead / CTO (vanaf €750/maand)',
+                'form.package.custom': 'Iets anders',
+                'form.message.placeholder': 'Wat heb je nodig? Bijv. een portfoliosite, een boekingstool of hulp met facturen...',
+                'form.submit': 'Verstuur bericht',
                 logo: 'EcoVibe',
                 'nav.about': 'Over ons',
-                'nav.services': 'Wat We Automatiseren',
                 'nav.pricing': 'Prijzen',
                 'nav.process': 'Werkwijze',
-                'nav.contact': 'Boek een Scan',
-                'hero.badge': 'AI-automatisering voor het mkb',
-                'hero.title': 'Automatiseer Repetitief Werk.<br>Bespaar Tijd. <span class="gradient-text">Groei Slimmer.</span>',
-                'hero.lead': 'AI-automatisering en digitale maatwerkoplossingen voor het Nederlandse mkb.',
-                'hero.desc': 'Wij helpen mkb-bedrijven administratie, klantvragen, rapportages en interne workflows te automatiseren — zonder de systemen te vervangen die u al gebruikt.',
-                'hero.cta': 'Boek een Automatiseringsscan',
-                'hero.learn': 'Bekijk Pakketten',
-                'pricing.label': 'Pakketten & Prijzen',
-                'pricing.title': 'Heldere Pakketten.<br><span class="gradient-text">Geen Verrassingen.</span>',
-                'pricing.desc': 'Begin klein met een scan en automatiseer daarna stap voor stap. Vaste scope, vaste prijs — vooraf afgesproken.',
-                'pricing.best': 'Beste manier om te starten',
-                'pricing.scan.title': 'Automatiseringsscan',
-                'pricing.scan.from': '',
-                'pricing.scan.price': '€395',
-                'pricing.scan.unit': 'vaste prijs',
-                'pricing.scan.desc': 'Ontdek waar automatisering u de meeste tijd en kosten bespaart.',
-                'pricing.scan.f1': 'Workflow-analyse van 60–90 min',
-                'pricing.scan.f2': '3–5 concrete automatiseringskansen',
-                'pricing.scan.f3': 'ROI-inschatting & actieplan',
-                'pricing.scan.cta': 'Boek een Automatiseringsscan',
-                'pricing.workflow.title': 'Workflow-automatisering',
-                'pricing.workflow.from': 'Vanaf',
-                'pricing.workflow.price': '€995',
-                'pricing.workflow.unit': '',
-                'pricing.workflow.desc': 'Automatiseer één specifiek proces van begin tot eind.',
-                'pricing.workflow.f1': 'Verwerking van e-mail, PDF of Excel',
-                'pricing.workflow.f2': 'CRM-updates & automatische rapportages',
-                'pricing.workflow.f3': 'Werkt met uw bestaande tools',
-                'pricing.workflow.cta': 'Automatiseer een Workflow',
-                'pricing.business.title': 'Bedrijfsautomatisering Pakket',
-                'pricing.business.from': 'Vanaf',
-                'pricing.business.price': '€2.500',
-                'pricing.business.unit': '',
-                'pricing.business.desc': 'Verbind meerdere workflows tot één slimmere bedrijfsvoering.',
-                'pricing.business.f1': 'Meerdere geautomatiseerde workflows',
-                'pricing.business.f2': 'AI-assistenten & systeemintegraties',
-                'pricing.business.f3': 'Management-dashboard',
-                'pricing.business.cta': 'Bespreek uw Pakket',
-                'pricing.cto.title': 'Fractional Tech Lead / CTO',
-                'pricing.cto.from': 'Vanaf',
-                'pricing.cto.price': '€750',
-                'pricing.cto.unit': '/maand',
-                'pricing.cto.desc': 'Senior technisch leiderschap zonder fulltime aanstelling.',
-                'pricing.cto.f1': 'Technologiestrategie',
-                'pricing.cto.f2': 'Architectuuradvies',
-                'pricing.cto.f3': 'Beoordeling van leveranciers & tools',
-                'pricing.cto.f4': 'AI-roadmap',
-                'pricing.cto.cta': 'Spreek een Tech Lead',
-                'pricing.custom.title': 'Iets op maat nodig?',
-                'pricing.custom.desc': 'Grotere integraties, maatwerksoftware of doorlopende ondersteuning — we bepalen samen de scope en sturen een vaste offerte.',
-                'pricing.custom.cta': 'Vraag een Offerte Aan',
-                'pricing.note': 'Alle prijzen excl. 21% btw.',
                 'about.label': 'Waarom EcoVibe',
                 'about.title': 'Senior Expertise.<br><span class="gradient-text">Geen Bureau-overhead.</span>',
                 'about.desc': 'U werkt rechtstreeks met een ervaren Tech Lead — van verkenning tot implementatie. Geen accountmanagers, geen overdracht aan junioren, geen overhead van een groot bureau.',
@@ -2719,32 +3193,17 @@
                 'feature.security.title': 'Vaste prijs, vooraf afgesproken',
                 'feature.security.desc': 'Heldere scope en prijs voordat we beginnen. Geen verrassingen achteraf.',
                 'process.label': 'Werkwijze',
-                'process.title': 'Van Eerste Gesprek tot <span class="gradient-text">Werkende Automatisering</span>',
                 'process.desc': 'Een eenvoudig traject met weinig risico. U kent altijd de scope en prijs voordat het werk begint.',
-                'step.1.title': 'Gesprek van 20 min',
-                'step.1.desc': 'Vertel welke taken uw team de meeste tijd kosten. Vrijblijvend.',
-                'step.2.title': 'Automatiseringsscan',
-                'step.2.desc': 'We brengen uw workflows in kaart en leveren 3–5 concrete kansen met een ROI-inschatting.',
                 'step.3.title': 'Bouwen',
-                'step.3.desc': 'Vaste scope, vaste prijs. We bouwen de automatisering en koppelen die aan uw bestaande tools.',
                 'step.4.title': 'Overdracht & support',
                 'step.4.desc': 'Documentatie, een korte training en ondersteuning wanneer u die nodig heeft.',
                 'contact.label': 'Contact',
-                'contact.title': 'Boek uw<br><span class="gradient-text">Automatiseringsscan</span>',
-                'contact.desc': 'Vertel ons welke taken de meeste tijd van uw team kosten. Wij reageren binnen 24 uur om uw scan in te plannen.',
                 'form.name.label': 'Uw Naam',
                 'form.name.placeholder': 'Jan Jansen',
                 'form.email.label': 'E-mail',
                 'form.email.placeholder': 'jan@voorbeeld.nl',
                 'form.message.label': 'Uw Bericht',
                 'form.package.label': 'Ik heb interesse in',
-                'form.package.scan': 'Automatiseringsscan (€395)',
-                'form.package.workflow': 'Workflow-automatisering (vanaf €995)',
-                'form.package.business': 'Bedrijfsautomatisering Pakket (vanaf €2.500)',
-                'form.package.cto': 'Fractional Tech Lead / CTO (vanaf €750/maand)',
-                'form.package.custom': 'Maatwerkproject',
-                'form.message.placeholder': 'Welke taken kosten de meeste tijd? Bijv. facturen, offertes, klantmails...',
-                'form.submit': 'Boek een Automatiseringsscan',
                 'footer.product.services': 'Diensten',
                 'footer.product.process': 'Werkwijze',
                 'footer.product': 'Diensten',
@@ -2756,15 +3215,6 @@
                 'footer.copyright': '© 2026 EcoVibe. Alle rechten voorbehouden.',
                 'footer.email': 'E-mail: <a href="mailto:info@ecovibe.space">info@ecovibe.space</a>',
                 'footer.kvk': 'EcoVibe · KVK 95066675 · Nederland',
-                'services.label': 'Wat We Doen',
-                'services.title': 'Drie Manieren Waarop We <span class="gradient-text">Helpen</span>',
-                'services.desc': 'Gericht op het werk dat mkb-bedrijven de meeste tijd kost — niet op alles tegelijk.',
-                'service.1.title': 'AI- & Workflow-automatisering',
-                'service.1.desc': 'Automatiseer repetitieve e-mails, documenten, CRM-updates, rapportages en administratief werk.',
-                'service.2.title': 'Maatwerk Bedrijfstools',
-                'service.2.desc': 'Kleine interne systemen, dashboards en portalen, gebouwd rond uw werkelijke workflow.',
-                'service.3.title': 'Technologieadvies',
-                'service.3.desc': 'Fractional CTO / Tech Lead-ondersteuning voor mkb-bedrijven die senior technische expertise nodig hebben zonder iemand fulltime aan te nemen.',
                 'cap.label': 'Technische expertise',
                 'cap.1.title': 'Cloud & Infrastructuur',
                 'cap.1.desc': 'AWS, Azure en GCP — migratie, hosting en kostenoptimalisatie.',
@@ -2772,8 +3222,6 @@
                 'cap.2.desc': 'Schaalbaar systeemontwerp, API\'s en koppelingen tussen uw tools.',
                 'cap.3.title': 'Beveiliging & Compliance',
                 'cap.3.desc': 'Standaard veilige inrichting, toegangsbeheer en AVG-bewuste gegevensverwerking.',
-                'cap.4.title': 'IT-strategie',
-                'cap.4.desc': 'Technologie-roadmaps en systeemaudits afgestemd op uw bedrijfsdoelen.',
                 'roi.label': 'Voorbeeld',
                 'roi.title': 'Wat Automatisering Oplevert<br>in <span class="gradient-text">Bespaarde Uren</span>',
                 'roi.desc': 'Een illustratief voorbeeld voor een klein kantoorteam. Uw scan laat de echte cijfers voor uw bedrijf zien.',
@@ -2796,9 +3244,6 @@
                 'cred.2': 'AI & workflow-automatisering',
                 'cred.3': 'Cloudarchitectuur',
                 'cred.4': 'Maatwerk softwareontwikkeling',
-                'automate.label': 'Voorbeelden',
-                'automate.title': 'Wat Kunnen We <span class="gradient-text">Automatiseren?</span>',
-                'automate.desc': 'Typische taken die kleine teams ongemerkt elke week uren kosten.',
                 'automate.1.title': 'E-mail & klantvragen',
                 'automate.1.desc': 'Inkomende vragen automatisch sorteren, labelen en beantwoorden — de rest gaat naar de juiste persoon.',
                 'automate.2.title': 'PDF- & documentverwerking',
@@ -2811,9 +3256,6 @@
                 'automate.5.desc': 'Een AI-assistent die vragen van medewerkers beantwoordt op basis van uw eigen documenten en procedures.',
                 'automate.6.title': 'Offertes & onboarding',
                 'automate.6.desc': 'Offertes genereren en onboardingstappen voor nieuwe klanten starten met één trigger.',
-                'automate.from': 'Projecten vanaf €995',
-                'automate.cta': 'Bekijk Prijzen',
-                'form.package.call': 'Kennismakingsgesprek (20 min)',
                 'footer.product.pricing': 'Prijzen',
             }
         };
@@ -2921,6 +3363,47 @@
                 navLinks.classList.remove('open');
                 hamburger.classList.remove('open');
                 hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════
+        // PRICE TABS — one price list per kind of project
+        // ═══════════════════════════════════════════════════
+        const priceTabs = [...document.querySelectorAll('.price-tab')];
+        const pricePanels = priceTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+        function selectPriceTab(tab, { focus = false, animate = true } = {}) {
+            priceTabs.forEach((t, i) => {
+                const on = t === tab;
+                t.setAttribute('aria-selected', String(on));
+                t.tabIndex = on ? 0 : -1;
+                pricePanels[i].hidden = !on;
+                pricePanels[i].classList.remove('is-entering');
+                if (on && animate) {
+                    void pricePanels[i].offsetWidth;
+                    pricePanels[i].classList.add('is-entering');
+                }
+            });
+            if (focus) tab.focus();
+        }
+
+        priceTabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => selectPriceTab(tab));
+            tab.addEventListener('keydown', (e) => {
+                const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+                if (step) {
+                    e.preventDefault();
+                    selectPriceTab(priceTabs[(i + step + priceTabs.length) % priceTabs.length], { focus: true });
+                }
+            });
+        });
+        if (priceTabs.length) selectPriceTab(priceTabs[0], { animate: false });
+
+        // Links elsewhere on the page open the matching price list
+        document.querySelectorAll('[data-tab]').forEach(link => {
+            link.addEventListener('click', () => {
+                const tab = document.getElementById('tab-' + link.getAttribute('data-tab'));
+                if (tab) selectPriceTab(tab);
             });
         });
 
