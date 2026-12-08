@@ -1,0 +1,63 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { langPaths, href, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { industries } from '../../../data/industries';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+
+const c = {
+    title: {
+        en: 'Industries — E-commerce, Logistics, Professional Services | EcoVibe',
+        nl: 'Sectoren — E-commerce, logistiek, zakelijke dienstverlening | EcoVibe',
+        zh: '服务行业——电商、物流、专业服务与小企业 | EcoVibe',
+    },
+    desc: {
+        en: 'How EcoVibe helps marketplace sellers, 3PL warehouses, professional service firms and small businesses — with software we have actually built.',
+        nl: 'Hoe EcoVibe marketplace-verkopers, 3PL-magazijnen, zakelijke dienstverleners en kleine bedrijven helpt — met software die we echt gebouwd hebben.',
+        zh: 'EcoVibe 如何用真实构建过的软件，帮助平台卖家、3PL 仓库、专业服务企业和小型企业。',
+    },
+    h1: {
+        en: 'Where our experience <span class="gradient-text">comes from</span>',
+        nl: 'Waar onze ervaring <span class="gradient-text">vandaan komt</span>',
+        zh: '我们的经验<span class="gradient-text">从何而来</span>',
+    },
+    lead: {
+        en: 'We focus on sectors where we have built and run real systems ourselves. Each page shows what we built, not what we would like to build.',
+        nl: 'We richten ons op sectoren waarin we zelf echte systemen hebben gebouwd en draaien. Elke pagina laat zien wat we gebouwd hebben, niet wat we graag zouden bouwen.',
+        zh: '我们专注于自己真正构建并运营过系统的行业。每个页面展示的都是我们已经做出来的东西，而不是设想。',
+    },
+    other: {
+        en: 'Not in this list? Most of what we build — integrations, portals, automation — works across sectors. Tell us about your process.',
+        nl: 'Staat uw sector er niet tussen? Het meeste wat we bouwen — koppelingen, portalen, automatisering — werkt in elke sector. Vertel ons over uw proces.',
+        zh: '没有您所在的行业？我们构建的大部分系统——集成、门户、自动化——都可以跨行业使用。欢迎告诉我们您的业务流程。',
+    },
+};
+const crumbs = [{ name: ui.nav.industries[lang], path: 'industries/' }];
+---
+<Base lang={lang} path="industries/" title={c.title[lang]} description={c.desc[lang]} crumbs={crumbs}>
+    <PageHero lang={lang} label={ui.nav.industries[lang]} title={c.h1[lang]} lead={c.lead[lang]} crumbs={crumbs} />
+
+    <section class="section">
+        <div class="container">
+            <ul class="svc-list">
+                {industries.map((i) => (
+                    <li class="svc-item">
+                        <a href={href(lang, `industries/${i.slug}/`)}>
+                            <Fragment set:html={i.icon} />
+                            <h3>{i.name[lang]}</h3>
+                            <p>{i.short[lang]}</p>
+                            <span class="svc-price">{ui.cta.learnMore[lang]}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+            <p class="section-desc" style="margin-top: 2rem">{c.other[lang]}</p>
+        </div>
+    </section>
+
+    <CtaBand lang={lang} />
+</Base>

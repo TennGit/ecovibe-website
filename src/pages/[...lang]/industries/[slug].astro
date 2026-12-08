@@ -1,0 +1,170 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Faq from '../../../components/Faq.astro';
+import CaseCard from '../../../components/CaseCard.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import PriceList from '../../../components/PriceList.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { langItemPaths, href, abs, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { industries, type Industry } from '../../../data/industries';
+import { cases } from '../../../data/cases';
+import { products, productBySlug } from '../../../data/products';
+import { serviceBySlug } from '../../../data/services';
+import { rowsFor } from '../../../data/pricing';
+
+export const getStaticPaths = () => langItemPaths(industries);
+const { lang, item: ind } = Astro.props as { lang: Lang; item: Industry };
+
+const c = {
+    pains: { en: 'Sound familiar?', nl: 'Herkenbaar?', zh: '这些情况是否似曾相识？' },
+    build: { en: 'What we build for you', nl: 'Wat we voor u bouwen', zh: '我们为您构建什么' },
+    proof: { en: 'Built and running', nl: 'Gebouwd en in gebruik', zh: '已构建并投入运行' },
+    services: { en: 'Related services', nl: 'Bijbehorende diensten', zh: '相关服务' },
+    pricing: { en: 'Fixed prices', nl: 'Vaste prijzen', zh: '固定价格' },
+    faq: { en: 'Frequently asked questions', nl: 'Veelgestelde vragen', zh: '常见问题' },
+    other: { en: 'Other industries', nl: 'Andere sectoren', zh: '其他行业' },
+};
+
+const relCases = ind.cases.map((s) => cases.find((x) => x.slug === s)!).filter(Boolean);
+// Products are shown only when no case study on this page already covers them.
+const relProducts = ind.products.map(productBySlug).filter((p) => !p.caseSlug || !ind.cases.includes(p.caseSlug));
+const relServices = ind.services.map(serviceBySlug);
+const rows = ind.slug === 'small-businesses' ? rowsFor('web-development') : [];
+const crumbs = [
+    { name: ui.nav.industries[lang], path: 'industries/' },
+    { name: ind.name[lang], path: `industries/${ind.slug}/` },
+];
+
+const serviceLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: ind.metaTitle[lang].replace(/ \| EcoVibe$/, ''),
+    description: ind.metaDesc[lang],
+    url: abs(lang, `industries/${ind.slug}/`),
+    provider: { '@id': 'https://www.ecovibe.space/#organization' },
+    audience: { '@type': 'BusinessAudience', name: ind.name[lang] },
+    areaServed: [{ '@type': 'Country', name: 'Netherlands' }, { '@type': 'Place', name: 'Europe' }],
+};
+const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: ind.faq[lang].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base lang={lang} path={`industries/${ind.slug}/`} title={ind.metaTitle[lang]} description={ind.metaDesc[lang]} crumbs={crumbs} jsonLd={[serviceLd, faqLd]}>
+    <PageHero lang={lang} label={ind.name[lang]} title={ind.h1[lang]} lead={ind.lead[lang]} crumbs={crumbs}>
+        <Fragment slot="actions">
+            <a class="btn-primary" href={`${href(lang, 'contact/')}?need=${ind.need}`}>{ui.cta.talk[lang]}</a>
+            <a class="btn-secondary" href="#proof">{c.proof[lang]}</a>
+        </Fragment>
+    </PageHero>
+
+    <section class="section">
+        <div class="container two-col">
+            <div>
+                <h2>{c.pains[lang]}</h2>
+                <div class="point-grid point-grid--single">
+                    {ind.pains[lang].map((p) => (
+                        <div class="point">
+                            <h3>{p.t}</h3>
+                            <p>{p.d}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div>
+                <h2>{c.build[lang]}</h2>
+                <div class="point-grid point-grid--single">
+                    {ind.build[lang].map((p) => (
+                        <div class="point">
+                            <h3>{p.t}</h3>
+                            <p>{p.d}</p>
+                        </div>
+                    ))}
+                </div>
+                {ind.slug === 'e-commerce' && (
+                    <p style="margin-top: 1.25rem"><a class="text-link" href={href(lang, 'bol-com-integration/')}>{ui.nav.bolIntegration[lang]} →</a></p>
+                )}
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--deep" id="proof">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-label">{ui.nav.cases[lang]}</span>
+                <h2 class="section-title">{c.proof[lang]}</h2>
+                <p class="section-desc">{ind.proofIntro[lang]}</p>
+            </div>
+            {relCases.length > 0 && (
+                <div class="case-grid">
+                    {relCases.map((item) => <CaseCard lang={lang} item={item} index={cases.indexOf(item)} />)}
+                </div>
+            )}
+            {relProducts.length > 0 && (
+                <div class:list={['product-grid', { 'product-grid--single': relProducts.length === 1 }]}>
+                    {relProducts.map((p) => <ProductCard lang={lang} product={p} />)}
+                </div>
+            )}
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container two-col">
+            <div>
+                {rows.length > 0 ? (
+                    <>
+                        <span class="section-label">{c.pricing[lang]}</span>
+                        <h2>{serviceBySlug('web-development').name[lang]}</h2>
+                        <div class="price-block">
+                            <PriceList lang={lang} rows={rows} />
+                        </div>
+                        <p class="pricing-note">{ui.vat[lang]}</p>
+                    </>
+                ) : (
+                    <>
+                        <span class="section-label">{c.services[lang]}</span>
+                        <ul class="svc-list svc-list--stack">
+                            {relServices.map((s) => (
+                                <li class="svc-item">
+                                    <a href={href(lang, `services/${s.slug}/`)}>
+                                        <Fragment set:html={s.icon} />
+                                        <h3>{s.name[lang]}</h3>
+                                        <p>{s.short[lang]}</p>
+                                        <span class="svc-price">{ui.cta.learnMore[lang]}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </>
+                )}
+            </div>
+            <div>
+                <span class="section-label">{c.faq[lang]}</span>
+                <Faq items={ind.faq[lang]} />
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--deep">
+        <div class="container">
+            <span class="section-label">{c.other[lang]}</span>
+            <ul class="svc-list">
+                {industries.filter((o) => o.slug !== ind.slug).map((o) => (
+                    <li class="svc-item">
+                        <a href={href(lang, `industries/${o.slug}/`)}>
+                            <Fragment set:html={o.icon} />
+                            <h3>{o.name[lang]}</h3>
+                            <p>{o.short[lang]}</p>
+                            <span class="svc-price">{ui.cta.learnMore[lang]}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <CtaBand lang={lang} need={ind.need} />
+</Base>

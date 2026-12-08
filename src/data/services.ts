@@ -454,3 +454,32 @@ export const services: Service[] = [
 ];
 
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug)!;
+
+// <title> per service page, worded for what people search in each language.
+export const serviceTitles: Record<string, L> = {
+    'ai-automation': {
+        en: 'AI Automation for SMEs in the Netherlands | EcoVibe',
+        nl: 'AI-automatisering voor het mkb | EcoVibe',
+        zh: 'AI 自动化服务 · 荷兰中小企业 | EcoVibe',
+    },
+    'custom-software': {
+        en: 'Custom Software Development in the Netherlands | EcoVibe',
+        nl: 'Maatwerk software laten maken | EcoVibe',
+        zh: '定制软件开发 · 荷兰 | EcoVibe',
+    },
+    'api-integration': {
+        en: 'API Integration Services — Marketplaces, ERP & Accounting | EcoVibe',
+        nl: 'API-koppeling laten maken | Marketplaces, ERP & boekhouding | EcoVibe',
+        zh: 'API 系统集成 · 电商平台、ERP 与财务软件 | EcoVibe',
+    },
+    'web-development': {
+        en: 'Business Website Development, Fixed Prices | EcoVibe',
+        nl: 'Website laten maken tegen vaste prijzen | EcoVibe',
+        zh: '企业网站开发 · 固定价格 | EcoVibe',
+    },
+    'tech-consulting': {
+        en: 'Fractional Tech Lead & Technical Consulting | EcoVibe',
+        nl: 'Tech lead inhuren & technisch advies | EcoVibe',
+        zh: '兼职技术负责人与技术咨询 | EcoVibe',
+    },
+};

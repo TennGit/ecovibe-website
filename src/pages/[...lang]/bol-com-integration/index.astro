@@ -1,0 +1,214 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Faq from '../../../components/Faq.astro';
+import CaseCard from '../../../components/CaseCard.astro';
+import PriceList from '../../../components/PriceList.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { langPaths, href, abs, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { cases } from '../../../data/cases';
+import { rowsFor } from '../../../data/pricing';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+
+// Landing page for "bol.com koppeling laten maken" / "bol.com API integration".
+const c = {
+    title: {
+        en: 'bol.com Integration & Retailer API Development | EcoVibe',
+        nl: 'bol.com-koppeling laten maken | Retailer API-specialist | EcoVibe',
+        zh: 'bol.com 系统对接与 Retailer API 开发 | EcoVibe',
+    },
+    desc: {
+        en: 'Connect bol.com to your webshop, warehouse or accounting software. Built on the bol.com Retailer API by the team behind BlueSKU, Verkoopmate and BlueScout. From €995.',
+        nl: 'Koppel bol.com aan uw webshop, magazijn of boekhouding. Gebouwd op de bol.com Retailer API door het team achter BlueSKU, Verkoopmate en BlueScout. Vanaf €995.',
+        zh: '将 bol.com 与您的网店、仓库或财务软件打通。由 BlueSKU、Verkoopmate 和 BlueScout 背后的团队基于 bol.com Retailer API 开发。€995 起。',
+    },
+    label: { en: 'bol.com integration', nl: 'bol.com-koppeling', zh: 'bol.com 对接' },
+    h1: {
+        en: 'A bol.com integration from a team <span class="gradient-text">that uses the API every day</span>',
+        nl: 'Een bol.com-koppeling van een team <span class="gradient-text">dat de API elke dag gebruikt</span>',
+        zh: '由<span class="gradient-text">每天都在调用 bol.com API</span>的团队来做您的对接',
+    },
+    lead: {
+        en: 'We run three products on the bol.com APIs: a warehouse system, automatic VAT invoicing and product research. If you need orders, stock, labels or invoices to flow between bol.com and your own systems, we have already solved most of the hard parts.',
+        nl: 'We draaien drie producten op de bol.com-API’s: een magazijnsysteem, automatische btw-facturatie en productonderzoek. Moeten orders, voorraad, labels of facturen tussen bol.com en uw eigen systemen stromen, dan hebben we de lastigste delen al eens opgelost.',
+        zh: '我们有三款产品运行在 bol.com API 之上：仓储系统、自动增值税开票和选品研究。如果您需要让订单、库存、面单或发票在 bol.com 与自有系统之间自动流转，其中最棘手的部分我们大多已经解决过。',
+    },
+    connectLabel: { en: 'What can be connected', nl: 'Wat kan er gekoppeld worden', zh: '可以对接哪些内容' },
+    connect: {
+        en: [
+            { t: 'Orders', d: 'New orders into your webshop, ERP or warehouse system, including several bol.com shops at once.' },
+            { t: 'Offers and stock', d: 'Stock levels from one source of truth back to bol.com, to prevent overselling.' },
+            { t: 'Shipments and labels', d: 'Shipment confirmations with track & trace, and VVB (Verzenden via bol) labels in bulk.' },
+            { t: 'Invoices', d: 'VAT invoices and credit notes uploaded to bol.com for anonymised buyers.' },
+            { t: 'Returns', d: 'Returns registered and handled in your own system, with stock corrected automatically.' },
+            { t: 'Product and market data', d: 'Catalogue, ranking and search-term data for reporting and product research.' },
+        ],
+        nl: [
+            { t: 'Orders', d: 'Nieuwe orders naar uw webshop, ERP of magazijnsysteem, ook voor meerdere bol.com-winkels tegelijk.' },
+            { t: 'Aanbod en voorraad', d: 'Voorraad vanuit één bron terug naar bol.com, om oververkoop te voorkomen.' },
+            { t: 'Zendingen en labels', d: 'Verzendbevestigingen met track & trace, en VVB-labels (Verzenden via bol) in bulk.' },
+            { t: 'Facturen', d: 'Btw-facturen en creditnota’s geüpload naar bol.com voor geanonimiseerde kopers.' },
+            { t: 'Retouren', d: 'Retouren geregistreerd en afgehandeld in uw eigen systeem, met automatisch gecorrigeerde voorraad.' },
+            { t: 'Product- en marktdata', d: 'Catalogus-, ranking- en zoektermdata voor rapportages en productonderzoek.' },
+        ],
+        zh: [
+            { t: '订单', d: '新订单自动进入您的网店、ERP 或仓储系统，支持同时对接多个 bol.com 店铺。' },
+            { t: '报价与库存', d: '以单一数据源把库存回写到 bol.com，防止超卖。' },
+            { t: '发货与面单', d: '带物流跟踪号的发货确认，以及批量生成 VVB（Verzenden via bol）面单。' },
+            { t: '发票', d: '为匿名买家生成增值税发票和红字发票，并上传到 bol.com。' },
+            { t: '退货', d: '在您自己的系统中登记和处理退货，库存自动修正。' },
+            { t: '商品与市场数据', d: '商品目录、排名和搜索词数据，用于报表和选品研究。' },
+        ],
+    },
+    howLabel: { en: 'How we build it', nl: 'Hoe we het bouwen', zh: '我们如何构建' },
+    how: {
+        en: [
+            'On the official bol.com Retailer API, with your own API credentials — no screen scraping',
+            'Queues and retries that respect bol.com rate limits and follow up asynchronous process statuses',
+            'Credentials encrypted at rest and never stored in code',
+            'Logging and alerts, so a failed sync is noticed before a customer notices it',
+            'Automated tests for every flow, so later changes don’t break what already works',
+        ],
+        nl: [
+            'Op de officiële bol.com Retailer API, met uw eigen API-gegevens — geen screen scraping',
+            'Wachtrijen en retries die de rate limits van bol.com respecteren en asynchrone processtatussen opvolgen',
+            'Inloggegevens versleuteld opgeslagen en nooit in code',
+            'Logging en meldingen, zodat een mislukte synchronisatie opvalt voordat een klant het merkt',
+            'Geautomatiseerde tests voor elke flow, zodat latere wijzigingen niet breken wat al werkt',
+        ],
+        zh: [
+            '基于官方 bol.com Retailer API，使用您自己的 API 凭据——不做网页抓取',
+            '通过队列和重试机制遵守 bol.com 的调用频率限制，并跟进异步处理状态',
+            '凭据加密存储，绝不写入代码',
+            '日志与告警：同步失败时，我们会比客户更早发现',
+            '每条流程都有自动化测试，后续改动不会破坏已有功能',
+        ],
+    },
+    choiceLabel: { en: 'Product or custom?', nl: 'Product of maatwerk?', zh: '用现成产品还是定制？' },
+    choice: {
+        en: 'If your need matches one of our products, a subscription is faster and cheaper than a custom build. BlueSKU covers multi-shop stock, picking and labels; Verkoopmate covers invoicing. A custom integration makes sense when bol.com has to talk to your own webshop, ERP or accounting software.',
+        nl: 'Past uw vraag bij een van onze producten, dan is een abonnement sneller en goedkoper dan maatwerk. BlueSKU dekt voorraad over meerdere winkels, picken en labels; Verkoopmate dekt facturatie. Een koppeling op maat is zinvol als bol.com met uw eigen webshop, ERP of boekhoudsoftware moet praten.',
+        zh: '如果您的需求正好与我们的某款产品吻合，订阅产品比定制开发更快也更便宜。BlueSKU 覆盖多店铺库存、拣货和面单；Verkoopmate 负责开票。当 bol.com 需要与您自己的网店、ERP 或财务软件对话时，定制集成才更合适。',
+    },
+    proofTitle: { en: 'Running on the bol.com APIs today', nl: 'Vandaag al live op de bol.com-API’s', zh: '如今已在 bol.com API 上运行' },
+    pricing: { en: 'Pricing', nl: 'Prijzen', zh: '价格' },
+    faqLabel: { en: 'Frequently asked questions', nl: 'Veelgestelde vragen', zh: '常见问题' },
+    faq: {
+        en: [
+            { q: 'What do I need to provide?', a: 'API credentials (client ID and secret) that you create in your bol.com seller account, plus access to the system bol.com should connect to. We explain each step.' },
+            { q: 'Can one integration handle several bol.com shops?', a: 'Yes. BlueSKU already syncs several shops into one order queue and one stock ledger; we use the same approach in custom work.' },
+            { q: 'What does a bol.com integration cost?', a: 'API integrations start from €995 for a single, well-defined flow. You get a fixed quote after a free discovery call.' },
+            { q: 'What happens when bol.com changes its API?', a: 'Under a maintenance agreement we follow bol.com’s version announcements and update the integration before the old version is switched off.' },
+        ],
+        nl: [
+            { q: 'Wat moet ik aanleveren?', a: 'API-gegevens (client-ID en secret) die u aanmaakt in uw bol.com-verkopersaccount, plus toegang tot het systeem waar bol.com mee moet koppelen. We leggen elke stap uit.' },
+            { q: 'Kan één koppeling meerdere bol.com-winkels aan?', a: 'Ja. BlueSKU synchroniseert al meerdere winkels naar één orderwachtrij en één voorraadadministratie; dezelfde aanpak gebruiken we bij maatwerk.' },
+            { q: 'Wat kost een bol.com-koppeling?', a: 'API-koppelingen beginnen vanaf €995 voor één duidelijk afgebakende flow. Na een gratis kennismakingsgesprek krijgt u een vaste offerte.' },
+            { q: 'Wat gebeurt er als bol.com de API wijzigt?', a: 'Met een onderhoudsovereenkomst volgen we de versieaankondigingen van bol.com en passen we de koppeling aan voordat de oude versie wordt uitgezet.' },
+        ],
+        zh: [
+            { q: '我需要提供什么？', a: '您在 bol.com 卖家后台创建的 API 凭据（Client ID 和 Secret），以及需要与 bol.com 对接的系统的访问权限。每一步我们都会讲清楚。' },
+            { q: '一个集成能同时支持多个 bol.com 店铺吗？', a: '可以。BlueSKU 已经把多个店铺同步到同一个订单队列和同一本库存账中；我们在定制项目中采用同样的方法。' },
+            { q: 'bol.com 对接要多少钱？', a: '针对单一、边界清晰的流程，API 集成 €995 起。免费咨询通话后，我们会给出固定报价。' },
+            { q: 'bol.com 更新 API 怎么办？', a: '签订维护协议后，我们会跟踪 bol.com 的版本公告，在旧版本停用前完成集成升级。' },
+        ],
+    },
+};
+
+const crumbs = [{ name: c.label[lang], path: 'bol-com-integration/' }];
+const proof = ['bluesku', 'verkoopmate', 'bluescout'].map((s) => cases.find((x) => x.slug === s)!);
+const rows = rowsFor('api-integration');
+
+const serviceLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: c.label[lang],
+    serviceType: 'bol.com Retailer API integration',
+    description: c.desc[lang],
+    url: abs(lang, 'bol-com-integration/'),
+    provider: { '@id': 'https://www.ecovibe.space/#organization' },
+    areaServed: [{ '@type': 'Country', name: 'Netherlands' }, { '@type': 'Country', name: 'Belgium' }],
+    offers: rows.map((r) => ({ '@type': 'Offer', name: r.name[lang], priceCurrency: 'EUR', description: `${r.price[lang]} — ${r.desc[lang]}` })),
+};
+const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faq[lang].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base lang={lang} path="bol-com-integration/" title={c.title[lang]} description={c.desc[lang]} crumbs={crumbs} jsonLd={[serviceLd, faqLd]}>
+    <PageHero lang={lang} label={c.label[lang]} title={c.h1[lang]} lead={c.lead[lang]} crumbs={crumbs}>
+        <Fragment slot="actions">
+            <a class="btn-primary" href={`${href(lang, 'contact/')}?need=api`}>{ui.cta.talk[lang]}</a>
+            <a class="btn-secondary" href="#pricing">{ui.cta.pricing[lang]}</a>
+        </Fragment>
+    </PageHero>
+
+    <section class="section">
+        <div class="container">
+            <span class="section-label">{c.connectLabel[lang]}</span>
+            <div class="point-grid">
+                {c.connect[lang].map((p) => (
+                    <div class="point">
+                        <h3>{p.t}</h3>
+                        <p>{p.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--deep">
+        <div class="container two-col">
+            <div>
+                <h2>{c.howLabel[lang]}</h2>
+                <ul class="check-list">
+                    {c.how[lang].map((d) => <li>{d}</li>)}
+                </ul>
+            </div>
+            <div>
+                <h2>{c.choiceLabel[lang]}</h2>
+                <p class="section-desc">{c.choice[lang]}</p>
+                <p style="margin-top: 1rem">
+                    <a class="text-link" href={href(lang, 'products/bluesku/')}>BlueSKU →</a>
+                    &nbsp;&nbsp;
+                    <a class="text-link" href={href(lang, 'products/verkoopmate/')}>Verkoopmate →</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-label">{ui.nav.cases[lang]}</span>
+                <h2 class="section-title">{c.proofTitle[lang]}</h2>
+            </div>
+            <div class="case-grid">
+                {proof.map((item) => <CaseCard lang={lang} item={item} index={cases.indexOf(item)} />)}
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--deep" id="pricing">
+        <div class="container two-col">
+            <div>
+                <span class="section-label">{c.pricing[lang]}</span>
+                <h2>{c.label[lang]}</h2>
+                <div class="price-block">
+                    <PriceList lang={lang} rows={rows} />
+                </div>
+                <p class="pricing-note">{ui.vat[lang]}</p>
+            </div>
+            <div>
+                <span class="section-label">{c.faqLabel[lang]}</span>
+                <Faq items={c.faq[lang]} />
+            </div>
+        </div>
+    </section>
+
+    <CtaBand lang={lang} need="api" />
+</Base>
