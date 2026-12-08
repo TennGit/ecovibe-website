@@ -1,0 +1,133 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { langPaths, href, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { steps, promises } from '../../../data/company';
+import { security, maintenance } from '../../../data/trust';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+
+const c = {
+    title: { en: 'How We Work — Process, Support & Maintenance | EcoVibe', nl: 'Werkwijze — Proces, support & onderhoud | EcoVibe', zh: '合作方式——流程、支持与维护 | EcoVibe' },
+    desc: {
+        en: 'From a free discovery call to launch and maintenance: fixed quotes, small delivery steps, 30 days of bug fixes and clear response times.',
+        nl: 'Van gratis kennismaking tot livegang en onderhoud: vaste offertes, kleine opleverstappen, 30 dagen bugfixes en duidelijke reactietijden.',
+        zh: '从免费咨询到上线和维护：固定报价、小步交付、30 天免费修复和明确的响应时间。',
+    },
+    label: { en: 'How we work', nl: 'Werkwijze', zh: '合作方式' },
+    h1: {
+        en: 'A clear path from idea <span class="gradient-text">to a system you can rely on</span>',
+        nl: 'Een helder pad van idee <span class="gradient-text">naar een systeem waarop u kunt bouwen</span>',
+        zh: '从想法到<span class="gradient-text">可靠系统</span>的清晰路径',
+    },
+    lead: {
+        en: 'You always know the scope and price before work starts, you see progress early, and you know exactly what happens after launch.',
+        nl: 'U kent altijd scope en prijs voordat het werk begint, u ziet vroeg voortgang en u weet precies wat er na livegang gebeurt.',
+        zh: '开工前您就清楚范围和价格，开发中能尽早看到进展，上线后会发生什么也一清二楚。',
+    },
+    process: { en: 'The process', nl: 'Het proces', zh: '合作流程' },
+    promisesLabel: { en: 'Our commitments', nl: 'Onze toezeggingen', zh: '我们的承诺' },
+    maintLabel: { en: 'After launch', nl: 'Na livegang', zh: '上线之后' },
+    maintTitle: {
+        en: 'Maintenance and support, <span class="gradient-text">agreed in writing</span>',
+        nl: 'Onderhoud en support, <span class="gradient-text">schriftelijk vastgelegd</span>',
+        zh: '维护与支持，<span class="gradient-text">白纸黑字写清楚</span>',
+    },
+    maintDesc: {
+        en: 'Working with a small, senior team raises a fair question: what if something breaks? Here is the answer.',
+        nl: 'Werken met een klein, senior team roept een terechte vraag op: wat als er iets kapotgaat? Dit is het antwoord.',
+        zh: '与小而精的资深团队合作，您可能会关心：系统出问题怎么办？答案如下。',
+    },
+    secLabel: { en: 'Security & data handling', nl: 'Security & gegevensverwerking', zh: '安全与数据处理' },
+    you: { en: 'What we need from you', nl: 'Wat we van u nodig hebben', zh: '需要您配合的事项' },
+    youList: {
+        en: ['One contact person who can make decisions', 'Access to the tools and data the project touches', 'Feedback on each delivered step within a few days'],
+        nl: ['Eén contactpersoon die beslissingen kan nemen', 'Toegang tot de tools en data waar het project mee werkt', 'Binnen een paar dagen feedback op elke opgeleverde stap'],
+        zh: ['一位能做决定的对接人', '项目涉及的工具和数据的访问权限', '对每个交付阶段在几天内给出反馈'],
+    },
+};
+---
+<Base lang={lang} path="how-we-work/" title={c.title[lang]} description={c.desc[lang]} crumbs={[{ name: c.label[lang], path: 'how-we-work/' }]}>
+    <PageHero lang={lang} label={c.label[lang]} title={c.h1[lang]} lead={c.lead[lang]} crumbs={[{ name: c.label[lang], path: 'how-we-work/' }]}>
+        <Fragment slot="actions">
+            <a class="btn-primary" href={`${href(lang, 'contact/')}?need=call`}>{ui.cta.call[lang]}</a>
+        </Fragment>
+    </PageHero>
+
+    <section class="process">
+        <div class="container">
+            <div class="process-header">
+                <span class="section-label">{c.process[lang]}</span>
+            </div>
+            <div class="process-grid">
+                {steps[lang].map((s, i) => (
+                    <div class="process-step">
+                        <div class="step-number">{String(i + 1).padStart(2, '0')}</div>
+                        <h3>{s.t}</h3>
+                        <p>{s.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section-label">{c.promisesLabel[lang]}</span>
+            <div class="promise-grid">
+                {promises.map((p) => (
+                    <div class="promise">
+                        <span class="promise-value">{p.value[lang]}</span>
+                        <h3>{p.t[lang]}</h3>
+                        <p>{p.d[lang]}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--deep" id="maintenance">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-label">{c.maintLabel[lang]}</span>
+                <h2 class="section-title" set:html={c.maintTitle[lang]} />
+                <p class="section-desc">{c.maintDesc[lang]}</p>
+            </div>
+            <div class="point-grid">
+                {maintenance[lang].map((p) => (
+                    <div class="point">
+                        <h3>{p.t}</h3>
+                        <p>{p.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="security">
+        <div class="container two-col">
+            <div>
+                <span class="section-label">{c.secLabel[lang]}</span>
+                <div class="point-grid point-grid--single">
+                    {security[lang].map((p) => (
+                        <div class="point">
+                            <h3>{p.t}</h3>
+                            <p>{p.d}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div>
+                <span class="section-label">{c.you[lang]}</span>
+                <ul class="check-list" style="margin-top: 1.5rem">
+                    {c.youList[lang].map((y) => <li>{y}</li>)}
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <CtaBand lang={lang} />
+</Base>

@@ -1,0 +1,37 @@
+---
+import { href, type Lang } from '../i18n';
+
+interface Props {
+    lang: Lang;
+    label?: string;
+    title: string; // may contain <span class="gradient-text">
+    lead?: string;
+    crumbs?: { name: string; path: string }[];
+}
+const { lang, label, title, lead, crumbs = [] } = Astro.props;
+---
+<header class="page-hero">
+    <div class="container">
+        {crumbs.length > 0 && (
+            <nav class="crumbs" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href={href(lang)}>EcoVibe</a></li>
+                    {crumbs.map((c, i) => (
+                        <li>
+                            {i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={href(lang, c.path)}>{c.name}</a>}
+                        </li>
+                    ))}
+                </ol>
+            </nav>
+        )}
+        <div class="page-hero-grid">
+            <div>
+                {label && <span class="section-label">{label}</span>}
+                <h1 set:html={title} />
+                {lead && <p class="page-hero-lead">{lead}</p>}
+                <div class="page-hero-actions"><slot name="actions" /></div>
+            </div>
+            <div class="page-hero-aside"><slot name="aside" /></div>
+        </div>
+    </div>
+</header>

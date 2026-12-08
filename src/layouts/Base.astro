@@ -1,0 +1,122 @@
+---
+import '../styles/global.css';
+import '../styles/site.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { LANGS, HTML_LANG, OG_LOCALE, SITE, abs, type Lang } from '../i18n';
+
+interface Crumb {
+    name: string;
+    path: string;
+}
+interface Props {
+    lang: Lang;
+    path: string; // language-neutral path, '' for home, 'services/' etc.
+    title: string;
+    description: string;
+    image?: string;
+    jsonLd?: object[];
+    crumbs?: Crumb[];
+    noindex?: boolean;
+}
+
+const { lang, path, title, description, image = '/og-image.png', jsonLd = [], crumbs = [], noindex = false } = Astro.props;
+const canonical = abs(lang, path);
+const ogImage = new URL(image, SITE).href;
+
+const org = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${SITE}/#organization`,
+    name: 'EcoVibe',
+    url: `${SITE}/`,
+    logo: { '@type': 'ImageObject', url: `${SITE}/logo.png`, width: 512, height: 512 },
+    image: `${SITE}/og-image.png`,
+    description:
+        'Software engineering and AI for European SMEs: AI automation, custom software, API integration, web development and fractional tech leadership, backed by SaaS products EcoVibe builds and runs itself.',
+    email: 'info@ecovibe.space',
+    contactPoint: {
+        '@type': 'ContactPoint',
+        email: 'info@ecovibe.space',
+        contactType: 'customer service',
+        availableLanguage: ['English', 'Dutch', 'Chinese'],
+    },
+    address: { '@type': 'PostalAddress', addressCountry: 'NL' },
+    identifier: { '@type': 'PropertyValue', propertyID: 'KVK', value: '95066675' },
+    knowsLanguage: ['en', 'nl', 'zh'],
+    areaServed: [
+        { '@type': 'Country', name: 'Netherlands' },
+        { '@type': 'Place', name: 'Europe' },
+    ],
+    priceRange: '€350 – €8,000+',
+};
+
+const website = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE}/#website`,
+    name: 'EcoVibe',
+    url: SITE,
+    publisher: { '@id': `${SITE}/#organization` },
+    inLanguage: ['en', 'nl', 'zh-Hans'],
+};
+
+const breadcrumb = crumbs.length
+    ? {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [{ name: 'EcoVibe', path: '' }, ...crumbs].map((c, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: c.name,
+              item: abs(lang, c.path),
+          })),
+      }
+    : null;
+
+const schemas = [path === '' ? website : null, org, breadcrumb, ...jsonLd].filter(Boolean);
+---
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
+        {!noindex && LANGS.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={abs(l, path)} />)}
+        {!noindex && <link rel="alternate" hreflang="x-default" href={abs('en', path)} />}
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="EcoVibe" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:locale" content={OG_LOCALE[lang]} />
+        {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+        {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <Nav lang={lang} path={path} />
+        <main id="main">
+            <slot />
+        </main>
+        <Footer lang={lang} />
+    </body>
+</html>

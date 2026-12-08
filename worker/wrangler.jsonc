@@ -1,0 +1,19 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "ecovibe-contact",
+    "main": "src/index.ts",
+    "compatibility_date": "2026-12-01",
+    "workers_dev": false,
+    // Requires ecovibe.space to be a zone on this Cloudflare account; wrangler creates the DNS record.
+    "routes": [{ "pattern": "forms.ecovibe.space", "custom_domain": true }],
+    "vars": {
+        "TO_EMAIL": "info@ecovibe.space",
+        // The sending domain must be verified in Resend.
+        "FROM_EMAIL": "EcoVibe <noreply@ecovibe.space>",
+        "ALLOWED_ORIGINS": "https://www.ecovibe.space,https://ecovibe.space"
+    },
+    // 5 submissions per IP per minute per Cloudflare location
+    "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1701", "simple": { "limit": 5, "period": 60 } }],
+    "observability": { "enabled": true }
+    // Secret (not in this file): npx wrangler secret put RESEND_API_KEY
+}

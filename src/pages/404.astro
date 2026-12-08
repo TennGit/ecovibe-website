@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../i18n';
+---
+<Base lang="en" path="" title="Page not found — EcoVibe" description="This page does not exist." noindex>
+    <header class="page-hero">
+        <div class="container">
+            <span class="section-label">404</span>
+            <h1>Page not found. <span class="gradient-text">Let’s get you back.</span></h1>
+            <p class="page-hero-lead">The page you were looking for has moved or never existed.</p>
+            <p class="page-hero-lead" lang="nl">Deze pagina bestaat niet (meer).</p>
+            <p class="page-hero-lead" lang="zh-Hans">您要找的页面不存在或已移动。</p>
+            <div class="page-hero-actions">
+                <a class="btn-primary" href={href('en')}>Home</a>
+                <a class="btn-secondary" href={href('nl')}>Nederlands</a>
+                <a class="btn-secondary" href={href('zh')}>中文</a>
+            </div>
+        </div>
+    </header>
+</Base>

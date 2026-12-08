@@ -1,0 +1,284 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroIllustration from '../../components/HeroIllustration.astro';
+import AboutIllustration from '../../components/AboutIllustration.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { langPaths, href, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import { services } from '../../data/services';
+import { products } from '../../data/products';
+import { cases } from '../../data/cases';
+import { rowsFor } from '../../data/pricing';
+import { steps, why, credentials } from '../../data/company';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+
+const c = {
+    title: {
+        en: 'EcoVibe — Software Engineering & AI Automation for European Businesses',
+        nl: 'EcoVibe — Maatwerk software & AI-automatisering voor het mkb',
+        zh: 'EcoVibe — 面向欧洲企业的软件工程与 AI 自动化',
+    },
+    desc: {
+        en: 'AI automation, custom software and API integrations for SMEs in the Netherlands and Europe — by the team behind BlueSKU, BlueScout and Verkoopmate. Free discovery call.',
+        nl: 'AI-automatisering, maatwerk software en API-koppelingen voor het mkb in Nederland en Europa — door het team achter BlueSKU, BlueScout en Verkoopmate. Gratis kennismaking.',
+        zh: '为荷兰及欧洲中小企业提供 AI 自动化、定制软件和 API 集成——来自 BlueSKU、BlueScout 和 Verkoopmate 背后的团队。免费咨询。',
+    },
+    badge: {
+        en: 'Software engineering & AI for European businesses',
+        nl: 'Software engineering & AI voor Europese bedrijven',
+        zh: '面向欧洲企业的软件工程与 AI',
+    },
+    h1: {
+        en: 'Make your business<br><span class="gradient-text">work smarter.</span>',
+        nl: 'Laat uw bedrijf<br><span class="gradient-text">slimmer werken.</span>',
+        zh: '让您的业务<br><span class="gradient-text">更聪明地运转。</span>',
+    },
+    pillars: {
+        en: ['AI Automation', 'Custom Software', 'Real Business Solutions'],
+        nl: ['AI-automatisering', 'Maatwerk software', 'Echte bedrijfsoplossingen'],
+        zh: ['AI 自动化', '定制软件', '真正落地的业务方案'],
+    },
+    lead: {
+        en: 'We help businesses eliminate repetitive work, connect disconnected systems and build software tailored to their operations.',
+        nl: 'We helpen bedrijven repetitief werk te schrappen, losse systemen te verbinden en software te bouwen die past bij hoe zij werken.',
+        zh: '我们帮助企业消除重复性工作，打通彼此割裂的系统，并打造贴合业务运营的软件。',
+    },
+    desc2: {
+        en: 'The same engineering is behind the SaaS products we run ourselves — so you work with people who build, host and support real systems every day.',
+        nl: 'Dezelfde engineering zit achter de SaaS-producten die we zelf draaien — u werkt dus met mensen die elke dag echte systemen bouwen, hosten en ondersteunen.',
+        zh: '我们自主运营的 SaaS 产品背后正是同一套工程能力——与您合作的，是每天都在构建、托管和维护真实系统的人。',
+    },
+    proof: {
+        en: 'In production: ',
+        nl: 'In productie: ',
+        zh: '正在运行的产品：',
+    },
+    illustration: {
+        en: 'Emails, PDF invoices and spreadsheets flow automatically into your CRM, saving hours every week',
+        nl: 'E-mails, pdf-facturen en spreadsheets stromen automatisch uw CRM in en besparen elke week uren',
+        zh: '邮件、PDF 发票和表格自动流入您的 CRM，每周节省大量工时',
+    },
+    svcLabel: { en: 'Services', nl: 'Diensten', zh: '服务' },
+    svcTitle: {
+        en: 'What we <span class="gradient-text">build for you</span>',
+        nl: 'Wat we <span class="gradient-text">voor u bouwen</span>',
+        zh: '我们能<span class="gradient-text">为您做什么</span>',
+    },
+    svcDesc: {
+        en: 'Five ways we help. Each service page shows what is included and what it costs.',
+        nl: 'Vijf manieren waarop we helpen. Elke dienstpagina laat zien wat erbij hoort en wat het kost.',
+        zh: '五类服务，每个服务页面都写明了包含内容和价格。',
+    },
+    prodLabel: { en: 'Our products', nl: 'Onze producten', zh: '自有产品' },
+    prodTitle: {
+        en: 'Software we build <span class="gradient-text">and run ourselves</span>',
+        nl: 'Software die we zelf <span class="gradient-text">bouwen en draaien</span>',
+        zh: '我们<span class="gradient-text">自主开发并运营</span>的软件',
+    },
+    prodDesc: {
+        en: 'Four live products for e-commerce sellers and consumers. They are the best evidence of how we design, build and maintain systems.',
+        nl: 'Vier live producten voor e-commerceverkopers en consumenten. Het beste bewijs van hoe we systemen ontwerpen, bouwen en onderhouden.',
+        zh: '四款已上线的产品，服务电商卖家和消费者。它们最能说明我们如何设计、开发和维护系统。',
+    },
+    caseLabel: { en: 'Case studies', nl: 'Cases', zh: '案例' },
+    caseTitle: {
+        en: 'Real problems, <span class="gradient-text">working systems</span>',
+        nl: 'Echte problemen, <span class="gradient-text">werkende systemen</span>',
+        zh: '真实问题，<span class="gradient-text">可用的系统</span>',
+    },
+    caseDesc: {
+        en: 'Each case shows the business challenge, the architecture, the stack and what was actually delivered — no invented ROI.',
+        nl: 'Elke case laat de uitdaging, de architectuur, de stack en het daadwerkelijk opgeleverde resultaat zien — zonder verzonnen ROI.',
+        zh: '每个案例都展示业务挑战、系统架构、技术栈和实际交付成果——不编造 ROI 数字。',
+    },
+    allCases: { en: 'All case studies', nl: 'Alle cases', zh: '全部案例' },
+    allProducts: { en: 'All products', nl: 'Alle producten', zh: '全部产品' },
+    processLabel: { en: 'How we work', nl: 'Werkwijze', zh: '合作方式' },
+    processTitle: {
+        en: 'From first call to <span class="gradient-text">launch</span>',
+        nl: 'Van eerste gesprek tot <span class="gradient-text">livegang</span>',
+        zh: '从第一次通话到<span class="gradient-text">正式上线</span>',
+    },
+    processDesc: {
+        en: 'A simple, low-risk path. You always know the scope and price before any work starts.',
+        nl: 'Een eenvoudig traject met weinig risico. U kent altijd de scope en prijs voordat het werk begint.',
+        zh: '简单、低风险。开工前您始终清楚范围和价格。',
+    },
+    whyLabel: { en: 'Why EcoVibe', nl: 'Waarom EcoVibe', zh: '为什么选择 EcoVibe' },
+    whyTitle: {
+        en: 'Senior expertise.<br><span class="gradient-text">No agency overhead.</span>',
+        nl: 'Senior expertise.<br><span class="gradient-text">Geen bureau-overhead.</span>',
+        zh: '资深专业能力，<br><span class="gradient-text">没有代理公司的额外成本</span>',
+    },
+    whyIll: {
+        en: 'Your existing email, spreadsheets, accounting and CRM stay in place, and EcoVibe connects them',
+        nl: 'Uw bestaande e-mail, spreadsheets, boekhouding en CRM blijven, en EcoVibe verbindt ze',
+        zh: '保留您现有的邮件、表格、财务和 CRM 系统，由 EcoVibe 把它们连接起来',
+    },
+    credLead: {
+        en: 'Built by an experienced Tech Lead based in the Netherlands.',
+        nl: 'Gebouwd door een ervaren Tech Lead, gevestigd in Nederland.',
+        zh: '由常驻荷兰的资深技术负责人打造。',
+    },
+};
+
+const fromPrice = (slug: string) => {
+    const rows = rowsFor(slug);
+    return rows.length ? rows[0].price[lang] : '';
+};
+const svcPrice: Record<string, string> = {
+    'ai-automation': { en: 'Scan €395', nl: 'Scan €395', zh: '诊断 €395' }[lang],
+    'custom-software': { en: 'from €3,000', nl: 'vanaf €3.000', zh: '€3,000 起' }[lang],
+    'api-integration': fromPrice('api-integration'),
+    'web-development': { en: 'from €350', nl: 'vanaf €350', zh: '€350 起' }[lang],
+    'tech-consulting': fromPrice('tech-consulting'),
+};
+const live = products.filter((p) => p.status === 'live');
+---
+<Base lang={lang} path="" title={c.title[lang]} description={c.desc[lang]}>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-container">
+                <div class="hero-left">
+                    <span class="hero-badge">{c.badge[lang]}</span>
+                    <h1 set:html={c.h1[lang]} />
+                    <ul class="hero-pillars">{c.pillars[lang].map((p) => <li>{p}</li>)}</ul>
+                    <p class="hero-lead">{c.lead[lang]}</p>
+                    <p class="hero-desc">{c.desc2[lang]}</p>
+                    <div class="hero-cta">
+                        <a href={`${href(lang, 'contact/')}?need=call`} class="btn-primary">{ui.cta.call[lang]}</a>
+                        <a href={href(lang, 'case-studies/')} class="btn-secondary">{ui.cta.cases[lang]}</a>
+                    </div>
+                    <p class="hero-proof">
+                        {c.proof[lang]}
+                        {live.slice(0, 3).map((p, i) => <>{i > 0 ? ' · ' : ''}<a href={href(lang, `products/${p.slug}/`)}>{p.name}</a></>)}
+                    </p>
+                </div>
+                <div class="hero-right">
+                    <HeroIllustration label={c.illustration[lang]} />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-label">{c.svcLabel[lang]}</span>
+                <h2 class="section-title" set:html={c.svcTitle[lang]} />
+                <p class="section-desc">{c.svcDesc[lang]}</p>
+            </div>
+            <ul class="svc-list">
+                {services.map((s) => (
+                    <li class="svc-item">
+                        <a href={href(lang, `services/${s.slug}/`)}>
+                            <Fragment set:html={s.icon} />
+                            <h3>{s.name[lang]}</h3>
+                            <p>{s.short[lang]}</p>
+                            <span class="svc-price">{svcPrice[s.slug]}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+            <div class="section-foot">
+                <a class="btn-secondary" href={href(lang, 'services/')}>{ui.nav.allServices[lang]}</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--deep" id="products">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-label">{c.prodLabel[lang]}</span>
+                <h2 class="section-title" set:html={c.prodTitle[lang]} />
+                <p class="section-desc">{c.prodDesc[lang]}</p>
+            </div>
+            <div class="product-grid product-grid--four">
+                {products.map((p) => <ProductCard lang={lang} product={p} compact />)}
+            </div>
+            <div class="section-foot">
+                <a class="btn-secondary" href={href(lang, 'products/')}>{c.allProducts[lang]}</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="cases">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-label">{c.caseLabel[lang]}</span>
+                <h2 class="section-title" set:html={c.caseTitle[lang]} />
+                <p class="section-desc">{c.caseDesc[lang]}</p>
+            </div>
+            <div class="case-grid">
+                {cases.map((item, i) => <CaseCard lang={lang} item={item} index={i} />)}
+            </div>
+            <div class="section-foot">
+                <a class="btn-secondary" href={href(lang, 'case-studies/')}>{c.allCases[lang]}</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="process" id="process">
+        <div class="container">
+            <div class="process-header">
+                <span class="section-label">{c.processLabel[lang]}</span>
+                <h2 class="section-title" set:html={c.processTitle[lang]} />
+                <p class="section-desc">{c.processDesc[lang]}</p>
+            </div>
+            <div class="process-grid">
+                {steps[lang].map((s, i) => (
+                    <div class="process-step">
+                        <div class="step-number">{String(i + 1).padStart(2, '0')}</div>
+                        <h3>{s.t}</h3>
+                        <p>{s.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-left">
+                    <AboutIllustration label={c.whyIll[lang]} />
+                </div>
+                <div class="about-right">
+                    <span class="section-label">{c.whyLabel[lang]}</span>
+                    <h2 class="section-title" set:html={c.whyTitle[lang]} />
+                    <div class="point-grid point-grid--single">
+                        {why[lang].map((w) => (
+                            <div class="point">
+                                <h3>{w.t}</h3>
+                                <p>{w.d}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div class="section-foot">
+                        <a class="text-link" href={href(lang, 'about/')}>{ui.cta.learnMore[lang]} →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="credentials">
+        <div class="container">
+            <p class="credentials-lead">{c.credLead[lang]}</p>
+            <ul class="credentials-list">
+                {credentials[lang].map((cr) => (
+                    <li>
+                        <svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        <span>{cr}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <CtaBand lang={lang} />
+</Base>

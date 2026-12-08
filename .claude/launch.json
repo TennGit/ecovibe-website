@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "astro",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["PUBLIC_CONTACT_ENDPOINT=http://localhost:8797/contact", "npx", "astro", "dev", "--port", "4380"],
+      "port": 4380
+    },
+    {
+      "name": "contact-worker",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--prefix", "worker", "wrangler", "dev", "-c", "worker/wrangler.jsonc", "--port", "8797", "--var", "ALLOWED_ORIGINS:http://localhost:4380", "--var", "RESEND_API_KEY:local-test-key"],
+      "port": 8797
+    }
+  ]
+}

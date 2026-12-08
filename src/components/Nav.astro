@@ -1,0 +1,148 @@
+---
+import Logo from './Logo.astro';
+import { LANGS, LANG_NAME, LANG_SHORT, HTML_LANG, href, type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+import { services } from '../data/services';
+import { products } from '../data/products';
+
+interface Props {
+    lang: Lang;
+    path: string;
+}
+const { lang, path } = Astro.props;
+const u = ui.nav;
+const section = path.split('/')[0];
+const current = (s: string) => (section === s ? 'page' : undefined);
+---
+<nav class="nav" aria-label="Main">
+    <div class="nav-inner">
+        <a href={href(lang)} class="nav-logo">
+            <Logo />
+            <span>EcoVibe</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li class="has-menu">
+                <a href={href(lang, 'services/')} aria-current={current('services')}>{u.services[lang]}</a>
+                <button class="submenu-toggle" aria-expanded="false" aria-label={u.services[lang]}>
+                    <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 5.5L7 8.5L10 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+                </button>
+                <ul class="submenu">
+                    {services.map((s) => (
+                        <li>
+                            <a href={href(lang, `services/${s.slug}/`)}>
+                                <strong>{s.name[lang]}</strong>
+                            </a>
+                        </li>
+                    ))}
+                    <li class="submenu-all"><a href={href(lang, 'services/')}>{u.allServices[lang]} →</a></li>
+                </ul>
+            </li>
+            <li class="has-menu">
+                <a href={href(lang, 'products/')} aria-current={current('products')}>{u.products[lang]}</a>
+                <button class="submenu-toggle" aria-expanded="false" aria-label={u.products[lang]}>
+                    <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 5.5L7 8.5L10 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+                </button>
+                <ul class="submenu">
+                    {products.map((p) => (
+                        <li>
+                            <a href={href(lang, `products/${p.slug}/`)}>
+                                <strong>{p.name}</strong>
+                                <span>{p.tagline[lang]}</span>
+                            </a>
+                        </li>
+                    ))}
+                    <li class="submenu-all"><a href={href(lang, 'products/')}>{u.allProducts[lang]} →</a></li>
+                </ul>
+            </li>
+            <li><a href={href(lang, 'case-studies/')} aria-current={current('case-studies')}>{u.cases[lang]}</a></li>
+            <li><a href={href(lang, 'how-we-work/')} aria-current={current('how-we-work')}>{u.how[lang]}</a></li>
+            <li><a href={href(lang, 'about/')} aria-current={current('about')}>{u.about[lang]}</a></li>
+            <li><a href={href(lang, 'contact/')}>{u.contact[lang]}</a></li>
+        </ul>
+        <div class="language-switcher">
+            <button class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label={u.language[lang]}>
+                <span>{LANG_SHORT[lang]}</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 5.5L7 8.5L10 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+            </button>
+            <ul class="lang-dropdown" id="langDropdown">
+                {LANGS.map((l) => (
+                    <li>
+                        <a
+                            class:list={['lang-option', { active: l === lang }]}
+                            href={href(l, path)}
+                            hreflang={HTML_LANG[l]}
+                            lang={HTML_LANG[l]}
+                            data-lang={l}
+                            aria-current={l === lang ? 'page' : undefined}
+                        >{LANG_NAME[l]}</a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label={u.menu[lang]} aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<script>
+    const nav = document.querySelector('.nav')!;
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 50);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Language switcher
+    const langToggle = document.getElementById('langToggle')!;
+    const langDropdown = document.getElementById('langDropdown')!;
+    langToggle.addEventListener('click', () => {
+        const open = langDropdown.classList.toggle('active');
+        langToggle.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll<HTMLAnchorElement>('.lang-option').forEach((o) =>
+        o.addEventListener('click', () => {
+            try { localStorage.setItem('ecovibe-lang', o.dataset.lang || ''); } catch { /* storage unavailable */ }
+        }),
+    );
+
+    // Submenus: hover on desktop (CSS), toggle buttons for keyboard and touch
+    const toggles = [...document.querySelectorAll<HTMLButtonElement>('.submenu-toggle')];
+    const closeAll = (except?: Element) =>
+        toggles.forEach((b) => {
+            if (b.parentElement !== except) {
+                b.parentElement!.classList.remove('open');
+                b.setAttribute('aria-expanded', 'false');
+            }
+        });
+    toggles.forEach((b) =>
+        b.addEventListener('click', () => {
+            const li = b.parentElement!;
+            closeAll(li);
+            const open = li.classList.toggle('open');
+            b.setAttribute('aria-expanded', String(open));
+        }),
+    );
+
+    document.addEventListener('click', (e) => {
+        const target = e.target as Element;
+        if (!target.closest('.language-switcher')) {
+            langDropdown.classList.remove('active');
+            langToggle.setAttribute('aria-expanded', 'false');
+        }
+        if (!target.closest('.has-menu')) closeAll();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeAll();
+            langDropdown.classList.remove('active');
+        }
+    });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger')!;
+    const navLinks = document.getElementById('navLinks')!;
+    hamburger.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        hamburger.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+    });
+</script>

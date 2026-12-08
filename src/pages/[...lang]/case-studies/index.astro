@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CaseCard from '../../../components/CaseCard.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { langPaths, type Lang } from '../../../i18n';
+import { cases } from '../../../data/cases';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+
+const c = {
+    title: {
+        en: 'Case Studies — Software & AI Systems in Production | EcoVibe',
+        nl: 'Cases — Software- en AI-systemen in productie | EcoVibe',
+        zh: '案例——已投入运行的软件与 AI 系统 | EcoVibe',
+    },
+    desc: {
+        en: 'How EcoVibe designed and built BlueSKU, BlueScout, Verkoopmate and an AI email assistant: challenge, architecture, stack, features and results.',
+        nl: 'Hoe EcoVibe BlueSKU, BlueScout, Verkoopmate en een AI-e-mailassistent ontwierp en bouwde: uitdaging, architectuur, stack, functies en resultaat.',
+        zh: 'EcoVibe 如何设计并构建 BlueSKU、BlueScout、Verkoopmate 和 AI 邮件助手：挑战、架构、技术栈、功能与成果。',
+    },
+    label: { en: 'Case studies', nl: 'Cases', zh: '案例' },
+    h1: {
+        en: 'What we have built, <span class="gradient-text">and how</span>',
+        nl: 'Wat we hebben gebouwd, <span class="gradient-text">en hoe</span>',
+        zh: '我们构建了什么，<span class="gradient-text">又是如何构建的</span>',
+    },
+    lead: {
+        en: 'Every case follows the same structure: business challenge, proposed solution, system architecture, technology stack, key features, business impact and screenshots. Where we have no verified numbers, we show what was delivered instead of inventing ROI.',
+        nl: 'Elke case volgt dezelfde opbouw: uitdaging, oplossing, systeemarchitectuur, technologie, belangrijkste functies, impact en screenshots. Waar we geen geverifieerde cijfers hebben, laten we zien wat er is opgeleverd in plaats van ROI te verzinnen.',
+        zh: '每个案例都采用统一结构：业务挑战、解决方案、系统架构、技术栈、核心功能、业务影响和截图。没有经过验证的数据时，我们展示实际交付的成果，而不是编造 ROI。',
+    },
+};
+---
+<Base lang={lang} path="case-studies/" title={c.title[lang]} description={c.desc[lang]} crumbs={[{ name: c.label[lang], path: 'case-studies/' }]}>
+    <PageHero lang={lang} label={c.label[lang]} title={c.h1[lang]} lead={c.lead[lang]} crumbs={[{ name: c.label[lang], path: 'case-studies/' }]} />
+    <section class="section">
+        <div class="container">
+            <div class="case-grid">
+                {cases.map((item, i) => <CaseCard lang={lang} item={item} index={i} />)}
+            </div>
+        </div>
+    </section>
+    <CtaBand lang={lang} />
+</Base>

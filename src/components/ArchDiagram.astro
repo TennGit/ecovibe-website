@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../i18n';
+import type { ArchColumn } from '../data/cases';
+
+interface Props {
+    lang: Lang;
+    columns: ArchColumn[];
+    label: string;
+}
+const { lang, columns, label } = Astro.props;
+const text = (v: string | Record<Lang, string>) => (typeof v === 'string' ? v : v[lang]);
+---
+<figure class="arch" aria-label={label}>
+    <ol class="arch-cols">
+        {columns.map((c, i) => (
+            <li class:list={['arch-col', { 'arch-col--core': i === 1 }]}>
+                <span class="arch-title">{c.title[lang]}</span>
+                <ul>
+                    {c.items.map((item) => <li>{text(item)}</li>)}
+                </ul>
+            </li>
+        ))}
+    </ol>
+</figure>

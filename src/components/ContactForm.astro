@@ -1,0 +1,189 @@
+---
+import { href, type Lang } from '../i18n';
+
+interface Props {
+    lang: Lang;
+}
+const { lang } = Astro.props;
+
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || 'https://forms.ecovibe.space/contact';
+
+const s = {
+    name: { en: 'Your name', nl: 'Uw naam', zh: '您的姓名' },
+    email: { en: 'Work email', nl: 'Zakelijk e-mailadres', zh: '工作邮箱' },
+    company: { en: 'Company', nl: 'Bedrijf', zh: '公司名称' },
+    optional: { en: 'optional', nl: 'optioneel', zh: '选填' },
+    need: { en: 'What do you need?', nl: 'Waar heeft u hulp bij nodig?', zh: '您需要什么服务？' },
+    budget: { en: 'Estimated budget', nl: 'Geschat budget', zh: '预估预算' },
+    message: { en: 'What problem are you trying to solve?', nl: 'Welk probleem wilt u oplossen?', zh: '您想解决什么业务问题？' },
+    messagePh: {
+        en: 'E.g. we answer 40 similar customer emails a day, or our stock in bol.com and our warehouse keeps drifting apart…',
+        nl: 'Bijv. we beantwoorden 40 vergelijkbare klantmails per dag, of onze voorraad op bol.com en in het magazijn loopt steeds uit elkaar…',
+        zh: '例如：我们每天要回复 40 封类似的客户邮件；或者 bol.com 上的库存和仓库库存总是对不上……',
+    },
+    consent: {
+        en: 'I agree that EcoVibe uses these details to answer my enquiry, as described in the <a href="PRIVACY">privacy policy</a>.',
+        nl: 'Ik ga ermee akkoord dat EcoVibe deze gegevens gebruikt om mijn aanvraag te beantwoorden, zoals beschreven in het <a href="PRIVACY">privacybeleid</a>.',
+        zh: '我同意 EcoVibe 按照<a href="PRIVACY">隐私政策</a>使用以上信息回复我的咨询。',
+    },
+    submit: { en: 'Send enquiry', nl: 'Aanvraag versturen', zh: '提交咨询' },
+    sending: { en: 'Sending…', nl: 'Versturen…', zh: '正在提交…' },
+    okTitle: { en: 'Thank you — your enquiry has arrived.', nl: 'Dank u — uw aanvraag is binnen.', zh: '谢谢，我们已收到您的咨询。' },
+    okText: {
+        en: 'A confirmation is on its way to your inbox. You will hear from us within one business day.',
+        nl: 'Er is een bevestiging onderweg naar uw inbox. U hoort binnen één werkdag van ons.',
+        zh: '确认邮件已发送到您的邮箱，我们会在一个工作日内与您联系。',
+    },
+    err: {
+        en: 'Sending failed. Please try again, or email us directly at <a href="mailto:info@ecovibe.space">info@ecovibe.space</a>.',
+        nl: 'Versturen is mislukt. Probeer het opnieuw of mail ons direct via <a href="mailto:info@ecovibe.space">info@ecovibe.space</a>.',
+        zh: '提交失败。请重试，或直接发送邮件至 <a href="mailto:info@ecovibe.space">info@ecovibe.space</a>。',
+    },
+    invalid: { en: 'Please fill in the highlighted fields.', nl: 'Vul de gemarkeerde velden in.', zh: '请填写标出的字段。' },
+};
+
+const needs = [
+    { v: 'call', l: { en: 'Free 20-minute discovery call', nl: 'Gratis kennismakingsgesprek (20 min)', zh: '免费 20 分钟咨询通话' } },
+    { v: 'ai', l: { en: 'AI automation', nl: 'AI-automatisering', zh: 'AI 自动化' } },
+    { v: 'scan', l: { en: 'Automation Scan (€395)', nl: 'Automatiseringsscan (€395)', zh: '自动化诊断（€395）' } },
+    { v: 'software', l: { en: 'Custom software', nl: 'Maatwerk software', zh: '定制软件' } },
+    { v: 'api', l: { en: 'API integration', nl: 'API-koppeling', zh: 'API 集成' } },
+    { v: 'web', l: { en: 'Website or webshop', nl: 'Website of webshop', zh: '网站或网店' } },
+    { v: 'partner', l: { en: 'Technical partnership / Tech Lead', nl: 'Technisch partnerschap / Tech Lead', zh: '技术合作 / 技术负责人' } },
+];
+
+const budgets = [
+    { v: 'lt1k', l: { en: 'Below €1,000', nl: 'Onder €1.000', zh: '€1,000 以下' } },
+    { v: '1-3k', l: { en: '€1,000–3,000', nl: '€1.000–3.000', zh: '€1,000–3,000' } },
+    { v: '3-10k', l: { en: '€3,000–10,000', nl: '€3.000–10.000', zh: '€3,000–10,000' } },
+    { v: '10k+', l: { en: '€10,000+', nl: '€10.000+', zh: '€10,000 以上' } },
+    { v: 'unsure', l: { en: 'Not sure yet', nl: 'Weet ik nog niet', zh: '暂不确定' } },
+];
+---
+<form class="contact-form lead-form" id="contactForm" action={endpoint} method="post" novalidate data-endpoint={endpoint} data-sending={s.sending[lang]}>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="cf-name">{s.name[lang]}</label>
+            <input type="text" id="cf-name" name="name" required autocomplete="name" maxlength="120" />
+        </div>
+        <div class="form-group">
+            <label for="cf-email">{s.email[lang]}</label>
+            <input type="email" id="cf-email" name="email" required autocomplete="email" maxlength="200" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="cf-company">{s.company[lang]} <small>({s.optional[lang]})</small></label>
+        <input type="text" id="cf-company" name="company" autocomplete="organization" maxlength="160" />
+    </div>
+
+    <fieldset class="form-group choice-group">
+        <legend>{s.need[lang]}</legend>
+        <div class="choices">
+            {needs.map((n, i) => (
+                <label class="choice">
+                    <input type="radio" name="need" value={n.v} checked={i === 0} />
+                    <span>{n.l[lang]}</span>
+                </label>
+            ))}
+        </div>
+    </fieldset>
+
+    <fieldset class="form-group choice-group">
+        <legend>{s.budget[lang]}</legend>
+        <div class="choices choices--inline">
+            {budgets.map((b) => (
+                <label class="choice">
+                    <input type="radio" name="budget" value={b.v} checked={b.v === 'unsure'} />
+                    <span>{b.l[lang]}</span>
+                </label>
+            ))}
+        </div>
+    </fieldset>
+
+    <div class="form-group">
+        <label for="cf-message">{s.message[lang]}</label>
+        <textarea id="cf-message" name="message" required minlength="10" maxlength="5000" placeholder={s.messagePh[lang]}></textarea>
+    </div>
+
+    <!-- Honeypot: humans never see or fill this -->
+    <div class="hp" aria-hidden="true">
+        <label for="cf-website">Website</label>
+        <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <input type="hidden" name="lang" value={lang} />
+
+    <label class="consent">
+        <input type="checkbox" name="consent" value="yes" required />
+        <span set:html={s.consent[lang].replace('PRIVACY', href(lang, 'privacy/'))} />
+    </label>
+
+    <p class="form-status" role="alert" hidden data-invalid={s.invalid[lang]} data-error={s.err[lang]}></p>
+
+    <button type="submit" class="btn-primary"><span>{s.submit[lang]}</span></button>
+
+    <div class="form-success" hidden tabindex="-1">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#E3EEE6" /><path d="M15 24.5l6 6 12-13" fill="none" stroke="#1F5C42" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <h3>{s.okTitle[lang]}</h3>
+        <p>{s.okText[lang]}</p>
+    </div>
+</form>
+
+<script>
+    const form = document.getElementById('contactForm') as HTMLFormElement | null;
+    if (form) {
+        // Preselect from ?need=… (links across the site use this)
+        const need = new URLSearchParams(location.search).get('need');
+        if (need) {
+            const radio = form.querySelector<HTMLInputElement>(`input[name="need"][value="${CSS.escape(need)}"]`);
+            if (radio) radio.checked = true;
+        }
+
+        const status = form.querySelector<HTMLParagraphElement>('.form-status')!;
+        const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+        const label = button.querySelector('span')!;
+        const idle = label.textContent;
+
+        const show = (html: string) => {
+            status.innerHTML = html;
+            status.hidden = false;
+        };
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            status.hidden = true;
+            form.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
+
+            const invalid = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')].filter((el) => !el.checkValidity());
+            if (invalid.length) {
+                invalid.forEach((el) => el.closest('.form-group, .consent')?.classList.add('invalid'));
+                show(status.dataset.invalid!);
+                invalid[0].focus();
+                return;
+            }
+
+            const data = Object.fromEntries(new FormData(form).entries());
+            button.disabled = true;
+            label.textContent = form.dataset.sending!;
+            try {
+                const res = await fetch(form.dataset.endpoint!, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                });
+                const body = await res.json().catch(() => ({}));
+                if (!res.ok || !body.ok) throw new Error(body.error || String(res.status));
+                [...form.children].forEach((el) => {
+                    if (!el.classList.contains('form-success')) (el as HTMLElement).hidden = true;
+                });
+                const ok = form.querySelector<HTMLElement>('.form-success')!;
+                ok.hidden = false;
+                ok.focus();
+            } catch {
+                show(status.dataset.error!);
+            } finally {
+                button.disabled = false;
+                label.textContent = idle;
+            }
+        });
+    }
+</script>

@@ -1,0 +1,62 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { langPaths, href, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { products } from '../../../data/products';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+
+const c = {
+    title: {
+        en: 'Products — BlueSKU, BlueScout, Verkoopmate, WijsGekozen | EcoVibe',
+        nl: 'Producten — BlueSKU, BlueScout, Verkoopmate, WijsGekozen | EcoVibe',
+        zh: '自有产品——BlueSKU、BlueScout、Verkoopmate、WijsGekozen | EcoVibe',
+    },
+    desc: {
+        en: 'SaaS products EcoVibe builds and runs: warehouse management, AI product research, automated VAT invoicing for bol.com sellers and a product comparison platform.',
+        nl: 'SaaS-producten die EcoVibe bouwt en draait: magazijnbeheer, AI-productonderzoek, automatische btw-facturen voor bol.com-verkopers en een vergelijkingsplatform.',
+        zh: 'EcoVibe 自主开发并运营的 SaaS 产品：仓储管理、AI 选品研究、bol.com 卖家自动开票，以及商品比较平台。',
+    },
+    label: { en: 'Products', nl: 'Producten', zh: '自有产品' },
+    h1: {
+        en: 'Software we build, host <span class="gradient-text">and support ourselves</span>',
+        nl: 'Software die we zelf bouwen, hosten <span class="gradient-text">en ondersteunen</span>',
+        zh: '自主开发、托管<span class="gradient-text">并提供支持</span>的软件',
+    },
+    lead: {
+        en: 'Most freelancers can only list the technologies they know. We can show live products with paying users, integrations, billing and support — the same skills we bring to client projects.',
+        nl: 'De meeste freelancers kunnen alleen opsommen welke technologieën ze kennen. Wij laten live producten zien met koppelingen, facturatie en support — dezelfde vaardigheden die we in klantprojecten inzetten.',
+        zh: '很多自由职业者只能列出自己会用的技术。我们可以展示已上线的产品——涵盖系统集成、订阅计费和客户支持——这正是我们为客户项目带来的能力。',
+    },
+    want: {
+        en: 'Want something similar for your business?',
+        nl: 'Iets vergelijkbaars voor uw bedrijf?',
+        zh: '想为您的企业打造类似的系统？',
+    },
+    wantDesc: {
+        en: 'Custom platforms, marketplace integrations and white-label versions are all possible.',
+        nl: 'Maatwerkplatforms, marketplace-koppelingen en white-labelversies zijn allemaal mogelijk.',
+        zh: '定制平台、电商平台集成和白标版本都可以实现。',
+    },
+};
+---
+<Base lang={lang} path="products/" title={c.title[lang]} description={c.desc[lang]} crumbs={[{ name: c.label[lang], path: 'products/' }]}>
+    <PageHero lang={lang} label={c.label[lang]} title={c.h1[lang]} lead={c.lead[lang]} crumbs={[{ name: c.label[lang], path: 'products/' }]} />
+
+    <section class="section">
+        <div class="container">
+            <div class="product-grid">
+                {products.map((p) => <ProductCard lang={lang} product={p} />)}
+            </div>
+            <div class="section-foot">
+                <a class="btn-secondary" href={href(lang, 'case-studies/')}>{ui.cta.cases[lang]}</a>
+            </div>
+        </div>
+    </section>
+
+    <CtaBand lang={lang} title={c.want[lang]} desc={c.wantDesc[lang]} need="software" />
+</Base>

@@ -1,0 +1,94 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { langItemPaths, href, abs, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { products, type Product } from '../../../data/products';
+
+export const getStaticPaths = () => langItemPaths(products);
+const { lang, item: p } = Astro.props as { lang: Lang; item: Product };
+
+const c = {
+    label: { en: 'Products', nl: 'Producten', zh: '自有产品' },
+    features: { en: 'Key features', nl: 'Belangrijkste functies', zh: '核心功能' },
+    who: { en: 'Built for', nl: 'Gemaakt voor', zh: '目标用户' },
+    status: { en: 'Status', nl: 'Status', zh: '状态' },
+    site: { en: 'Website', nl: 'Website', zh: '网站' },
+    caseTitle: { en: 'How it was built', nl: 'Hoe het is gebouwd', zh: '它是如何构建的' },
+    caseDesc: {
+        en: 'The case study covers the business problem, architecture, technology stack and security decisions.',
+        nl: 'De case beschrijft het bedrijfsprobleem, de architectuur, de technologie en de securitykeuzes.',
+        zh: '案例详细介绍了业务问题、系统架构、技术栈和安全设计决策。',
+    },
+    others: { en: 'Other products', nl: 'Andere producten', zh: '其他产品' },
+    want: {
+        en: 'Need a system like <span class="gradient-text">this one?</span>',
+        nl: 'Een systeem zoals <span class="gradient-text">dit nodig?</span>',
+        zh: '需要<span class="gradient-text">类似的系统</span>吗？',
+    },
+};
+
+const crumbs = [
+    { name: c.label[lang], path: 'products/' },
+    { name: p.name, path: `products/${p.slug}/` },
+];
+const appLd = {
+    '@context': 'https://schema.org',
+    '@type': p.slug === 'wijsgekozen' ? 'WebSite' : 'SoftwareApplication',
+    name: p.name,
+    url: p.url,
+    description: p.desc[lang],
+    ...(p.slug === 'wijsgekozen' ? {} : { applicationCategory: 'BusinessApplication', operatingSystem: 'Web' }),
+    publisher: { '@id': 'https://www.ecovibe.space/#organization' },
+    mainEntityOfPage: abs(lang, `products/${p.slug}/`),
+};
+---
+<Base lang={lang} path={`products/${p.slug}/`} title={`${p.name} — ${p.tagline[lang]} | EcoVibe`} description={p.desc[lang]} crumbs={crumbs} image={p.image} jsonLd={[appLd]}>
+    <PageHero lang={lang} label={p.tag[lang]} title={`${p.name}: <span class="gradient-text">${p.tagline[lang]}</span>`} lead={p.desc[lang]} crumbs={crumbs}>
+        <Fragment slot="actions">
+            <a class="btn-primary" href={p.url} rel="noopener" target="_blank">{ui.cta.visit[lang]} {p.domain} ↗</a>
+            {p.caseSlug && <a class="btn-secondary" href={href(lang, `case-studies/${p.caseSlug}/`)}>{ui.cta.readCase[lang]}</a>}
+        </Fragment>
+        <dl slot="aside" class="case-facts">
+            <div><dt>{c.who[lang]}</dt><dd>{p.audience[lang]}</dd></div>
+            <div><dt>{c.status[lang]}</dt><dd><span class="status status--live">{ui.status[p.status][lang]}</span></dd></div>
+            <div><dt>{c.site[lang]}</dt><dd><a class="ext-link" href={p.url} rel="noopener" target="_blank">{p.domain} ↗</a></dd></div>
+        </dl>
+    </PageHero>
+
+    <section class="section">
+        <div class="container two-col">
+            <div class="shots shots--single">
+                <figure>
+                    <img src={p.image} alt={p.imageAlt[lang]} width="1200" height="750" />
+                </figure>
+            </div>
+            <div>
+                <h2>{c.features[lang]}</h2>
+                <ul class="check-list">
+                    {p.features[lang].map((f) => <li>{f}</li>)}
+                </ul>
+                {p.caseSlug && (
+                    <div class="section-foot" style="display: block">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 6px">{c.caseTitle[lang]}</h3>
+                        <p style="color: var(--ink-soft); margin-bottom: 12px">{c.caseDesc[lang]}</p>
+                        <a class="text-link" href={href(lang, `case-studies/${p.caseSlug}/`)}>{ui.cta.readCase[lang]} →</a>
+                    </div>
+                )}
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--deep">
+        <div class="container">
+            <span class="section-label">{c.others[lang]}</span>
+            <div class="product-grid product-grid--three">
+                {products.filter((o) => o.slug !== p.slug).map((o) => <ProductCard lang={lang} product={o} compact />)}
+            </div>
+        </div>
+    </section>
+
+    <CtaBand lang={lang} title={c.want[lang]} need="software" />
+</Base>

@@ -1,0 +1,74 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import { langPaths, type Lang } from '../../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+
+const c = {
+    title: { en: 'Contact — Request a Free Discovery Call | EcoVibe', nl: 'Contact — Vraag een gratis kennismaking aan | EcoVibe', zh: '联系我们——申请免费咨询 | EcoVibe' },
+    desc: {
+        en: 'Tell us about the problem you want to solve. Reply within one business day, free 20-minute discovery call, fixed quote before any work starts.',
+        nl: 'Vertel ons welk probleem u wilt oplossen. Reactie binnen één werkdag, gratis kennismaking van 20 minuten, vaste offerte voordat het werk begint.',
+        zh: '告诉我们您想解决的问题。一个工作日内回复，免费 20 分钟咨询，开工前给出固定报价。',
+    },
+    label: { en: 'Contact', nl: 'Contact', zh: '联系我们' },
+    h1: {
+        en: 'Tell us what <span class="gradient-text">you need</span>',
+        nl: 'Vertel ons wat <span class="gradient-text">u nodig heeft</span>',
+        zh: '告诉我们<span class="gradient-text">您的需求</span>',
+    },
+    lead: {
+        en: 'Describe the problem in your own words — no technical knowledge needed.',
+        nl: 'Beschrijf het probleem in uw eigen woorden — technische kennis is niet nodig.',
+        zh: '用您自己的话描述问题即可，无需任何技术背景。',
+    },
+    next: { en: 'What happens next', nl: 'Wat er daarna gebeurt', zh: '接下来的流程' },
+    steps: {
+        en: [
+            ['We read your enquiry', 'You get a personal reply within one business day, usually with a few questions.'],
+            ['Free 20-minute discovery call', 'We propose a few times by email. We talk about the problem, not about technology.'],
+            ['Plan and fixed quote', 'You receive a written scope and price. No obligation until you agree.'],
+        ],
+        nl: [
+            ['We lezen uw aanvraag', 'U krijgt binnen één werkdag een persoonlijk antwoord, meestal met een paar vragen.'],
+            ['Gratis kennismaking van 20 minuten', 'We stellen per e-mail een paar momenten voor. We praten over het probleem, niet over techniek.'],
+            ['Plan en vaste offerte', 'U ontvangt een schriftelijke scope en prijs. Pas als u akkoord gaat, ligt er iets vast.'],
+        ],
+        zh: [
+            ['我们阅读您的咨询', '一个工作日内给出人工回复，通常会附上几个问题。'],
+            ['20 分钟免费咨询通话', '我们会通过邮件提供几个可选时间。通话聚焦业务问题，而不是技术细节。'],
+            ['方案与固定报价', '您会收到书面的范围和价格。在您同意之前，没有任何约束。'],
+        ],
+    },
+    direct: {
+        en: 'Prefer email? Write to',
+        nl: 'Liever e-mail? Schrijf naar',
+        zh: '更习惯发邮件？请写信至',
+    },
+};
+---
+<Base lang={lang} path="contact/" title={c.title[lang]} description={c.desc[lang]} crumbs={[{ name: c.label[lang], path: 'contact/' }]}>
+    <PageHero lang={lang} label={c.label[lang]} title={c.h1[lang]} lead={c.lead[lang]} crumbs={[{ name: c.label[lang], path: 'contact/' }]} />
+    <section class="section">
+        <div class="container contact-page">
+            <aside class="contact-side">
+                <div>
+                    <span class="section-label">{c.next[lang]}</span>
+                    <ol class="next-steps">
+                        {c.steps[lang].map(([t, d]) => (
+                            <li><div><strong>{t}</strong><span>{d}</span></div></li>
+                        ))}
+                    </ol>
+                </div>
+                <p class="contact-direct">
+                    {c.direct[lang]} <a href="mailto:info@ecovibe.space">info@ecovibe.space</a>
+                    <br />EcoVibe · KVK 95066675
+                </p>
+            </aside>
+            <ContactForm lang={lang} />
+        </div>
+    </section>
+</Base>

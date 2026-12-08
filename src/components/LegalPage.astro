@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import type { Lang } from '../i18n';
+
+interface Doc {
+    title: string;
+    description: string;
+    heading: string;
+    updatedLabel: string;
+    body: string;
+}
+interface Props {
+    lang: Lang;
+    path: string;
+    doc: Doc;
+    updated: string;
+}
+const { lang, path, doc, updated } = Astro.props;
+---
+<Base lang={lang} path={path} title={doc.title} description={doc.description} crumbs={[{ name: doc.heading, path }]}>
+    <PageHero lang={lang} title={doc.heading} crumbs={[{ name: doc.heading, path }]} />
+    <section class="section">
+        <div class="container">
+            <article class="legal">
+                <p class="legal-updated">{doc.updatedLabel}: <time datetime={updated}>{updated}</time></p>
+                <Fragment set:html={doc.body} />
+            </article>
+        </div>
+    </section>
+</Base>
