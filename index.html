@@ -654,6 +654,110 @@
             margin-bottom: 1.75rem;
         }
 
+        /* Accent on "smarter": a hand-drawn amber stroke that writes itself in */
+        .hero-left h1 .gradient-text {
+            position: relative;
+            isolation: isolate;
+            white-space: nowrap;
+        }
+
+        .hero-left h1 .gradient-text::after {
+            content: '';
+            position: absolute;
+            left: 2%;
+            right: 6%;
+            bottom: -0.06em;
+            height: 0.22em;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M3 12 C 60 4, 140 3, 200 7 S 280 13, 297 6' fill='none' stroke='%23E0A23B' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+            z-index: -1;
+            transform-origin: left center;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-left h1 .gradient-text::after {
+                animation: hero-stroke 0.9s var(--ease-out) 0.5s both;
+            }
+        }
+
+        @keyframes hero-stroke {
+            from { transform: scaleX(0); opacity: 0; }
+            to { transform: scaleX(1); opacity: 1; }
+        }
+
+        /* Three pillars, set like a ruled masthead line */
+        .hero-pillars {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin: 0 0 1.9rem;
+            max-width: 34rem;
+            border-top: 1px solid var(--ink);
+            border-bottom: 1px solid var(--rule);
+            counter-reset: pillar;
+        }
+
+        .hero-pillars li {
+            counter-increment: pillar;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            padding: 0.7rem 1rem 0.8rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            overflow-wrap: anywhere;
+            color: var(--ink);
+        }
+
+        .hero-pillars li:first-child {
+            padding-left: 0;
+        }
+
+        .hero-pillars li + li {
+            border-left: 1px solid var(--rule);
+        }
+
+        .hero-pillars li::before {
+            content: counter(pillar, decimal-leading-zero);
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.15rem;
+            font-weight: 400;
+            letter-spacing: 0;
+            text-transform: none;
+            color: var(--amber);
+        }
+
+        .hero-pillars li:last-child {
+            color: var(--leaf-deep);
+        }
+
+        @media (max-width: 600px) {
+            .hero-pillars {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-pillars li,
+            .hero-pillars li:first-child {
+                flex-direction: row;
+                align-items: baseline;
+                gap: 0.75rem;
+                padding: 0.55rem 0;
+            }
+
+            .hero-pillars li + li {
+                border-left: 0;
+                border-top: 1px solid var(--rule);
+            }
+        }
+
+        html[lang^="zh"] .hero-pillars li {
+            letter-spacing: 0.04em;
+            font-size: 0.88rem;
+        }
+
         .hero-lead {
             font-size: 1.2rem;
             font-weight: 500;
@@ -1863,15 +1967,16 @@
             <div class="hero-container">
                 <div class="hero-left">
                     <span class="hero-badge" data-i18n="hero.badge">Websites, software & AI automation in the Netherlands</span>
-                    <h1 data-i18n="hero.title">From your first website<br>to <span class="gradient-text">smarter work.</span></h1>
-                    <p class="hero-lead" data-i18n="hero.lead">Websites, blogs, portfolios, custom software and AI automation — for freelancers, creatives and small businesses.</p>
-                    <p class="hero-desc" data-i18n="hero.desc">Tell us what you need and we'll build it with you, at a price agreed before we start. Not sure what's possible? That's what the free intro call is for.</p>
+                    <h1 data-i18n="hero.title">Make your business<br><span class="gradient-text">work smarter.</span></h1>
+                    <ul class="hero-pillars" data-i18n="hero.pillars"><li>AI Automation</li><li>Custom Software</li><li>Real Business Solutions</li></ul>
+                    <p class="hero-lead" data-i18n="hero.lead">We help businesses eliminate repetitive work, connect disconnected systems and build intelligent software tailored to their operations.</p>
+                    <p class="hero-desc" data-i18n="hero.desc">From AI-powered workflows to custom business applications, EcoVibe turns complex technical challenges into practical solutions.</p>
                     <div class="hero-cta">
                         <a href="#contact" class="btn-primary" data-package="call">
-                            <span data-i18n="hero.cta">Book a free intro call</span>
+                            <span data-i18n="hero.cta">Book a free discovery call</span>
                         </a>
                         <a href="#services" class="btn-secondary">
-                            <span data-i18n="hero.learn">See services & prices</span>
+                            <span data-i18n="hero.learn">Explore our work</span>
                         </a>
                     </div>
                 </div>
@@ -2579,7 +2684,7 @@
                         </div>
                         <span>EcoVibe</span>
                     </a>
-                    <p data-i18n="hero.lead">Websites, blogs, portfolios, custom software and AI automation — for freelancers, creatives and small businesses.</p>
+                    <p data-i18n="hero.lead">We help businesses eliminate repetitive work, connect disconnected systems and build intelligent software tailored to their operations.</p>
                 </div>
                 <div class="footer-col">
                     <p class="footer-col-title" data-i18n="footer.product">Product</p>
@@ -2624,11 +2729,12 @@
                 'nav.automate': 'AI examples',
                 'nav.contact': 'Free intro call',
                 'hero.badge': 'Websites, software & AI automation in the Netherlands',
-                'hero.title': 'From your first website<br>to <span class="gradient-text">smarter work.</span>',
-                'hero.lead': 'Websites, blogs, portfolios, custom software and AI automation — for freelancers, creatives and small businesses.',
-                'hero.desc': 'Tell us what you need and we\'ll build it with you, at a price agreed before we start. Not sure what\'s possible? That\'s what the free intro call is for.',
-                'hero.cta': 'Book a free intro call',
-                'hero.learn': 'See services & prices',
+                'hero.title': 'Make your business<br><span class="gradient-text">work smarter.</span>',
+                'hero.pillars': '<li>AI Automation</li><li>Custom Software</li><li>Real Business Solutions</li>',
+                'hero.lead': 'We help businesses eliminate repetitive work, connect disconnected systems and build intelligent software tailored to their operations.',
+                'hero.desc': 'From AI-powered workflows to custom business applications, EcoVibe turns complex technical challenges into practical solutions.',
+                'hero.cta': 'Book a free discovery call',
+                'hero.learn': 'Explore our work',
                 'services.label': 'Services',
                 'services.title': 'What do you <span class="gradient-text">need?</span>',
                 'services.desc': 'Pick what fits you. Each service has its own prices, so you only see what\'s relevant to you.',
@@ -2839,11 +2945,12 @@
                 'nav.automate': 'AI 能做什么',
                 'nav.contact': '免费咨询',
                 'hero.badge': '立足荷兰的网站、软件与 AI 自动化服务',
-                'hero.title': '从你的第一个网站，<br>到<span class="gradient-text">更聪明地工作。</span>',
-                'hero.lead': '网站、博客、作品集、定制软件和 AI 自动化——服务自由职业者、创作者和中小企业。',
-                'hero.desc': '告诉我们你需要什么，我们和你一起把它做出来，价格在开工前就谈好。不确定能做什么？免费初次沟通就是为此准备的。',
-                'hero.cta': '预约免费咨询',
-                'hero.learn': '查看服务与价格',
+                'hero.title': '让你的业务<br><span class="gradient-text">更聪明地运转。</span>',
+                'hero.pillars': '<li>AI 自动化</li><li>定制软件</li><li>真正落地的业务方案</li>',
+                'hero.lead': '我们帮助企业消除重复性工作，打通彼此割裂的系统，并打造贴合业务运营的智能软件。',
+                'hero.desc': '从 AI 驱动的工作流到定制业务应用，EcoVibe 把复杂的技术难题变成切实可行的解决方案。',
+                'hero.cta': '预约免费需求沟通',
+                'hero.learn': '查看我们的作品',
                 'services.label': '服务',
                 'services.title': '你需要<span class="gradient-text">什么？</span>',
                 'services.desc': '选择适合你的方向。每项服务单独定价，你只需关注与你相关的部分。',
@@ -3054,11 +3161,12 @@
                 'nav.automate': 'AI-voorbeelden',
                 'nav.contact': 'Gratis kennismaking',
                 'hero.badge': 'Websites, software & AI-automatisering in Nederland',
-                'hero.title': 'Van je eerste website<br>tot <span class="gradient-text">slimmer werken.</span>',
-                'hero.lead': 'Websites, blogs, portfolio\'s, maatwerksoftware en AI-automatisering — voor zzp\'ers, creatieven en het mkb.',
-                'hero.desc': 'Vertel wat je nodig hebt en we bouwen het samen, voor een prijs die vooraf vaststaat. Weet je nog niet wat er kan? Daar is het gratis kennismakingsgesprek voor.',
-                'hero.cta': 'Plan een gratis kennismaking',
-                'hero.learn': 'Bekijk diensten & prijzen',
+                'hero.title': 'Laat je bedrijf<br><span class="gradient-text">slimmer werken.</span>',
+                'hero.pillars': '<li>AI-automatisering</li><li>Maatwerksoftware</li><li>Echte bedrijfsoplossingen</li>',
+                'hero.lead': 'We helpen bedrijven repetitief werk te schrappen, losse systemen met elkaar te verbinden en slimme software te bouwen die past bij hoe zij werken.',
+                'hero.desc': 'Van AI-gestuurde workflows tot maatwerk bedrijfsapplicaties: EcoVibe maakt van complexe technische uitdagingen praktische oplossingen.',
+                'hero.cta': 'Plan een gratis kennismakingsgesprek',
+                'hero.learn': 'Bekijk ons werk',
                 'services.label': 'Diensten',
                 'services.title': 'Waar ben je naar <span class="gradient-text">op zoek?</span>',
                 'services.desc': 'Kies wat bij je past. Elke dienst heeft eigen prijzen, dus je ziet alleen wat voor jou relevant is.',
