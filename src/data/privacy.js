@@ -24,8 +24,8 @@ export const privacy = {
 <h3>Your language choice</h3>
 <p>When you pick a language, the website remembers that choice in your browser's local storage. It stays on your device and is never sent to us.</p>
 
-<h2>No cookies, analytics or tracking</h2>
-<p>This website does not set cookies and does not use analytics, advertising or tracking tools.</p>
+<h2>No cookies or tracking; privacy-friendly statistics</h2>
+<p>This website does not set cookies and does not use advertising or tracking tools. To see how the site is used, we use Cloudflare Web Analytics. It does not use cookies or local storage, does not create a profile of you and does not follow you across websites. It records aggregated figures such as page views, referring sites, country and page load times.</p>
 
 <h2>Services the website uses</h2>
 <ul>
@@ -67,8 +67,8 @@ export const privacy = {
 <h3>Uw taalkeuze</h3>
 <p>Als u een taal kiest, onthoudt de website die keuze in de lokale opslag van uw browser. Deze blijft op uw apparaat en wordt nooit naar ons verstuurd.</p>
 
-<h2>Geen cookies, analytics of tracking</h2>
-<p>Deze website plaatst geen cookies en gebruikt geen analytics-, advertentie- of trackingtools.</p>
+<h2>Geen cookies of tracking; privacyvriendelijke statistieken</h2>
+<p>Deze website plaatst geen cookies en gebruikt geen advertentie- of trackingtools. Om te zien hoe de site wordt gebruikt, gebruiken we Cloudflare Web Analytics. Dat gebruikt geen cookies of lokale opslag, maakt geen profiel van u en volgt u niet over andere websites. Het legt geaggregeerde cijfers vast zoals paginaweergaven, verwijzende sites, land en laadtijden.</p>
 
 <h2>Diensten die de website gebruikt</h2>
 <ul>
@@ -110,8 +110,8 @@ export const privacy = {
 <h3>您的语言选择</h3>
 <p>当您选择语言时，网站会将该选择保存在您浏览器的本地存储中。它只保存在您的设备上，不会发送给我们。</p>
 
-<h2>不使用 Cookie、分析或追踪工具</h2>
-<p>本网站不设置 Cookie，也不使用任何分析、广告或追踪工具。</p>
+<h2>不使用 Cookie 和追踪；仅做隐私友好的访问统计</h2>
+<p>本网站不设置 Cookie，也不使用任何广告或追踪工具。为了解网站的使用情况，我们使用 Cloudflare Web Analytics。它不使用 Cookie 或本地存储，不会为您建立画像，也不会跨网站追踪您，只记录页面浏览量、来源网站、国家/地区和页面加载时间等汇总数据。</p>
 
 <h2>网站使用的服务</h2>
 <ul>

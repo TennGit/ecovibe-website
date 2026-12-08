@@ -3,6 +3,7 @@ import { LANGS, HTML_LANG, abs } from '../i18n';
 import { services } from '../data/services';
 import { products } from '../data/products';
 import { cases } from '../data/cases';
+import { industries } from '../data/industries';
 
 // One <url> per page and language, with hreflang alternates for every language.
 const paths = [
@@ -13,6 +14,10 @@ const paths = [
     ...products.map((p) => `products/${p.slug}/`),
     'case-studies/',
     ...cases.map((c) => `case-studies/${c.slug}/`),
+    'industries/',
+    ...industries.map((i) => `industries/${i.slug}/`),
+    'white-label/',
+    'bol-com-integration/',
     'about/',
     'how-we-work/',
     'contact/',

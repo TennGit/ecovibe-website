@@ -4,6 +4,7 @@ import { LANGS, LANG_NAME, LANG_SHORT, HTML_LANG, href, type Lang } from '../i18
 import { ui } from '../i18n/ui';
 import { services } from '../data/services';
 import { products } from '../data/products';
+import { industries } from '../data/industries';
 
 interface Props {
     lang: Lang;
@@ -55,7 +56,27 @@ const current = (s: string) => (section === s ? 'page' : undefined);
                 </ul>
             </li>
             <li><a href={href(lang, 'case-studies/')} aria-current={current('case-studies')}>{u.cases[lang]}</a></li>
-            <li><a href={href(lang, 'how-we-work/')} aria-current={current('how-we-work')}>{u.how[lang]}</a></li>
+            <li class="has-menu">
+                <a href={href(lang, 'industries/')} aria-current={current('industries')}>{u.industries[lang]}</a>
+                <button class="submenu-toggle" aria-expanded="false" aria-label={u.industries[lang]}>
+                    <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 5.5L7 8.5L10 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+                </button>
+                <ul class="submenu">
+                    {industries.map((i) => (
+                        <li>
+                            <a href={href(lang, `industries/${i.slug}/`)}>
+                                <strong>{i.name[lang]}</strong>
+                            </a>
+                        </li>
+                    ))}
+                    <li>
+                        <a href={href(lang, 'white-label/')}>
+                            <strong>{u.whiteLabel[lang]}</strong>
+                        </a>
+                    </li>
+                    <li class="submenu-all"><a href={href(lang, 'industries/')}>{u.allIndustries[lang]} →</a></li>
+                </ul>
+            </li>
             <li><a href={href(lang, 'about/')} aria-current={current('about')}>{u.about[lang]}</a></li>
             <li><a href={href(lang, 'contact/')}>{u.contact[lang]}</a></li>
         </ul>

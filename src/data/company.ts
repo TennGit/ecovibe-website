@@ -1,12 +1,12 @@
 import type { L } from '../i18n';
 import type { Point } from './services';
 
-// Founder details. Fill in `photo` (path under /public) and `linkedin` when available;
-// the About page shows a monogram and hides the LinkedIn link until then.
+// Founder details. Fill in `linkedin` when available;
+// the About page hides the LinkedIn link until then (and shows a monogram if `photo` is empty).
 export const founder = {
     name: 'Heng Luo',
     initials: 'HL',
-    photo: '',
+    photo: '/img/founder.webp',
     linkedin: '',
 };
 

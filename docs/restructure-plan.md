@@ -26,7 +26,9 @@ Same tree in `/nl/` and `/zh/`. **Bold** = built in this branch (Phase 1).
   - **`/products/bluesku/`**, **`/products/bluescout/`**, **`/products/verkoopmate/`**, **`/products/wijsgekozen/`** — short product page, link to live site + to its case study
 - **`/case-studies/`** overview
   - **`/case-studies/bluesku/`**, **`/case-studies/bluescout/`**, **`/case-studies/verkoopmate/`**, **`/case-studies/ai-email-assistant/`**
-- `/industries/` e-commerce, logistics, professional-services, small-businesses — **Phase 2** (each needs its own content, not a renamed template)
+- `/industries/` overview + e-commerce, logistics, professional-services, small-businesses — Phase 2, each anchored on real projects
+- `/white-label/` white-label development for agencies — Phase 2
+- `/bol-com-integration/` landing page for bol.com Retailer API integration — Phase 2
 - **`/about/`** founder, how continuity/maintenance is handled, KVK
 - **`/how-we-work/`** process, maintenance & support commitments, response times
 - **`/contact/`** form (+ form on Home stays as anchor)
@@ -68,7 +70,7 @@ Worker (`worker/` in this repo, deployed with `wrangler`): validates input, chec
 
 ## Needs input from you (site ships with tasteful placeholders until then)
 
-- Founder photo and LinkedIn URL for `/about/`
+- LinkedIn URL for `/about/` (founder photo added in Phase 2)
 - Real app screenshots for BlueSKU and BlueScout (repos only have marketing-page shots); Verkoopmate already has good ones
 - Resend: verify `ecovibe.space` as a sending domain; create the API key; deploy the Worker (I'll prepare everything and give the exact commands)
 - Any client testimonial you have permission to publish
@@ -86,5 +88,6 @@ These appear on the site as written; change them in `src/data/` if they don't ma
 ## Phases
 
 - **Phase 1 (this branch):** Astro migration, new IA/nav, Home, Services (+5), Products (+4), Case Studies (+4), About, How we work, Contact + Worker, Privacy/Terms, EN/NL/ZH, CI deploy.
-- **Phase 2:** Industry landing pages, white-label development page, SEO pages from the keyword list (AI automation Netherlands, maatwerk software Utrecht, bol.com integration …), Organization/Service/FAQ schema per page, privacy-friendly analytics.
+- **Phase 2 (branch `phase-2`):** four industry pages + overview, white-label page, bol.com integration landing page, keyword-led `<title>` per service page (Netherlands-wide, no city pages), Service + FAQPage schema on every new page, Industries dropdown in the nav and footer, privacy policy describes Cloudflare Web Analytics.
+  - Analytics: Cloudflare Web Analytics, automatic injection (no code). Enabled for all visitors (EU included) on 2026-12-08; beacon confirmed on the live site.
 - **Phase 3:** articles, cross-links between SaaS products, referral/testimonial programme.

@@ -4,6 +4,7 @@ import { href, type Lang } from '../i18n';
 import { ui } from '../i18n/ui';
 import { services } from '../data/services';
 import { products } from '../data/products';
+import { industries } from '../data/industries';
 
 interface Props {
     lang: Lang;
@@ -33,17 +34,20 @@ const year = new Date().getFullYear();
                 </ul>
             </div>
             <div class="footer-col">
-                <p class="footer-col-title"><span class="footer-num">03</span> {f.company[lang]}</p>
+                <p class="footer-col-title"><span class="footer-num">03</span> {f.industries[lang]}</p>
+                <ul>
+                    {industries.map((i) => <li><a href={href(lang, `industries/${i.slug}/`)}>{i.name[lang]}</a></li>)}
+                    <li><a href={href(lang, 'white-label/')}>{n.whiteLabel[lang]}</a></li>
+                    <li><a href={href(lang, 'bol-com-integration/')}>{n.bolIntegration[lang]}</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title"><span class="footer-num">04</span> {f.company[lang]}</p>
                 <ul>
                     <li><a href={href(lang, 'about/')}>{n.about[lang]}</a></li>
                     <li><a href={href(lang, 'case-studies/')}>{n.cases[lang]}</a></li>
                     <li><a href={href(lang, 'how-we-work/')}>{n.how[lang]}</a></li>
                     <li><a href={href(lang, 'contact/')}>{n.contact[lang]}</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <p class="footer-col-title"><span class="footer-num">04</span> {f.legal[lang]}</p>
-                <ul>
                     <li><a href={href(lang, 'privacy/')}>{f.privacy[lang]}</a></li>
                     <li><a href={href(lang, 'terms/')}>{f.terms[lang]}</a></li>
                 </ul>

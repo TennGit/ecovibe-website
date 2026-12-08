@@ -1,0 +1,245 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Faq from '../../../components/Faq.astro';
+import CaseCard from '../../../components/CaseCard.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { langPaths, href, abs, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { cases, caseBySlug } from '../../../data/cases';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+
+const c = {
+    title: {
+        en: 'White-Label Software Development for Agencies | EcoVibe',
+        nl: 'White-label softwareontwikkeling voor bureaus | EcoVibe',
+        zh: '面向代理机构的白标软件开发 | EcoVibe',
+    },
+    desc: {
+        en: 'Web apps, integrations, AI automation and websites built under your agency’s brand. NDA first, no EcoVibe credits, code handed over, maintenance behind the scenes.',
+        nl: 'Webapplicaties, koppelingen, AI-automatisering en websites gebouwd onder de naam van uw bureau. Eerst een NDA, geen EcoVibe-vermelding, code overgedragen, onderhoud achter de schermen.',
+        zh: '以您代理机构的品牌交付 Web 应用、系统集成、AI 自动化和网站。先签保密协议，不署 EcoVibe 名，移交代码，幕后维护。',
+    },
+    h1: {
+        en: 'Your brand, <span class="gradient-text">our engineering</span>',
+        nl: 'Uw merk, <span class="gradient-text">onze engineering</span>',
+        zh: '您的品牌，<span class="gradient-text">我们的技术</span>',
+    },
+    lead: {
+        en: 'For marketing, design and web agencies whose clients ask for more than a website. We build the software behind your proposal and stay out of sight — you keep the client relationship.',
+        nl: 'Voor marketing-, design- en webbureaus waarvan klanten meer vragen dan een website. Wij bouwen de software achter uw voorstel en blijven uit beeld — de klantrelatie blijft bij u.',
+        zh: '适合客户需求已经超出网站范畴的营销、设计和网站代理机构。我们为您的方案开发背后的软件，并始终隐身幕后——客户关系始终属于您。',
+    },
+    whoLabel: { en: 'Who this is for', nl: 'Voor wie', zh: '适合谁' },
+    who: {
+        en: [
+            { t: 'Web and design agencies', d: 'A client wants a portal, a booking flow or a dashboard, and you have no backend developers.' },
+            { t: 'Marketing agencies', d: 'Campaigns need integrations, lead routing or reporting that a website builder can’t do.' },
+            { t: 'Consultants and resellers', d: 'You advise on processes and want a reliable team to implement under your name.' },
+        ],
+        nl: [
+            { t: 'Web- en designbureaus', d: 'Een klant wil een portaal, een boekingsflow of een dashboard, en u heeft geen backendontwikkelaars.' },
+            { t: 'Marketingbureaus', d: 'Campagnes vragen om koppelingen, leadrouting of rapportages die een websitebouwer niet kan.' },
+            { t: 'Adviseurs en resellers', d: 'U adviseert over processen en zoekt een betrouwbaar team dat onder uw naam implementeert.' },
+        ],
+        zh: [
+            { t: '网站与设计代理机构', d: '客户想要门户、预约流程或数据看板，而您没有后端开发人员。' },
+            { t: '营销代理机构', d: '营销活动需要系统集成、线索分配或报表，而建站工具做不到。' },
+            { t: '顾问与经销商', d: '您负责流程咨询，需要一个可靠的团队以您的名义落地实施。' },
+        ],
+    },
+    whatLabel: { en: 'What we build under your name', nl: 'Wat we onder uw naam bouwen', zh: '我们以您的名义构建什么' },
+    what: {
+        en: [
+            'Web applications, client portals and internal tools',
+            'API integrations between your client’s webshop, CRM, ERP and marketplaces',
+            'AI automation: email triage, document extraction, reporting — with human approval',
+            'Fast, multilingual websites with a contact form that really sends',
+            'Maintenance, monitoring and small changes after launch',
+        ],
+        nl: [
+            'Webapplicaties, klantportalen en interne tools',
+            'API-koppelingen tussen webshop, CRM, ERP en marketplaces van uw klant',
+            'AI-automatisering: e-mailtriage, documentverwerking, rapportages — met menselijke goedkeuring',
+            'Snelle, meertalige websites met een contactformulier dat echt verstuurt',
+            'Onderhoud, monitoring en kleine aanpassingen na livegang',
+        ],
+        zh: [
+            'Web 应用、客户门户和内部工具',
+            '打通客户的网店、CRM、ERP 与电商平台的 API 集成',
+            'AI 自动化：邮件分拣、文档提取、自动报表——全程人工把关',
+            '快速、多语言的网站，联系表单真正可用',
+            '上线后的维护、监控和小改动',
+        ],
+    },
+    stepsLabel: { en: 'How a white-label project runs', nl: 'Zo verloopt een white-labelproject', zh: '白标项目如何运作' },
+    steps: {
+        en: [
+            { t: 'NDA and brief', d: 'We sign an NDA before you share client details. You send the brief or bring us into a scoping call under your name.' },
+            { t: 'Fixed quote to you', d: 'You receive scope, timeline and a fixed price. You set the price for your client.' },
+            { t: 'Build in your name', d: 'Your branding, your domain, your repository if you prefer. No EcoVibe logos or credits anywhere.' },
+            { t: 'You deliver, we support', d: 'You present the result with our documentation and handover. Afterwards you stay first line for the client; we are second line under a maintenance agreement.' },
+        ],
+        nl: [
+            { t: 'NDA en briefing', d: 'We tekenen een NDA voordat u klantgegevens deelt. U stuurt de briefing of neemt ons onder uw naam mee in een scopinggesprek.' },
+            { t: 'Vaste offerte aan u', d: 'U krijgt scope, planning en een vaste prijs. U bepaalt zelf de prijs voor uw klant.' },
+            { t: 'Bouwen onder uw naam', d: 'Uw huisstijl, uw domein, desgewenst uw repository. Nergens EcoVibe-logo’s of vermeldingen.' },
+            { t: 'U levert op, wij ondersteunen', d: 'U presenteert het resultaat met onze documentatie en overdracht. Daarna blijft u eerste aanspreekpunt voor de klant; wij zijn tweede lijn onder een onderhoudsovereenkomst.' },
+        ],
+        zh: [
+            { t: '保密协议与需求简报', d: '在您分享客户信息之前，我们先签署保密协议。您可以发来需求简报，也可以让我们以您团队的名义参加需求沟通会。' },
+            { t: '向您提供固定报价', d: '您会收到范围、时间表和固定价格。给客户的价格由您决定。' },
+            { t: '以您的名义开发', d: '使用您的品牌、您的域名，如有需要也可以使用您的代码仓库。任何地方都不出现 EcoVibe 的 logo 或署名。' },
+            { t: '您来交付，我们支持', d: '您带着我们准备的文档和交接说明向客户展示成果。之后您继续担任客户的一线对接人，我们根据维护协议提供二线支持。' },
+        ],
+    },
+    rulesLabel: { en: 'Our commitments to agencies', nl: 'Onze toezeggingen aan bureaus', zh: '我们对代理机构的承诺' },
+    rules: {
+        en: [
+            { t: 'Your client stays yours', d: 'We never contact or pitch to your clients directly, during or after the project.' },
+            { t: 'No credits', d: 'No EcoVibe name in the code, the footer or the metadata, unless you ask for it.' },
+            { t: 'Ownership as agreed', d: 'Code, documentation and access are transferred as set out in the quote.' },
+            { t: 'Same standards as our own products', d: 'Tests, CI, encrypted secrets and GDPR-minded data handling are part of every delivery.' },
+        ],
+        nl: [
+            { t: 'Uw klant blijft van u', d: 'We nemen nooit direct contact op met uw klanten en doen hen geen aanbod, tijdens noch na het project.' },
+            { t: 'Geen vermelding', d: 'Geen EcoVibe-naam in de code, de footer of de metadata, tenzij u daarom vraagt.' },
+            { t: 'Eigendom zoals afgesproken', d: 'Code, documentatie en toegang worden overgedragen zoals in de offerte vastgelegd.' },
+            { t: 'Dezelfde standaard als onze eigen producten', d: 'Tests, CI, versleutelde geheimen en AVG-bewuste gegevensverwerking horen bij elke oplevering.' },
+        ],
+        zh: [
+            { t: '您的客户始终是您的', d: '无论项目进行中还是结束后，我们都不会直接联系您的客户或向其推销。' },
+            { t: '不署名', d: '除非您要求，代码、页脚和元数据中都不会出现 EcoVibe 的名字。' },
+            { t: '所有权按约定移交', d: '代码、文档和访问权限按报价中的约定移交。' },
+            { t: '与自有产品同等标准', d: '自动化测试、CI、密钥加密存储和符合 GDPR 的数据处理，是每次交付的标配。' },
+        ],
+    },
+    faqLabel: { en: 'Frequently asked questions', nl: 'Veelgestelde vragen', zh: '常见问题' },
+    proofLabel: { en: 'Proof', nl: 'Bewijs', zh: '实证' },
+    proofTitle: { en: 'We already build for other brands', nl: 'We bouwen al voor andere merken', zh: '我们已经在为其他品牌构建系统' },
+    proofDesc: {
+        en: 'BlueSKU’s 3PL client portal is white-label by design: each warehouse shows its own brand to its own clients.',
+        nl: 'Het 3PL-klantportaal van BlueSKU is white-label by design: elk magazijn toont zijn eigen merk aan zijn eigen klanten.',
+        zh: 'BlueSKU 的 3PL 客户门户天生支持白标：每个仓库都以自己的品牌面向自己的客户。',
+    },
+    faq: {
+        en: [
+            { q: 'Can you join calls with our client?', a: 'Yes, if you want that. We join as part of your team, under your name, and leave commercial topics to you.' },
+            { q: 'How is pricing set up?', a: 'You get a fixed quote per project, based on the same price bands as our direct work. Maintenance is a monthly amount you can pass on with your own margin.' },
+            { q: 'What if we want to take the code in-house later?', a: 'That is fine. We write documentation for exactly that and hand over the repository and access as agreed.' },
+        ],
+        nl: [
+            { q: 'Kunnen jullie aansluiten bij gesprekken met onze klant?', a: 'Ja, als u dat wilt. We sluiten aan als deel van uw team, onder uw naam, en laten commerciële onderwerpen aan u.' },
+            { q: 'Hoe werkt de prijsstelling?', a: 'U krijgt per project een vaste offerte, op basis van dezelfde prijsbanden als ons directe werk. Onderhoud is een maandbedrag dat u met uw eigen marge kunt doorberekenen.' },
+            { q: 'En als we de code later zelf willen beheren?', a: 'Dat kan. We schrijven de documentatie juist daarvoor en dragen repository en toegang over zoals afgesproken.' },
+        ],
+        zh: [
+            { q: '你们可以参加我们和客户的会议吗？', a: '可以，只要您需要。我们以您团队成员的身份、以您的名义参加，商务话题交由您负责。' },
+            { q: '价格怎么定？', a: '每个项目我们向您提供固定报价，价格区间与我们直接服务客户时相同。维护按月收费，您可以加上自己的利润后转给客户。' },
+            { q: '如果以后我们想把代码收回自己维护呢？', a: '没问题。我们写的文档正是为此准备的，并会按约定移交代码仓库和访问权限。' },
+        ],
+    },
+};
+
+const crumbs = [{ name: ui.nav.whiteLabel[lang], path: 'white-label/' }];
+const proof = caseBySlug('bluesku');
+
+const serviceLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: ui.nav.whiteLabel[lang],
+    serviceType: 'White-label software development',
+    description: c.desc[lang],
+    url: abs(lang, 'white-label/'),
+    provider: { '@id': 'https://www.ecovibe.space/#organization' },
+    audience: { '@type': 'BusinessAudience', name: lang === 'nl' ? 'Bureaus' : lang === 'zh' ? '代理机构' : 'Agencies' },
+    areaServed: [{ '@type': 'Country', name: 'Netherlands' }, { '@type': 'Place', name: 'Europe' }],
+};
+const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faq[lang].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base lang={lang} path="white-label/" title={c.title[lang]} description={c.desc[lang]} crumbs={crumbs} jsonLd={[serviceLd, faqLd]}>
+    <PageHero lang={lang} label={ui.nav.whiteLabel[lang]} title={c.h1[lang]} lead={c.lead[lang]} crumbs={crumbs}>
+        <Fragment slot="actions">
+            <a class="btn-primary" href={`${href(lang, 'contact/')}?need=partner`}>{ui.cta.talk[lang]}</a>
+            <a class="btn-secondary" href={href(lang, 'services/')}>{ui.cta.pricing[lang]}</a>
+        </Fragment>
+    </PageHero>
+
+    <section class="section">
+        <div class="container two-col">
+            <div>
+                <h2>{c.whoLabel[lang]}</h2>
+                <div class="point-grid point-grid--single">
+                    {c.who[lang].map((p) => (
+                        <div class="point">
+                            <h3>{p.t}</h3>
+                            <p>{p.d}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div>
+                <h2>{c.whatLabel[lang]}</h2>
+                <ul class="check-list">
+                    {c.what[lang].map((d) => <li>{d}</li>)}
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="container">
+            <div class="process-header">
+                <span class="section-label">{c.stepsLabel[lang]}</span>
+            </div>
+            <div class="process-grid">
+                {c.steps[lang].map((s, i) => (
+                    <div class="process-step">
+                        <div class="step-number">{String(i + 1).padStart(2, '0')}</div>
+                        <h3>{s.t}</h3>
+                        <p>{s.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section-label">{c.rulesLabel[lang]}</span>
+            <div class="promise-grid">
+                {c.rules[lang].map((p) => (
+                    <div class="promise">
+                        <h3>{p.t}</h3>
+                        <p>{p.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--deep">
+        <div class="container two-col">
+            <div>
+                <span class="section-label">{c.proofLabel[lang]}</span>
+                <h2>{c.proofTitle[lang]}</h2>
+                <p class="section-desc">{c.proofDesc[lang]}</p>
+                <div class="case-grid case-grid--single" style="margin-top: 1.5rem">
+                    <CaseCard lang={lang} item={proof} index={cases.indexOf(proof)} />
+                </div>
+            </div>
+            <div>
+                <span class="section-label">{c.faqLabel[lang]}</span>
+                <Faq items={c.faq[lang]} />
+            </div>
+        </div>
+    </section>
+
+    <CtaBand lang={lang} need="partner" />
+</Base>
