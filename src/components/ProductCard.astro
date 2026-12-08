@@ -1,0 +1,30 @@
+---
+import { href, type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+import type { Product } from '../data/products';
+
+interface Props {
+    lang: Lang;
+    product: Product;
+    compact?: boolean;
+}
+const { lang, product: p, compact = false } = Astro.props;
+---
+<article class:list={['product-card', { 'product-card--compact': compact }]}>
+    <a class="product-shot" href={href(lang, `products/${p.slug}/`)} tabindex="-1" aria-hidden="true">
+        <img src={p.image} alt="" loading="lazy" width="1200" height="750" />
+    </a>
+    <div class="product-body">
+        <div class="product-meta">
+            <span class="tag">{p.tag[lang]}</span>
+            <span class="status status--live">{ui.status[p.status][lang]}</span>
+        </div>
+        <h3><a href={href(lang, `products/${p.slug}/`)}>{p.name}</a></h3>
+        <p class="product-tagline">{p.tagline[lang]}</p>
+        {!compact && <p class="product-desc">{p.desc[lang]}</p>}
+        <div class="product-links">
+            <a class="ext-link" href={p.url} rel="noopener" target="_blank">{p.domain} ↗</a>
+            {p.caseSlug && <a class="text-link" href={href(lang, `case-studies/${p.caseSlug}/`)}>{ui.cta.readCase[lang]} →</a>}
+        </div>
+    </div>
+</article>

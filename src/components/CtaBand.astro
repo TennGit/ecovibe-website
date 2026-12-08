@@ -1,0 +1,24 @@
+---
+import { href, type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+
+interface Props {
+    lang: Lang;
+    title?: string;
+    desc?: string;
+    need?: string; // preselects the "What do you need?" option on the contact page
+}
+const { lang, title = ui.band.title[lang], desc = ui.band.desc[lang], need = 'call' } = Astro.props;
+---
+<section class="cta-band">
+    <div class="container cta-band-inner">
+        <div>
+            <h2 class="section-title" set:html={title} />
+            <p class="section-desc">{desc}</p>
+        </div>
+        <div class="cta-band-actions">
+            <a class="btn-primary btn-on-dark" href={`${href(lang, 'contact/')}?need=${need}`}>{ui.cta.call[lang]}</a>
+            <a class="cta-band-mail" href="mailto:info@ecovibe.space">info@ecovibe.space</a>
+        </div>
+    </div>
+</section>

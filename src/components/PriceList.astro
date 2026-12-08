@@ -1,0 +1,22 @@
+---
+import type { Lang } from '../i18n';
+import type { PriceRow } from '../data/pricing';
+
+interface Props {
+    lang: Lang;
+    rows: PriceRow[];
+}
+const { lang, rows } = Astro.props;
+---
+<ul class="price-rows">
+    {rows.map((r) => (
+        <li class="price-row" id={`price-${r.id}`}>
+            <div>
+                <h3>{r.name[lang]}</h3>
+                <p>{r.desc[lang]}</p>
+                {r.note && <p class="price-note">{r.note[lang]}</p>}
+            </div>
+            <p class="price-amount">{r.price[lang]}</p>
+        </li>
+    ))}
+</ul>

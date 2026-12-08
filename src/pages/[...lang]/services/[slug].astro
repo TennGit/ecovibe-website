@@ -1,0 +1,177 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import PriceList from '../../../components/PriceList.astro';
+import Faq from '../../../components/Faq.astro';
+import CaseCard from '../../../components/CaseCard.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { langItemPaths, href, abs, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { services, type Service } from '../../../data/services';
+import { cases } from '../../../data/cases';
+import { rowsFor, scanDeliverables, scanCredit } from '../../../data/pricing';
+
+export const getStaticPaths = () => langItemPaths(services);
+const { lang, item: s } = Astro.props as { lang: Lang; item: Service };
+
+const c = {
+    problems: { en: 'Sound familiar?', nl: 'Herkenbaar?', zh: '这些情况是否似曾相识？' },
+    deliver: { en: 'What we deliver', nl: 'Wat we opleveren', zh: '我们交付什么' },
+    proof: { en: 'Proof, not promises', nl: 'Bewijs, geen beloftes', zh: '用事实说话' },
+    proofDesc: {
+        en: 'Systems where we applied exactly this work.',
+        nl: 'Systemen waarin we precies dit werk hebben toegepast.',
+        zh: '我们正是用这项能力构建的系统。',
+    },
+    pricing: { en: 'Pricing', nl: 'Prijzen', zh: '价格' },
+    faq: { en: 'Frequently asked questions', nl: 'Veelgestelde vragen', zh: '常见问题' },
+    scanTitle: { en: 'Start with an Automation Scan', nl: 'Begin met een automatiseringsscan', zh: '从自动化诊断开始' },
+    scanCta: { en: 'Book an Automation Scan', nl: 'Plan een automatiseringsscan', zh: '预约自动化诊断' },
+    otherServices: { en: 'Other services', nl: 'Andere diensten', zh: '其他服务' },
+};
+
+const needMap: Record<string, string> = {
+    'ai-automation': 'ai',
+    'custom-software': 'software',
+    'api-integration': 'api',
+    'web-development': 'web',
+    'tech-consulting': 'partner',
+};
+const need = needMap[s.slug];
+const related = s.proof.map((slug) => cases.find((x) => x.slug === slug)!).filter(Boolean);
+const rows = rowsFor(s.slug);
+const crumbs = [
+    { name: ui.nav.services[lang], path: 'services/' },
+    { name: s.name[lang], path: `services/${s.slug}/` },
+];
+
+const serviceLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.name[lang],
+    description: s.metaDesc[lang],
+    url: abs(lang, `services/${s.slug}/`),
+    provider: { '@id': 'https://www.ecovibe.space/#organization' },
+    areaServed: [{ '@type': 'Country', name: 'Netherlands' }, { '@type': 'Place', name: 'Europe' }],
+    offers: rows.map((r) => ({ '@type': 'Offer', name: r.name[lang], priceCurrency: 'EUR', description: `${r.price[lang]} — ${r.desc[lang]}` })),
+};
+const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: s.faq[lang].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+    lang={lang}
+    path={`services/${s.slug}/`}
+    title={`${s.name[lang]} | EcoVibe`}
+    description={s.metaDesc[lang]}
+    crumbs={crumbs}
+    jsonLd={[serviceLd, faqLd]}
+>
+    <PageHero lang={lang} label={s.name[lang]} title={s.h1[lang]} lead={s.lead[lang]} crumbs={crumbs}>
+        <Fragment slot="actions">
+            <a class="btn-primary" href={`${href(lang, 'contact/')}?need=${need}`}>{ui.cta.talk[lang]}</a>
+            <a class="btn-secondary" href="#pricing">{ui.cta.pricing[lang]}</a>
+        </Fragment>
+    </PageHero>
+
+    <section class="section">
+        <div class="container two-col">
+            <div>
+                <h2>{c.problems[lang]}</h2>
+                <div class="point-grid point-grid--single">
+                    {s.problems[lang].map((p) => (
+                        <div class="point">
+                            <h3>{p.t}</h3>
+                            <p>{p.d}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div>
+                <h2>{c.deliver[lang]}</h2>
+                <ul class="check-list">
+                    {s.deliverables[lang].map((d) => <li>{d}</li>)}
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    {related.length > 0 && (
+        <section class="section section--deep">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-label">{ui.nav.cases[lang]}</span>
+                    <h2 class="section-title">{c.proof[lang]}</h2>
+                    <p class="section-desc">{c.proofDesc[lang]}</p>
+                </div>
+                <div class="case-grid">
+                    {related.map((item) => <CaseCard lang={lang} item={item} index={cases.indexOf(item)} />)}
+                </div>
+            </div>
+        </section>
+    )}
+
+    <section class="section" id="pricing">
+        <div class="container two-col">
+            <div>
+                <span class="section-label">{c.pricing[lang]}</span>
+                <h2>{s.name[lang]}</h2>
+                <div class="price-block">
+                    <PriceList lang={lang} rows={rows} />
+                </div>
+                <p class="pricing-note">{ui.vat[lang]}</p>
+            </div>
+            <div>
+                {s.slug === 'ai-automation' ? (
+                    <div class="scan-box" style="grid-template-columns: minmax(0, 1fr)">
+                        <div>
+                            <h3>{c.scanTitle[lang]}</h3>
+                            <p class="scan-price">€395</p>
+                        </div>
+                        <ul class="check-list">
+                            {scanDeliverables[lang].map((d) => <li>{d}</li>)}
+                        </ul>
+                        <p style="font-weight: 500">{scanCredit[lang]}</p>
+                        <div><a class="btn-primary" href={`${href(lang, 'contact/')}?need=scan`}>{c.scanCta[lang]}</a></div>
+                    </div>
+                ) : (
+                    <>
+                        <span class="section-label">{c.faq[lang]}</span>
+                        <Faq items={s.faq[lang]} />
+                    </>
+                )}
+            </div>
+        </div>
+    </section>
+
+    {s.slug === 'ai-automation' && (
+        <section class="section">
+            <div class="container two-col">
+                <h2>{c.faq[lang]}</h2>
+                <Faq items={s.faq[lang]} />
+            </div>
+        </section>
+    )}
+
+    <section class="section section--deep">
+        <div class="container">
+            <span class="section-label">{c.otherServices[lang]}</span>
+            <ul class="svc-list">
+                {services.filter((o) => o.slug !== s.slug).map((o) => (
+                    <li class="svc-item">
+                        <a href={href(lang, `services/${o.slug}/`)}>
+                            <Fragment set:html={o.icon} />
+                            <h3>{o.name[lang]}</h3>
+                            <p>{o.short[lang]}</p>
+                            <span class="svc-price">{ui.cta.learnMore[lang]}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <CtaBand lang={lang} need={need} />
+</Base>

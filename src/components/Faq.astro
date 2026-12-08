@@ -1,0 +1,16 @@
+---
+import type { QA } from '../data/services';
+
+interface Props {
+    items: QA[];
+}
+const { items } = Astro.props;
+---
+<div class="faq">
+    {items.map((f) => (
+        <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+        </details>
+    ))}
+</div>

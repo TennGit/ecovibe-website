@@ -1,0 +1,150 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { langPaths, href, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { founder, credentials, why } from '../../../data/company';
+import { security } from '../../../data/trust';
+import { products } from '../../../data/products';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+
+const c = {
+    title: { en: 'About EcoVibe — Software Engineering & AI from the Netherlands', nl: 'Over EcoVibe — Software engineering & AI uit Nederland', zh: '关于 EcoVibe——来自荷兰的软件工程与 AI 团队' },
+    desc: {
+        en: 'EcoVibe is a Dutch software company (KVK 95066675) that builds AI automation and custom software for SMEs, and runs its own SaaS products.',
+        nl: 'EcoVibe is een Nederlands softwarebedrijf (KVK 95066675) dat AI-automatisering en maatwerk software bouwt voor het mkb en eigen SaaS-producten draait.',
+        zh: 'EcoVibe 是一家荷兰软件公司（KVK 95066675），为中小企业提供 AI 自动化和定制软件，并运营自有 SaaS 产品。',
+    },
+    label: { en: 'About', nl: 'Over ons', zh: '关于我们' },
+    h1: {
+        en: 'A software company that <span class="gradient-text">ships its own products</span>',
+        nl: 'Een softwarebedrijf dat <span class="gradient-text">eigen producten lanceert</span>',
+        zh: '一家<span class="gradient-text">自己做产品</span>的软件公司',
+    },
+    lead: {
+        en: 'EcoVibe combines three things: software and AI projects for European businesses, SaaS products we run ourselves, and websites for smaller clients and agencies. The products keep our engineering honest — we live with the systems we build.',
+        nl: 'EcoVibe combineert drie dingen: software- en AI-projecten voor Europese bedrijven, SaaS-producten die we zelf draaien, en websites voor kleinere klanten en bureaus. De producten houden onze engineering eerlijk — we leven zelf met de systemen die we bouwen.',
+        zh: 'EcoVibe 由三部分业务组成：为欧洲企业提供软件与 AI 项目、运营自有 SaaS 产品，以及为小型客户和营销机构开发网站。自有产品让我们的工程实践始终务实——我们自己就是所建系统的长期使用者。',
+    },
+    founderLabel: { en: 'Founder', nl: 'Oprichter', zh: '创始人' },
+    role: { en: 'Founder & Tech Lead', nl: 'Oprichter & Tech Lead', zh: '创始人 & 技术负责人' },
+    bio: {
+        en: [
+            'I bring enterprise IT experience in cloud architecture and integration, and now build AI automation and custom software for smaller companies that need the same quality without a large IT department.',
+            'I designed, built and operate BlueSKU, BlueScout, Verkoopmate and WijsGekozen — from data model and integrations to billing, hosting and customer support. You work with me directly, in English, Dutch or Chinese.',
+        ],
+        nl: [
+            'Ik heb enterprise IT-ervaring in cloudarchitectuur en integratie, en bouw nu AI-automatisering en maatwerk software voor kleinere bedrijven die dezelfde kwaliteit willen zonder grote IT-afdeling.',
+            'Ik heb BlueSKU, BlueScout, Verkoopmate en WijsGekozen ontworpen en gebouwd, en beheer ze zelf — van datamodel en koppelingen tot facturatie, hosting en klantenservice. U werkt rechtstreeks met mij, in het Engels, Nederlands of Chinees.',
+        ],
+        zh: [
+            '我拥有企业级 IT 背景，专长于云架构和系统集成。如今我为希望获得同等质量、却没有大型 IT 部门的中小企业，打造 AI 自动化和定制软件。',
+            'BlueSKU、BlueScout、Verkoopmate 和 WijsGekozen 都由我亲自设计、开发并运营——从数据模型、系统集成，到订阅计费、服务器托管和客户支持。您可以直接用英语、荷兰语或中文与我沟通。',
+        ],
+    },
+    linkedin: { en: 'LinkedIn profile', nl: 'LinkedIn-profiel', zh: 'LinkedIn 主页' },
+    whyLabel: { en: 'Why work with us', nl: 'Waarom met ons werken', zh: '为什么与我们合作' },
+    secLabel: { en: 'Security & data handling', nl: 'Security & gegevensverwerking', zh: '安全与数据处理' },
+    secTitle: {
+        en: 'Your data is treated like <span class="gradient-text">our own</span>',
+        nl: 'Uw data behandelen we <span class="gradient-text">als die van onszelf</span>',
+        zh: '像对待自己的数据一样<span class="gradient-text">对待您的数据</span>',
+    },
+    secDesc: {
+        en: 'The same rules apply to client projects as to our own products, which handle marketplace credentials and business data every day.',
+        nl: 'Voor klantprojecten gelden dezelfde regels als voor onze eigen producten, die dagelijks marketplace-gegevens en bedrijfsdata verwerken.',
+        zh: '客户项目与我们自有产品遵循同样的规则——这些产品每天都在处理电商平台凭证和企业数据。',
+    },
+    company: { en: 'Company details', nl: 'Bedrijfsgegevens', zh: '公司信息' },
+    kvk: { en: 'Chamber of Commerce (KVK)', nl: 'KVK-nummer', zh: '荷兰商会注册号（KVK）' },
+    country: { en: 'Registered in', nl: 'Gevestigd in', zh: '注册地' },
+    nl: { en: 'The Netherlands', nl: 'Nederland', zh: '荷兰' },
+    langs: { en: 'Languages', nl: 'Talen', zh: '工作语言' },
+    email: { en: 'Email', nl: 'E-mail', zh: '电子邮箱' },
+    products: { en: 'Our products', nl: 'Onze producten', zh: '自有产品' },
+};
+---
+<Base lang={lang} path="about/" title={c.title[lang]} description={c.desc[lang]} crumbs={[{ name: c.label[lang], path: 'about/' }]}>
+    <PageHero lang={lang} label={c.label[lang]} title={c.h1[lang]} lead={c.lead[lang]} crumbs={[{ name: c.label[lang], path: 'about/' }]}>
+        <dl slot="aside" class="case-facts">
+            <div><dt>{c.kvk[lang]}</dt><dd>95066675</dd></div>
+            <div><dt>{c.country[lang]}</dt><dd>{c.nl[lang]}</dd></div>
+            <div><dt>{c.langs[lang]}</dt><dd>English · Nederlands · 中文</dd></div>
+            <div><dt>{c.email[lang]}</dt><dd><a class="text-link" href="mailto:info@ecovibe.space">info@ecovibe.space</a></dd></div>
+        </dl>
+    </PageHero>
+
+    <section class="section">
+        <div class="container founder">
+            <div class="founder-photo">
+                {founder.photo ? <img src={founder.photo} alt={founder.name} width="480" height="600" /> : <span class="founder-monogram" aria-hidden="true">{founder.initials}</span>}
+            </div>
+            <div>
+                <span class="section-label">{c.founderLabel[lang]}</span>
+                <h2>{founder.name}</h2>
+                <p class="founder-role">{c.role[lang]}</p>
+                <div class="prose">{c.bio[lang].map((p) => <p>{p}</p>)}</div>
+                <ul class="credentials-list">
+                    {credentials[lang].map((cr) => <li>{cr}</li>)}
+                </ul>
+                {founder.linkedin && (
+                    <div class="section-foot">
+                        <a class="btn-secondary" href={founder.linkedin} rel="noopener me" target="_blank">{c.linkedin[lang]} ↗</a>
+                    </div>
+                )}
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--deep">
+        <div class="container">
+            <div class="section-head section-head--plain">
+                <span class="section-label">{c.whyLabel[lang]}</span>
+            </div>
+            <div class="point-grid">
+                {why[lang].map((w) => (
+                    <div class="point">
+                        <h3>{w.t}</h3>
+                        <p>{w.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="security">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-label">{c.secLabel[lang]}</span>
+                <h2 class="section-title" set:html={c.secTitle[lang]} />
+                <p class="section-desc">{c.secDesc[lang]}</p>
+            </div>
+            <div class="point-grid">
+                {security[lang].map((p) => (
+                    <div class="point">
+                        <h3>{p.t}</h3>
+                        <p>{p.d}</p>
+                    </div>
+                ))}
+            </div>
+            <div class="section-foot">
+                <a class="text-link" href={href(lang, 'how-we-work/')}>{ui.nav.how[lang]} →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--deep">
+        <div class="container">
+            <span class="section-label">{c.products[lang]}</span>
+            <div class="product-grid product-grid--four">
+                {products.map((p) => <ProductCard lang={lang} product={p} compact />)}
+            </div>
+        </div>
+    </section>
+
+    <CtaBand lang={lang} />
+</Base>

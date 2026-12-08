@@ -1,0 +1,26 @@
+# Tests the contact-form Worker on every change. Deployment is manual: `cd worker && npx wrangler deploy`.
+name: Contact worker
+
+on:
+  push:
+    paths: [worker/**]
+  pull_request:
+    paths: [worker/**]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npx tsc --noEmit
